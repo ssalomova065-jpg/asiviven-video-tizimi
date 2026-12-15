@@ -55,26 +55,59 @@ def _gemini(prompt: str, system: str, want_json: bool) -> str:
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": cfg,
     }
-    gone = []
+    gone, busy, limited = [], [], []
     for model in _gemini_models():
-        r = requests.post(
-            GEMINI_URL.format(model=model),
-            headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-            json=body,
-            timeout=300,
-        )
-        if r.status_code == 404:  # model yopilgan yoki yangi foydalanuvchilarga berilmaydi
-            gone.append(model)
-            print(f"  [AI] Gemini modeli {model} mavjud emas, keyingisini sinayman")
-            continue
-        _check(r, f"Gemini ({model})")
-        data = r.json()
-        try:
-            parts = data["candidates"][0]["content"]["parts"]
-            return "".join(p.get("text", "") for p in parts)
-        except (KeyError, IndexError) as e:
-            raise LLMError(f"Gemini bo'sh javob qaytardi: {str(data)[:400]}") from e
-    raise LLMError("Gemini: birorta model ishlamadi (" + ", ".join(gone) + "). GEMINI_MODEL variable'ni yangilang.")
+        for attempt in range(3):
+            try:
+                r = requests.post(
+                    GEMINI_URL.format(model=model),
+                    headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                    json=body,
+                    timeout=300,
+                )
+            except requests.RequestException as e:
+                print(f"  [AI] Gemini ({model}) tarmoq xatosi: {e}")
+                time.sleep(10)
+                continue
+            if r.status_code == 404:  # model yopilgan yoki yangi foydalanuvchilarga berilmaydi
+                gone.append(model)
+                print(f"  [AI] Gemini modeli {model} mavjud emas, keyingisini sinayman")
+                break
+            if r.status_code in (500, 502, 503, 504):  # model band, odatda vaqtinchalik
+                if attempt < 2:
+                    wait = 15 * (attempt + 1)
+                    print(f"  [AI] Gemini ({model}) band ({r.status_code}), {wait} soniya kutyapman")
+                    time.sleep(wait)
+                    continue
+                busy.append(model)
+                print(f"  [AI] Gemini ({model}) hali ham band, keyingi modelni sinayman")
+                break
+            if r.status_code == 429:  # tekin limit modelga alohida, keyingisini sinaymiz
+                limited.append(model)
+                print(f"  [AI] Gemini ({model}) limiti tugadi, keyingi modelni sinayman")
+                break
+            _check(r, f"Gemini ({model})")
+            data = r.json()
+            try:
+                parts = data["candidates"][0]["content"]["parts"]
+                text = "".join(p.get("text", "") for p in parts)
+            except (KeyError, IndexError):
+                print(f"  [AI] Gemini ({model}) bo'sh javob qaytardi, keyingisini sinayman")
+                break
+            if text.strip():
+                return text
+            break
+    parts = []
+    if busy:
+        parts.append("band: " + ", ".join(busy))
+    if limited:
+        parts.append("limit: " + ", ".join(limited))
+    if gone:
+        parts.append("mavjud emas: " + ", ".join(gone) + " (GEMINI_MODEL variable'ni yangilang)")
+    msg = "Gemini: birorta model javob bermadi (" + "; ".join(parts or ["noma'lum"]) + ")"
+    if busy or limited:  # vaqtinchalik: generate() kutib, qayta urinadi
+        raise RateLimited(msg)
+    raise LLMError(msg)
 
 
 def _chat_compatible(url: str, key_env: str, model_env: str, default_model: str,
