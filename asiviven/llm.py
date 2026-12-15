@@ -35,11 +35,18 @@ def _check(r: requests.Response, name: str) -> None:
         raise LLMError(f"{name} {r.status_code}: {r.text[:400]}")
 
 
+GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"]
+
+
+def _gemini_models() -> list[str]:
+    first = os.environ.get("GEMINI_MODEL", "").strip()
+    return list(dict.fromkeys([m for m in [first] + GEMINI_FALLBACK_MODELS if m]))
+
+
 def _gemini(prompt: str, system: str, want_json: bool) -> str:
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise LLMError("GEMINI_API_KEY berilmagan")
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
     cfg = {"temperature": 0.8}
     if want_json:
         cfg["responseMimeType"] = "application/json"
@@ -48,19 +55,26 @@ def _gemini(prompt: str, system: str, want_json: bool) -> str:
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": cfg,
     }
-    r = requests.post(
-        GEMINI_URL.format(model=model),
-        headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-        json=body,
-        timeout=300,
-    )
-    _check(r, "Gemini")
-    data = r.json()
-    try:
-        parts = data["candidates"][0]["content"]["parts"]
-        return "".join(p.get("text", "") for p in parts)
-    except (KeyError, IndexError) as e:
-        raise LLMError(f"Gemini bo'sh javob qaytardi: {str(data)[:400]}") from e
+    gone = []
+    for model in _gemini_models():
+        r = requests.post(
+            GEMINI_URL.format(model=model),
+            headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+            json=body,
+            timeout=300,
+        )
+        if r.status_code == 404:  # model yopilgan yoki yangi foydalanuvchilarga berilmaydi
+            gone.append(model)
+            print(f"  [AI] Gemini modeli {model} mavjud emas, keyingisini sinayman")
+            continue
+        _check(r, f"Gemini ({model})")
+        data = r.json()
+        try:
+            parts = data["candidates"][0]["content"]["parts"]
+            return "".join(p.get("text", "") for p in parts)
+        except (KeyError, IndexError) as e:
+            raise LLMError(f"Gemini bo'sh javob qaytardi: {str(data)[:400]}") from e
+    raise LLMError("Gemini: birorta model ishlamadi (" + ", ".join(gone) + "). GEMINI_MODEL variable'ni yangilang.")
 
 
 def _chat_compatible(url: str, key_env: str, model_env: str, default_model: str,
