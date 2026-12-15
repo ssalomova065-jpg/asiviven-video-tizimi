@@ -1,0 +1,122 @@
+{
+  "plan": {
+    "question": "¿Cómo sobreviven cuatro tripulantes durante días dentro de un espacio de seis metros cúbicos?",
+    "title": "Así Es La Vida Dentro de un Tanque: 4 Personas en 6 Metros Cúbicos",
+    "hook": "Un espacio de apenas seis metros cúbicos, temperaturas que superan los 40 grados dentro del habitáculo, ruido constante de 100 decibelios y cuatro personas obligadas a convivir bajo toneladas de acero sin salir durante jornadas enteras.",
+    "chapters": [
+      {
+        "title": "6 metros cúbicos de acero",
+        "goal": "Presentar el entorno físico claustrofóbico del tanque, los niveles de ruido y vibración, y plantear la pregunta central sobre cómo se mantiene la convivencia y operatividad a bordo.",
+        "share": 0.25
+      },
+      {
+        "title": "Comer, dormir y orinar a 50 grados",
+        "goal": "Explicar las rutinas diarias de supervivencia básica: raciones calentadas sobre el motor, turnos de sueño en el puesto del conductor o la torreta y la gestión de desechos en combate.",
+        "share": 0.4
+      },
+      {
+        "title": "La clave de la coordinación extrema",
+        "goal": "Responder la pregunta demostrando cómo la división estricta de tareas entre comandante, tirador, cargador y conductor evita el colapso físico y mental de la tripulación.",
+        "share": 0.35
+      }
+    ],
+    "sources": [
+      "The Tank Museum (Bovington, Reino Unido) - Archivos de ergonomía y vida a bordo",
+      "Manual de Campo del Ejército de EE. UU. FM 3-20.15 (Tank Platoon)",
+      "Deutsches Panzermuseum Munster - Documentación sobre condiciones operativas de tripulaciones",
+      "U.S. Army Armor School - Guías de entrenamiento y supervivencia para blindados M1 Abrams"
+    ],
+    "minutes": 3.0,
+    "topic": "La vida dentro de un tanque"
+  },
+  "scenes": [
+    {
+      "text": "Un espacio de apenas seis metros cúbicos, temperaturas que superan los 40 grados dentro del habitáculo, ruido constante de 100 decibelios y cuatro personas obligadas a convivir bajo toneladas de acero sin salir durante jornadas enteras. Este es el interior de un tanque moderno de combate. Aquí dentro no hay espacio para la privacidad ni para el movimiento libre.",
+      "query": "tank interior crew military",
+      "kind": "video",
+      "chapter": 0,
+      "image": "cutaway illustration of a modern battle tank hull, four crew members squeezed inside cramped metallic compartments with dim green interior lighting"
+    },
+    {
+      "text": "El motor diésel de mil quinientos caballos hace vibrar el suelo metálico sin descanso. El olor a combustible quemado y sudor llena el aire. En este microclima sofocante, cada movimiento debe ser calculado para no golpear a un compañero. ¿Cómo logran cuatro personas convivir, trabajar y mantenerse operativas en este espacio tan reducido durante días?",
+      "query": "inside battle tank cabin",
+      "kind": "video",
+      "chapter": 0,
+      "image": "cutaway illustration of a battle tank turret interior, showing commander and gunner sitting tightly among controls and display screens in a dark gritty atmosphere"
+    },
+    {
+      "text": "La temperatura en el interior de la torreta puede superar fácilmente los cincuenta grados centígrados. Comer no es un acto social, sino una necesidad biológica rápida. La tripulación suele calentar las raciones de combate colocándolas directamente sobre las tapas del motor o las tuberías de calefacción.",
+      "query": "tank crew eating ration",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Cutaway of a modern main battle tank interior, showing crew members placing sealed ration packs on hot engine metal while sitting in cramped seats."
+    },
+    {
+      "text": "El descanso se realiza por turnos estrictos de dos a cuatro horas. Mientras el comandante y el tirador mantienen la vigilancia, el cargador intenta dormir encogido en su asiento o el conductor se recuesta sobre el propio volante. No hay camas ni espacio para estirarse.",
+      "query": "tank interior driver seat",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Cutaway of a battle tank turret at night, showing one crew member sleeping curled up in the loader seat while the gunner operates night optics."
+    },
+    {
+      "text": "Resolver las necesidades fisiológicas durante misiones prolongadas requiere improvisación constante. Salir del vehículo bajo fuego no es una opción segura. La tripulación utiliza bolsas plásticas sellables y botellas vacías que almacenan en rincones específicos hasta poder desecharlas.",
+      "query": "tank crew compartment interior",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Cutaway view of a tank hull showing cramped storage corners near the floor where equipment and sealed waste containers are stowed away."
+    },
+    {
+      "text": "El aire se vuelve denso por la acumulación de dióxido de carbono, humedad corporal y olores orgánicos. Mantener la concentración en estas condiciones desafía el límite del cuerpo humano. Solo una disciplina inflexible evita que el cansancio extremo destruya la capacidad de reacción.",
+      "query": "cramped tank crew working",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Cutaway view of an armored tank interior showing four exhausted crew members in full gear operating control panels under dim red emergency light."
+    },
+    {
+      "text": "Para evitar el colapso, la vida dentro de seis metros cúbicos se rige por una división absoluta del trabajo. El comandante mantiene la visión periférica y toma decisiones estratégicas. A su lado, el conductor opera la transmisión sintiendo las vibraciones del suelo sin apenas ver el exterior.",
+      "query": "tank commander driver inside",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of a modern main battle tank hull, showing the driver steering in the front compartment while the commander sits elevated in the turret surrounded by monitors."
+    },
+    {
+      "text": "El tirador identifica objetivos en segundos, mientras el cargador manipula proyectiles de veinte kilogramos en un espacio diminuto. Cada movimiento está calculado al milímetro. La rutina estricta transforma el hacinamiento extremo en una máquina perfectamente coordinada.",
+      "query": "tank gunner loader compartment",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of a military tank turret, displaying the gunner aiming through optics and the loader lifting heavy artillery shells in a cramped steel compartment."
+    },
+    {
+      "text": "Así sobreviven cuatro personas durante días en seis metros cúbicos: convirtiendo cuatro mentes distintas en un solo organismo mecánico donde el deber de cada tripulante protege la vida de los demás. La disciplina vence a la claustrofobia. Comenta aquí abajo: ¿qué gigante del mundo quieres que abramos en el próximo video?",
+      "query": "military tank crew interior",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of a battle tank interior, illustrating all four crew members synchronized at their respective stations inside the narrow armored hull under dim interior lighting."
+    }
+  ],
+  "meta": {
+    "title": "Así Se Vive Dentro de un Tanque: 4 Personas en 6 m³",
+    "description": "Un espacio de apenas seis metros cúbicos, temperaturas que superan los 50 grados y cuatro tripulantes obligados a convivir bajo toneladas de acero sin poder salir durante días. Dentro de un tanque moderno de combate, cada movimiento debe ser calculado al milímetro para mantener la operatividad y la cordura.\n\nDesde cómo se gestionan el descanso y la alimentación en turnos estrictos hasta la logística biológica en misiones prolongadas. Descubre cómo la disciplina extrema transforma la claustrofobia y el hacinamiento en una máquina de precisión humana.",
+    "tags": [
+      "tanque de combate",
+      "vida militar",
+      "dentro de un tanque",
+      "asi viven",
+      "tanques modernos",
+      "tripulacion de tanque",
+      "blindados",
+      "claustrofobia",
+      "documental en español",
+      "vida extrema",
+      "militar",
+      "supervivencia"
+    ],
+    "hashtags": [
+      "#AsiViven",
+      "#Tanques",
+      "#Documental"
+    ],
+    "thumbnail_text": "4 EN 6M³",
+    "short_title": "¿Cómo Sobreviven 4 Personas Dentro de un Tanque?"
+  }
+}
