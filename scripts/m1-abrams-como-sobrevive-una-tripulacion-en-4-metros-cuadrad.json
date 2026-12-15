@@ -1,0 +1,545 @@
+{
+  "plan": {
+    "question": "¿Cómo logra sobrevivir una tripulación de cuatro personas dentro de un tanque de combate durante misiones prolongadas?",
+    "title": "Así es la vida dentro de un tanque M1 Abrams de 60 toneladas",
+    "hook": "Un espacio hermético del tamaño de un armario grande, temperaturas que superan los 50 grados Celsius y un ruido de motor de 110 decibeles. Así arranca la jornada para cuatro personas atrapadas en una caja de acero blindado.",
+    "chapters": [
+      {
+        "title": "4 metros cuadrados y 60 toneladas de acero",
+        "goal": "Enganchar al espectador mostrando la claustrofobia extrema del habitáculo y formular la pregunta central del video.",
+        "share": 0.08
+      },
+      {
+        "title": "El reparto del espacio: 4 roles en un espacio reducido",
+        "goal": "Explicar las funciones del comandante, tirador, cargador y conductor dentro de la torre y el chasis.",
+        "share": 0.1
+      },
+      {
+        "title": "Temperaturas de 50 grados: el reto del clima interior",
+        "goal": "Describir el impacto del calor del motor, el clima exterior y los sistemas de ventilación o filtrado NBQ.",
+        "share": 0.12
+      },
+      {
+        "title": "Sin baño ni privacidad: 72 horas sin abandonar la torre",
+        "goal": "Detallar cómo gestionan las necesidades fisiológicas y la higiene personal en operaciones continuadas.",
+        "share": 0.12
+      },
+      {
+        "title": "110 decibeles continuos y la pérdida del sentido espacial",
+        "goal": "Analizar la acústica interna, el uso permanente de cascos con intercomunicador y la visibilidad limitada a periscopios.",
+        "share": 0.11
+      },
+      {
+        "title": "Comer a 60 km/h: raciones MRE entre munición real",
+        "goal": "Mostrar cómo se prepara y consume la comida en un entorno inestable y rodeado de proyectiles de 120 milímetros.",
+        "share": 0.11
+      },
+      {
+        "title": "Turnos de sueño de 2 horas sobre el blindaje",
+        "goal": "Explicar la privación del sueño, las rutinas de guardia y la ergonomía de dormir sobre el asiento o la cubierta del motor.",
+        "share": 0.12
+      },
+      {
+        "title": "La psicología de tripular un coloso de blindaje Chobham",
+        "goal": "Examinar la cohesión de equipo, el estrés de combate y la dependencia mutua absoluta entre los cuatro tripulantes.",
+        "share": 0.12
+      },
+      {
+        "title": "La clave de la supervivencia en el blindaje moderno",
+        "goal": "Sintetizar y responder a la pregunta central del documental evaluando el equilibrio entre tecnología, disciplina y resistencia humana.",
+        "share": 0.12
+      }
+    ],
+    "sources": [
+      "The Tank Museum (Bovington, Reino Unido) - Archivos de vida a bordo y manuales de tripulación",
+      "U.S. Army Armor School - Manual de Campo FM 17-15: Tank Platoon",
+      "Deutsches Panzermuseum Munster - Documentación sobre ergonomía en carros de combate",
+      "Tom Clancy - Armored Cavalry: A Guided Tour of an Armored Cavalry Regiment (Berkley Books)"
+    ],
+    "minutes": 20.0,
+    "topic": "La vida dentro de un tanque"
+  },
+  "scenes": [
+    {
+      "text": "Un espacio hermético del tamaño de un armario grande, temperaturas que superan los 50 grados Celsius y un ruido de motor de 110 decibeles. Así arranca la jornada para cuatro personas atrapadas en una caja de acero blindado.",
+      "query": "M1 Abrams interior claustrophobic",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Cutaway of an M1 Abrams main battle tank, showing the cramped interior of the turret and hull, four crew members positioned in their stations amidst complex machinery, desert environment."
+    },
+    {
+      "text": "El M1 Abrams pesa 60 toneladas, pero para su tripulación, el mundo se reduce a apenas 4 metros cuadrados. Es un entorno donde cada centímetro está ocupado por sistemas hidráulicos, munición y cables.",
+      "query": "tank armor cross section",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Cutaway view of a heavy battle tank, interior focus on the turret basket and ammunition storage, highlighting the limited space where crew members operate, industrial aesthetic."
+    },
+    {
+      "text": "No hay puertas, ni ventanas, ni salidas rápidas si algo falla. La tripulación vive, trabaja y descansa rodeada de blindaje compuesto y tecnología de combate de alta precisión.",
+      "query": "tank internal view periscope",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Detailed cutaway of a modern tank turret, highlighting the commander and gunner seats, technical layout of the fire control systems inside the armored shell, military operational setting."
+    },
+    {
+      "text": "Pasar días enteros aquí dentro exige una disciplina física y mental fuera de lo común. Cómo logran estos cuatro hombres mantener la cordura y la eficacia bajo una presión extrema es el verdadero enigma.",
+      "query": "tank crew inside hatch",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Cutaway of a battle tank showing the crew stations, soldiers interacting with displays and controls, cramped environment with high-tech equipment inside the armored hull."
+    },
+    {
+      "text": "Hoy vamos a explorar el interior de este gigante. Analizaremos cómo se sobrevive cuando el refugio es, al mismo tiempo, el lugar de trabajo más hostil que existe.",
+      "query": "M1 Abrams tank driving",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Cutaway illustration of a main battle tank, showing the engine compartment and the crew compartment, technical cutaway style revealing the internal structure of the armored vehicle."
+    },
+    {
+      "text": "El M1 Abrams divide a sus cuatro ocupantes en dos zonas claramente diferenciadas: el chasis y la torre. En la sección frontal del chasis se encuentra una cavidad aislada para el conductor. Los otros tres tripulantes se apretujan dentro de la torre giratoria principal.",
+      "query": "m1 abrams interior crew positions",
+      "kind": "video",
+      "chapter": 1,
+      "image": "cutaway diagram of an M1 Abrams main battle tank, showing the interior division between the driver in the front hull and three crew members inside the turret, modern military aesthetics"
+    },
+    {
+      "text": "El conductor viaja prácticamente tumbado sobre su espalda debido al bajo perfil del frontal. Su única conexión con el exterior proviene de tres pequeños periscopios. Controla la dirección y aceleración de sesenta toneladas de acero mediante un manillar en forma de T.",
+      "query": "m1 abrams driver compartment",
+      "kind": "video",
+      "chapter": 1,
+      "image": "cutaway of the front hull of an M1 Abrams tank, a soldier reclined back in the driver seat holding T-bar steering controls, looking through periscopes"
+    },
+    {
+      "text": "A la izquierda del cañón de ciento veinte milímetros se ubica el cargador. Es el único miembro que trabaja de pie o inclinado. Su misión requiere un esfuerzo físico colosal: levantar y encajar proyectiles de más de veinte kilos en apenas cinco segundos.",
+      "query": "tank loader m1 abrams 120mm",
+      "kind": "video",
+      "chapter": 1,
+      "image": "cutaway of an M1 Abrams tank turret left side, showing a loader standing inside the tight space loading a large 120mm artillery shell into the gun breech"
+    },
+    {
+      "text": "En el lado derecho se acomoda el tirador en un asiento estrecho. Sus ojos permanecen pegados a las miras ópticas y térmicas de alta precisión. Opera el joystick de puntería y ejecuta el disparo una vez que identifica el objetivo designado.",
+      "query": "m1 abrams gunner optics interior",
+      "kind": "video",
+      "chapter": 1,
+      "image": "cutaway of an M1 Abrams tank turret right side, showing a gunner seated in a compact space operating thermal sight controls and aiming joysticks"
+    },
+    {
+      "text": "Ubicado inmediatamente por encima y detrás del tirador, el comandante supervisa toda la operación. Coordina las comunicaciones por radio, vigila el entorno a través de su cúpula de visores y tiene la capacidad de anular los mandos del tirador si detecta una amenaza prioritaria.",
+      "query": "m1 abrams tank commander station",
+      "kind": "video",
+      "chapter": 1,
+      "image": "cutaway of an M1 Abrams tank turret upper right section, showing the tank commander sitting above the gunner, looking through cupola optics and operating radios"
+    },
+    {
+      "text": "Tres de los hombres se desplazan solidariamente con la torre sobre un piso suspendido llamado cesta. El conductor permanece separado en la proa del tanque. Esta arquitectura convierte al equipo de cuatro en un único organismo donde la falta de espacio exige perfecta coordinación.",
+      "query": "m1 abrams turret basket rotation",
+      "kind": "video",
+      "chapter": 1,
+      "image": "cutaway of an entire M1 Abrams tank, highlighting the suspended rotating turret basket with three crew members inside and the driver seated separately in the front hull"
+    },
+    {
+      "text": "El verdadero enemigo no siempre es visible en el campo de batalla. Dentro del M1 Abrams, el calor se convierte en una constante que pone a prueba la resistencia física de los tripulantes.",
+      "query": "M1 Abrams interior heat",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of an M1 Abrams tank, glowing hot engine block at the rear separated by bulkhead, crew sweating inside the cramped fighting compartment."
+    },
+    {
+      "text": "El motor de turbina de gas genera temperaturas extremas. En regiones desérticas, el calor del ambiente se suma a la radiación térmica del motor, elevando la temperatura interna por encima de los 50 grados.",
+      "query": "gas turbine engine heat",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of an M1 Abrams showing the turbine engine compartment, heat waves radiating through the steel armor into the crew section."
+    },
+    {
+      "text": "El aire estancado se vuelve denso y difícil de respirar. La ventilación interna depende de sistemas eléctricos que deben funcionar bajo condiciones de uso intensivo y constante.",
+      "query": "tank internal ventilation system",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of a modern battle tank, highlighting the ventilation ducts and air filtration units integrated into the turret ceiling."
+    },
+    {
+      "text": "Para evitar la entrada de contaminantes, el tanque utiliza un sistema de sobrepresión. Este dispositivo filtra el aire externo para proteger a los soldados de amenazas nucleares, biológicas o químicas.",
+      "query": "NBC protection system tank",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of a military vehicle, showing the NBC filtration unit connected to the crew compartment, maintaining air purity inside the armored hull."
+    },
+    {
+      "text": "Cuando el sistema de filtrado está activado, el tanque debe permanecer sellado herméticamente. Esto detiene cualquier circulación de aire fresco, convirtiendo la cabina en un horno cerrado.",
+      "query": "closed tank hatch interior",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of an M1 Abrams with hatches locked shut, air flow arrows showing internal circulation restricted by the NBC protection system."
+    },
+    {
+      "text": "La humedad del cuerpo humano y la falta de ventilación natural aceleran el agotamiento. La fatiga por calor es una amenaza real que puede comprometer la capacidad de reacción del equipo.",
+      "query": "exhausted soldier inside tank",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of tank turret, crew members wiping sweat while monitoring screens in a confined, high-temperature environment."
+    },
+    {
+      "text": "Cada tripulante intenta mantenerse hidratado, pero el espacio limitado restringe el movimiento. La prioridad es mantener los sistemas operativos mientras el cuerpo lucha por regular su temperatura.",
+      "query": "soldier drinking water tank",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of a tank interior, crew member reaching for a water canteen in the limited storage space next to ammunition racks."
+    },
+    {
+      "text": "La tecnología de blindaje Chobham es inigualable, pero el confort no fue una prioridad en su diseño. La supervivencia depende de la capacidad de los hombres para soportar este clima artificial durante largas horas.",
+      "query": "armored vehicle interior lighting",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cutaway of an M1 Abrams hull showing the composite armor layers, crew sitting in tight quarters under dim red tactical lighting."
+    },
+    {
+      "text": "Durante operaciones continuadas de hasta setenta y dos horas, las escotillas permanecen selladas. El habitáculo se convierte en la única vivienda de la tripulación. En este entorno de alta amenaza, abandonar la torre para atender una necesidad básica simplemente no es una opción.",
+      "query": "military tank crew inside",
+      "kind": "video",
+      "chapter": 3,
+      "image": "cutaway of an M1 Abrams tank turret, four crew members sitting in tight spaces surrounded by electronic controls and ammo racks, daytime desert light filtered through periscopes"
+    },
+    {
+      "text": "El manejo de las necesidades fisiológicas exige una disciplina estricta. Para los desechos líquidos, los tanquistas recurren a botellas de plástico vacías o bolsas sanitarias de polímero con gel absorbente. Cada tripulante debe gestionar su propio espacio sin interferir con las operaciones.",
+      "query": "tank crew inside turret",
+      "kind": "photo",
+      "chapter": 3,
+      "image": "cutaway of an M1 Abrams interior showing the gunner and loader compartments with small storage bins, crew gear, and tightly packed equipment under dim internal red lighting"
+    },
+    {
+      "text": "Para la materia sólida, la situación es aún más delicada. Se utilizan bolsas desinfectantes selladas que se acumulan temporalmente en contenedores especiales o en zonas aisladas de la torre. El olor se combate con agentes químicos, pero la acumulación de gases es un desafío constante.",
+      "query": "military emergency hygiene kit",
+      "kind": "video",
+      "chapter": 3,
+      "image": "cutaway of an M1 Abrams loader area, showing sealed waste containers placed in dedicated storage racks near the main 120mm ammunition compartment"
+    },
+    {
+      "text": "El conductor sufre la peor parte de esta logística. Aislado en la parte frontal del chasis, no tiene contacto directo con el resto de los tripulantes. Debe realizar sus necesidades en una postura semi-reclinada, pasando las bolsas hacia la torre únicamente cuando el vehículo se detiene.",
+      "query": "tank driver compartment interior",
+      "kind": "video",
+      "chapter": 3,
+      "image": "cutaway of the driver compartment of an M1 Abrams tank, showing the driver reclining in a narrow seat surrounded by steering yokes and foot pedals, illuminated by instrument panels"
+    },
+    {
+      "text": "La higiene personal se reduce a lo estrictamente esencial. Sin agua corriente, las toallitas húmedas y el gel antibacteriano son los únicos recursos para evitar infecciones cutáneas. El polvo del desierto y la grasa del cañón se adhieren a la piel durante días.",
+      "query": "soldier cleaning face wipes",
+      "kind": "photo",
+      "chapter": 3,
+      "image": "cutaway of an M1 Abrams commander station, showing a crew member using wet wipes to clean grease from his face, tactical maps and radio units visible in the background"
+    },
+    {
+      "text": "El ambiente interior se vuelve sofocante con el paso de las horas. La mezcla de sudor acumulado, residuos de pólvora quemada y gases de combustión crea una atmósfera muy densa. La ventilación de filtrado ayuda a circular el aire, pero no elimina los olores por completo.",
+      "query": "tank interior ventilation controls",
+      "kind": "video",
+      "chapter": 3,
+      "image": "cutaway of an M1 Abrams tank showing the air filtration unit on the side of the turret connected to crew breathing hoses and ventilation ducts inside a cramped compartment"
+    },
+    {
+      "text": "La pérdida total de la privacidad pone a prueba la convivencia militar. Compartir cuatro metros cuadrados sin intimidad requiere dejar de lado cualquier pudor. La confianza y el respeto mutuo son indispensables para mantener la estabilidad emocional y evitar fricciones internas.",
+      "query": "military soldiers inside armor",
+      "kind": "photo",
+      "chapter": 3,
+      "image": "cutaway of an M1 Abrams turret during night operations, showing commander and gunner working side by side in tight quarters under low ambient control lights"
+    },
+    {
+      "text": "Mantener la limpieza básica dentro del blindaje no solo es una cuestión de salud, sino de moral. Una vez adaptados a estas condiciones de encierro, la tripulación debe enfrentar el siguiente desafío cotidiano: cómo alimentarse durante la marcha a alta velocidad.",
+      "query": "tank riding desert terrain",
+      "kind": "video",
+      "chapter": 3,
+      "image": "cutaway of an M1 Abrams tank moving across rough terrain, showing crew members braced in their seats while holding military ration packs inside the moving hull"
+    },
+    {
+      "text": "El rugido constante de la turbina de gas de mil quinientos caballos de fuerza, junto al choque de las cadenas sobre el terreno, genera un ruido interno que alcanza los ciento diez decibeles. Dentro de este habitáculo de acero, sin protección adecuada, la pérdida auditiva permanente ocurriría en cuestión de pocos minutos.",
+      "query": "m1 abrams tank interior noise",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Cutaway illustration of an M1 Abrams tank in motion, showing the massive gas turbine engine vibrating in the rear compartment and steel tracks turning underneath."
+    },
+    {
+      "text": "Para comunicarse dentro de este entorno ensordecedor, la tripulación debe utilizar de forma permanente un casco con cancelación activa de ruido e intercomunicador integrado. Cada orden de tiro, orientación de marcha y aviso de peligro se transmite exclusivamente a través del circuito de audio interno.",
+      "query": "tank crew wearing helmets intercom",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Cutaway diagram of the tank turret interior, showing crew members wearing padded CVC helmets with boom microphones speaking into the radio system."
+    },
+    {
+      "text": "Si el sistema de comunicación sufre un fallo en pleno despliegue, el equipo queda sumido en un aislamiento auditivo casi total. En una situación de combate, la interrupción del audio paraliza inmediatamente la capacidad de los cuatro tripulantes para responder en equipo a las amenazas exteriores.",
+      "query": "military tank radio control panel",
+      "kind": "photo",
+      "chapter": 4,
+      "image": "Cutaway illustration focusing on the interior communications box inside a battle tank turret, with heavy electrical cabling mounted against armored steel walls."
+    },
+    {
+      "text": "Al impacto acústico se suma una severa distorsión provocada por la falta de visión directa del entorno. Ninguno de los tripulantes dispone de una ventana tradicional hacia el exterior; la realidad que rodea al coloso queda reducida a la reducida perspectiva de los periscopios y las pantallas térmicas.",
+      "query": "tank periscope view interior",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Cutaway view of the gunner and commander stations inside an Abrams turret, showing small optical periscope blocks and glowing green thermal imaging screens."
+    },
+    {
+      "text": "El conductor, ubicado en el chasis frontal en una postura casi recostada hacia atrás, cuenta únicamente con tres periscopios para guiar esta masa de sesenta toneladas. Su campo visual directo se limita a noventa grados frontales, dejando amplios puntos ciegos a los costados del vehículo.",
+      "query": "tank driver position hull interior",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Cutaway illustration of the front hull section, showing the driver in a reclining seat looking up into three prism periscopes under the heavy front armor hatch."
+    },
+    {
+      "text": "Esta restricción visual provoca una progresiva desorientación espacial en la tripulación. Tras varias horas avanzando a gran velocidad sobre terrenos irregulares, el oído interno percibe inclinaciones y giros bruscos sin que la vista pueda tomar como referencia una línea de horizonte real.",
+      "query": "tank driving offroad fast terrain",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Cutaway view of a main battle tank crossing uneven desert dunes, revealing the inner compartment tilted sideways while crew members brace against their harnesses."
+    },
+    {
+      "text": "El cerebro debe acostumbrarse a interpretar los desplazamientos de la máquina a través de la vibración del blindaje y las instrucciones por voz. Superar este desafío acústico y visual exige una fe absoluta en los instrumentos y en la sincronización perfecta de todo el equipo.",
+      "query": "tank crew working inside turret",
+      "kind": "photo",
+      "chapter": 4,
+      "image": "Cutaway of an M1 Abrams tank turret illuminated by red night-vision lighting, showing all four crew members coordinated at their respective positions."
+    },
+    {
+      "text": "La logística de alimentación dentro del Abrams no permite pausas. Mientras el tanque se desplaza a sesenta kilómetros por hora sobre terreno irregular, la tripulación debe ingerir sus raciones MRE entre munición real.",
+      "query": "M1 Abrams interior movement",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cutaway of an M1 Abrams tank interior, showing the cramped space between the 120mm ammunition storage and the crew members, highlighting the proximity of weapons to the eating area."
+    },
+    {
+      "text": "El espacio es tan limitado que los proyectiles de ciento veinte milímetros actúan como parte del mobiliario. Los tripulantes utilizan cajas de munición como improvisadas mesas para abrir sus paquetes de comida.",
+      "query": "military rations MRE",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Close up cutaway of the tank turret interior, showing shells stacked vertically and a crew member balancing a food pouch on the metallic surface of a storage rack."
+    },
+    {
+      "text": "No hay cocinas ni sistemas de preparación de alimentos complejos. Se recurre a calentadores químicos que se activan con una pequeña cantidad de agua para elevar la temperatura de la comida en pocos minutos.",
+      "query": "MRE chemical heater",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cutaway of the tank compartment, focusing on a crew member activating a flameless ration heater, with the interior bathed in the dim light of the control consoles."
+    },
+    {
+      "text": "Comer requiere una técnica precisa para evitar que el contenido se derrame con los saltos del vehículo. Un brazo sostiene el paquete mientras el otro mantiene el equilibrio apoyado contra el chasis blindado.",
+      "query": "tank driving offroad",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cutaway view of the interior showing the driver and loader bracing themselves against the walls of the tank while trying to consume food during rough terrain navigation."
+    },
+    {
+      "text": "Los residuos se gestionan con rigor extremo dentro del tanque. Cada envoltorio, plástico o resto orgánico debe guardarse en bolsas estancas para evitar la acumulación de desechos en un espacio vital de cuatro metros cuadrados.",
+      "query": "trash management military",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cutaway of the tank turret, highlighting the small, organized storage areas where soldiers stash their waste to maintain a clean working environment."
+    },
+    {
+      "text": "La hidratación es constante a pesar del entorno. Se utilizan bolsas de agua con tubos de succión que permiten beber sin necesidad de retirar las manos de los controles o soltar la cuchara.",
+      "query": "soldier drinking water tube",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cutaway showing the commander using a hydration bladder tube while keeping his eyes fixed on the periscope display, inside the modern combat vehicle."
+    },
+    {
+      "text": "Este acto cotidiano se convierte en un ejercicio de disciplina. La tripulación se alimenta por turnos para asegurar que, en todo momento, al menos tres personas mantengan la vigilancia operativa del entorno.",
+      "query": "tank crew surveillance",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cutaway of the tank cabin showing the crew in a coordinated rotation, where one person eats while the others remain focused on the tactical screens and weapon systems."
+    },
+    {
+      "text": "Cuando la operatividad lo permite, el descanso se convierte en el recurso más escaso y valioso. El ciclo de sueño se fragmenta en turnos de apenas dos horas para mantener la alerta constante.",
+      "query": "tank crew sleeping exhaustion",
+      "kind": "video",
+      "chapter": 6,
+      "image": "cutaway of an M1 Abrams tank, three crew members alert in the turret while one soldier attempts to rest on the narrow commander seat, military interior, modern era."
+    },
+    {
+      "text": "No existen camas ni espacios destinados al reposo. Cada tripulante debe adaptar su cuerpo a la irregularidad del metal y al equipo almacenado en la torre.",
+      "query": "cramped tank interior",
+      "kind": "video",
+      "chapter": 6,
+      "image": "cutaway of an Abrams tank interior showing the tight space between the main gun breech and the hull, equipment stored in every corner, dim red lighting."
+    },
+    {
+      "text": "El conductor es quien enfrenta el reto más complejo al intentar dormir en su compartimento aislado. Su asiento es una estructura reclinable que apenas permite una posición semi sentada.",
+      "query": "tank driver compartment",
+      "kind": "video",
+      "chapter": 6,
+      "image": "cutaway of the M1 Abrams hull focusing on the driver position, tight space with complex controls, soldier trying to find a comfortable posture in a restricted area."
+    },
+    {
+      "text": "En el exterior, el ruido del motor de turbina es constante y vibrante. Los soldados aprenden a ignorar el zumbido metálico que recorre toda la estructura del vehículo.",
+      "query": "gas turbine engine tank",
+      "kind": "video",
+      "chapter": 6,
+      "image": "cutaway of the rear section of an M1 Abrams showing the powerful turbine engine and its connection to the fighting compartment, steel plating details."
+    },
+    {
+      "text": "A menudo, el cansancio acumulado obliga a cerrar los ojos sobre el blindaje exterior. Algunos aprovechan las cubiertas del motor, que emiten un calor residual constante durante las noches frías.",
+      "query": "soldier resting on tank",
+      "kind": "photo",
+      "chapter": 6,
+      "image": "cutaway profile of a modern tank in a desert environment, a soldier lying on the rear deck near the engine exhaust, night scene with stars above."
+    },
+    {
+      "text": "La privación de sueño prolongada afecta los reflejos y la capacidad de toma de decisiones. Por ello, el sistema de guardias nunca se detiene, asegurando que siempre haya un par de ojos atentos a los periscopios.",
+      "query": "tank periscope view",
+      "kind": "video",
+      "chapter": 6,
+      "image": "cutaway of the turret showing the commander looking through the thermal sight, light patterns on the screen, contrast between the dark interior and the bright monitor."
+    },
+    {
+      "text": "La ergonomía es inexistente. Los músculos se tensan y el cuerpo se adormece en posiciones antinaturales rodeado de municiones de 120 milímetros.",
+      "query": "tank ammunition storage",
+      "kind": "video",
+      "chapter": 6,
+      "image": "cutaway of the turret bustle rack showing the storage of ammunition rounds, soldier resting inches away from the projectiles, tactical gear scattered."
+    },
+    {
+      "text": "Despertar en medio de una misión requiere una transición inmediata. El soldado pasa del letargo al estado de alerta máxima en segundos, listo para operar el sistema de armas.",
+      "query": "tank crew alert",
+      "kind": "video",
+      "chapter": 6,
+      "image": "cutaway of the interior showing a soldier waking up and immediately reaching for the weapon controls, intense atmosphere inside the steel cabin."
+    },
+    {
+      "text": "La convivencia en el M1 Abrams va más allá de la operatividad técnica. Cuatro personas dependen de los reflejos y la estabilidad emocional de sus compañeros para sobrevivir en un entorno hostil.",
+      "query": "tank crew communication",
+      "kind": "video",
+      "chapter": 7,
+      "image": "cutaway of an M1 Abrams interior showing the four crew members at their stations, technical atmosphere of the 1990s, highlighting the confined space between the turret and the hull."
+    },
+    {
+      "text": "El blindaje Chobham ofrece una protección excepcional, pero crea una burbuja de aislamiento absoluto. Fuera del vehículo, el mundo es una amenaza constante que solo se percibe a través de pantallas y periscopios.",
+      "query": "tank interior periscope",
+      "kind": "video",
+      "chapter": 7,
+      "image": "cutaway of a modern main battle tank, showing the crew looking through narrow optical periscopes, displaying the dense composite armor layers surrounding the crew compartment."
+    },
+    {
+      "text": "El comandante es el eje central de este ecosistema humano. Su voz es la única guía cuando la confusión del combate nubla el juicio del resto del equipo.",
+      "query": "tank commander headset",
+      "kind": "video",
+      "chapter": 7,
+      "image": "cutaway focusing on the commander station inside the turret, showing the commander interacting with the fire control system, surrounded by complex dashboard electronics."
+    },
+    {
+      "text": "La cohesión se convierte en una herramienta de seguridad más. Un error de comunicación o un momento de pánico individual compromete la integridad del coloso de 60 toneladas.",
+      "query": "soldiers talking inside tank",
+      "kind": "video",
+      "chapter": 7,
+      "image": "cutaway showing the internal layout of a tank with four soldiers sitting in their respective positions, emphasizing the proximity and reliance between each crew member."
+    },
+    {
+      "text": "El estrés acumulado durante las misiones prolongadas pone a prueba la paciencia de cada tripulante. La falta de espacio personal obliga a un ejercicio constante de tolerancia y respeto mutuo.",
+      "query": "tired tank crew",
+      "kind": "video",
+      "chapter": 7,
+      "image": "cutaway revealing the cramped conditions inside the fighting compartment, with crew members resting briefly in their seats amidst ammunition racks and hydraulic systems."
+    },
+    {
+      "text": "La psicología de grupo es determinante para mantener la eficiencia operativa. El entrenamiento riguroso busca que el equipo reaccione como un solo organismo ante las emergencias.",
+      "query": "military tank training",
+      "kind": "video",
+      "chapter": 7,
+      "image": "cutaway of a tank hull showing the driver's station and the turret basket, illustrating the mechanical connection between the crew's actions and the tank's movement."
+    },
+    {
+      "text": "No hay espacio para el individualismo dentro de este blindaje de alta tecnología. Cada tripulante conoce a la perfección las debilidades y fortalezas de sus compañeros de máquina.",
+      "query": "tank crew teamwork",
+      "kind": "video",
+      "chapter": 7,
+      "image": "cutaway showing the interaction between the loader and the gunner, with shells stored securely near them in a tactical combat environment."
+    },
+    {
+      "text": "Cuando la escotilla se cierra, el exterior desaparece. El vínculo entre ellos es el único ancla a la realidad en medio de la intensidad del despliegue militar.",
+      "query": "closing tank hatch",
+      "kind": "video",
+      "chapter": 7,
+      "image": "cutaway view of a tank being sealed, showing the transition from the external world to the isolated, illuminated interior where the four crew members focus on their mission."
+    },
+    {
+      "text": "La supervivencia dentro de este coloso no depende de un solo factor. Es una combinación precisa de tecnología de punta, disciplina férrea y la resistencia física de sus ocupantes.",
+      "query": "M1 Abrams tank interior",
+      "kind": "video",
+      "chapter": 8,
+      "image": "Cutaway of an M1 Abrams tank interior showing the four crew stations, highlighting the digital systems and the thick armor layers, modern military setting."
+    },
+    {
+      "text": "El blindaje Chobham protege el cuerpo, pero es la rutina diaria lo que protege la mente. Cada procedimiento está diseñado para reducir la fatiga en un entorno hostil.",
+      "query": "tank crew training",
+      "kind": "video",
+      "chapter": 8,
+      "image": "Cutaway of a modern main battle tank revealing the crew working in synchronization within the tight turret space, technical displays glowing in the dim light."
+    },
+    {
+      "text": "La tecnología de filtrado NBQ y la climatización mantienen las constantes vitales bajo control. Sin estos sistemas, el agotamiento térmico incapacitaría a la tripulación en pocas horas.",
+      "query": "military tank ventilation",
+      "kind": "video",
+      "chapter": 8,
+      "image": "Cross section of an armored vehicle engine and cooling system, showing the airflow paths into the crew compartment, industrial military design."
+    },
+    {
+      "text": "Sin embargo, la máquina es inútil sin la cohesión de los cuatro hombres. Ellos dependen de la confianza absoluta para ejecutar tareas complejas en condiciones de estrés extremo.",
+      "query": "soldiers inside tank",
+      "kind": "video",
+      "chapter": 8,
+      "image": "Cutaway view showing the interdependence of the four crew members, each at their station with hands on controls, realistic interior lighting."
+    },
+    {
+      "text": "La disciplina es el combustible invisible que hace avanzar al tanque. Cumplir con los turnos de guardia y mantener el equipo operativo permite superar los límites biológicos.",
+      "query": "tank crew night watch",
+      "kind": "video",
+      "chapter": 8,
+      "image": "Cutaway of a tank at night, showing the commander and gunner on watch while the others rest in cramped positions, cold tactical environment."
+    },
+    {
+      "text": "La supervivencia real es el equilibrio entre el acero que les rodea y la voluntad humana de cumplir la misión. Es un ejercicio constante de adaptación y control de impulsos.",
+      "query": "tank battlefield view",
+      "kind": "video",
+      "chapter": 8,
+      "image": "Detailed cutaway of a main battle tank turret, highlighting the ammunition storage and the surrounding protective armor layers, technical blueprints style."
+    },
+    {
+      "text": "Sobreviven porque el tanque no es solo un arma, es su hogar, su refugio y su puesto de combate. Han aprendido a habitar el vacío entre la tecnología y el instinto.",
+      "query": "military armor vehicle",
+      "kind": "video",
+      "chapter": 8,
+      "image": "Cutaway of a modern tank showing the crew resting in their seats, surrounded by advanced communication and fire control electronics, authentic military atmosphere."
+    },
+    {
+      "text": "Entender la vida en este gigante es comprender la fragilidad humana protegida por la ingeniería. Qué otro gigante deberíamos explorar en el próximo video, déjalo en los comentarios.",
+      "query": "tank driving away",
+      "kind": "video",
+      "chapter": 8,
+      "image": "Exterior view of an M1 Abrams tank moving through a dusty landscape, with the hatch open showing the silhouette of the crew, modern desert warfare."
+    }
+  ],
+  "meta": {
+    "title": "M1 Abrams: Cómo sobrevive una tripulación en 4 metros cuadrados",
+    "description": "Adentrarse en un tanque M1 Abrams es entrar en un mundo donde el espacio y el confort no existen. Cuatro soldados conviven en un entorno blindado de 60 toneladas, enfrentándose a temperaturas extremas, ruidos ensordecedores y una falta total de privacidad mientras operan una de las máquinas de combate más avanzadas del planeta.\n\nEn este episodio analizamos la logística diaria de una tripulación que debe permanecer sellada dentro de este gigante durante jornadas prolongadas. Descubriremos cómo gestionan el calor, la higiene y las necesidades básicas sin abandonar nunca su puesto de combate en un habitáculo donde cada centímetro cuenta.",
+    "tags": [
+      "M1 Abrams",
+      "tanque",
+      "ejercito",
+      "blindado",
+      "tecnologia militar",
+      "documental",
+      "vida militar",
+      "guerra",
+      "historia militar",
+      "ingenieria",
+      "asi viven",
+      "tripulacion",
+      "vehiculos militares"
+    ],
+    "hashtags": [
+      "#M1Abrams",
+      "#Documental",
+      "#AsiViven"
+    ],
+    "thumbnail_text": "50 GRADOS",
+    "short_title": "Vivir dentro de un tanque M1 Abrams"
+  }
+}
