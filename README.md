@@ -69,7 +69,7 @@ Repo > **Settings > Secrets and variables > Actions > New repository secret**.
 
 Ixtiyoriy sozlamalar (**Variables** yorlig'i):
 - `ACCENT`: `latam` (standart, Lotin Amerikasi talaffuzi) yoki `es` (Ispaniya talaffuzi)
-- `GEMINI_MODEL`: standart `gemini-2.5-flash`
+- `GEMINI_MODEL`: standart `gemini-3.5-flash` (ishlamasa tizim o'zi `gemini-3.1-flash-lite` ga o'tadi)
 - `LLM_ORDER`: standart `gemini,groq`
 - `AI_IMAGE_STEPS`: AI rasm sifati, 1 dan 8 gacha (standart `4`; 8 chiroyliroq, lekin limit ikki baravar tez tugaydi)
 - `AI_IMAGE_MAX`: bitta videoga eng ko'p nechta AI rasm (standart `120`)
