@@ -1,0 +1,137 @@
+"""Tekin stok video va rasmlar: Pexels va Pixabay.
+
+Kalitlar: PEXELS_API_KEY, PIXABAY_API_KEY (ikkalasi ham tekin).
+Pexels: soatiga 200, oyiga 20 000 so'rov. Pixabay: 60 soniyada 100 so'rov.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+import requests
+
+UA = {"User-Agent": "asiviven-video-pipeline/1.0"}
+_CACHE: dict = {}
+
+
+class _Resp:
+    def __init__(self, status_code: int, data):
+        self.status_code, self._data = status_code, data
+
+    def json(self):
+        return self._data
+
+
+def _get(url: str, headers: dict | None = None, params: dict | None = None):
+    """Bir xil qidiruvni qayta so'ramaslik uchun kesh (API limitlarini tejaydi)."""
+    key = (url, tuple(sorted((params or {}).items())))
+    if key not in _CACHE:
+        r = requests.get(url, headers=headers, params=params, timeout=30)
+        _CACHE[key] = _Resp(r.status_code, r.json() if r.status_code == 200 else None)
+    return _CACHE[key]
+
+
+def _download(url: str, path: Path) -> Path | None:
+    try:
+        with requests.get(url, headers=UA, stream=True, timeout=120) as r:
+            r.raise_for_status()
+            with open(path, "wb") as f:
+                for chunk in r.iter_content(1 << 20):
+                    f.write(chunk)
+        return path if path.stat().st_size > 10_000 else None
+    except requests.RequestException as e:
+        print(f"    yuklab bo'lmadi: {e}")
+        return None
+
+
+def _pexels_video(q: str, used: set):
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key:
+        return None
+    r = _get("https://api.pexels.com/videos/search", headers={"Authorization": key}, params={"query": q, "orientation": "landscape", "per_page": 40})
+    if r.status_code != 200:
+        return None
+    for v in r.json().get("videos", []):
+        vid = f"pexels-v-{v['id']}"
+        if vid in used:
+            continue
+        files = [f for f in v.get("video_files", [])
+                 if f.get("file_type") == "video/mp4" and (f.get("width") or 0) >= 1280]
+        if not files:
+            continue
+        best = min(files, key=lambda f: abs((f.get("width") or 0) - 1920))
+        credit = f"Video: {v.get('user', {}).get('name', 'Pexels')} (Pexels) {v.get('url', '')}"
+        return vid, best["link"], "video", credit
+    return None
+
+
+def _pixabay_video(q: str, used: set):
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return None
+    r = _get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 40})
+    if r.status_code != 200:
+        return None
+    for h in r.json().get("hits", []):
+        vid = f"pixabay-v-{h['id']}"
+        if vid in used:
+            continue
+        vids = h.get("videos", {})
+        pick = vids.get("large") if (vids.get("large") or {}).get("url") else vids.get("medium")
+        if pick and pick.get("url"):
+            return vid, pick["url"], "video", f"Video: {h.get('user', 'Pixabay')} (Pixabay) {h.get('pageURL', '')}"
+    return None
+
+
+def _pexels_photo(q: str, used: set):
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key:
+        return None
+    r = _get("https://api.pexels.com/v1/search", headers={"Authorization": key}, params={"query": q, "orientation": "landscape", "per_page": 40})
+    if r.status_code != 200:
+        return None
+    for p in r.json().get("photos", []):
+        pid = f"pexels-p-{p['id']}"
+        if pid not in used:
+            return pid, p["src"]["large2x"], "photo", f"Foto: {p.get('photographer', 'Pexels')} (Pexels) {p.get('url', '')}"
+    return None
+
+
+def _pixabay_photo(q: str, used: set):
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return None
+    r = _get("https://pixabay.com/api/", params={
+        "key": key, "q": q, "image_type": "photo", "orientation": "horizontal", "per_page": 40})
+    if r.status_code != 200:
+        return None
+    for h in r.json().get("hits", []):
+        pid = f"pixabay-p-{h['id']}"
+        if pid not in used:
+            return pid, h["largeImageURL"], "photo", f"Foto: {h.get('user', 'Pixabay')} (Pixabay) {h.get('pageURL', '')}"
+    return None
+
+
+def find_media(scene: dict, used: set, folder: Path):
+    """Sahna uchun material topib yuklaydi. (fayl, tur, kredit) yoki None qaytaradi."""
+    q = scene["query"]
+    words = q.split()
+    queries = [q] + ([" ".join(words[:2])] if len(words) > 2 else []) + ([words[0]] if words else [])
+    order = [_pexels_video, _pixabay_video, _pexels_photo, _pixabay_photo]
+    if scene.get("kind") == "photo":
+        order = [_pexels_photo, _pixabay_photo, _pexels_video, _pixabay_video]
+    for query in queries:
+        for fn in order:
+            try:
+                hit = fn(query, used)
+            except requests.RequestException:
+                hit = None
+            if not hit:
+                continue
+            mid, url, kind, credit = hit
+            ext = ".mp4" if kind == "video" else ".jpg"
+            path = _download(url, folder / f"{mid}{ext}")
+            if path:
+                used.add(mid)
+                return path, kind, credit
+    return None
