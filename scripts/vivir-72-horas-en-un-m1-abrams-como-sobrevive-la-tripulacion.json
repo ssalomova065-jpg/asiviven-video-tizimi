@@ -1,0 +1,123 @@
+{
+  "plan": {
+    "question": "¿Cómo sobreviven cuatro personas dentro de un tanque M1 Abrams durante misiones de 72 horas?",
+    "title": "Así es vivir dentro de un tanque de 60 toneladas en 2024",
+    "hook": "Imagina pasar tres días dentro de una caja de acero blindado más pequeña que un baño, con temperaturas que superan los 50 grados, ruido constante de turbine de gas y 40 proyectiles acumulados a pocos centímetros de tu espalda.",
+    "chapters": [
+      {
+        "title": "Cuatro hombres en 4 metros cuadrados",
+        "goal": "Presentar el espacio vital del tanque M1 Abrams, el rol de cada tripulante y plantear cómo se distribuyen en un entorno tan reducido.",
+        "share": 0.25
+      },
+      {
+        "title": "El motor de 1.500 caballos y el calor interno",
+        "goal": "Describir las condiciones físicas de la cabina: ruido constante de 90 decibelios, falta de espacio para dormir y el consumo de raciones MRE.",
+        "share": 0.4
+      },
+      {
+        "title": "72 horas de resistencia y disciplina",
+        "goal": "Explicar la rutina de turnos de vigilancia, los protocolos de higiene mínima y el trabajo en equipo que permite mantener la eficacia operativa.",
+        "share": 0.35
+      }
+    ],
+    "sources": [
+      "U.S. Army Technical Manual TM 9-2350-255-10 (Operator's Manual for Tank, Combat, Full-Tracked: 105-mm Gun, M1)",
+      "The Tank Museum Archives (Bovington, Reino Unido)",
+      "National Museum of the United States Army (Fort Belvoir, Virginia)",
+      "Deutsches Panzermuseum Munster (Alemania)"
+    ],
+    "minutes": 3.0,
+    "topic": "La vida dentro de un tanque"
+  },
+  "scenes": [
+    {
+      "text": "Imagina pasar tres días dentro de una caja de acero blindado más pequeña que un baño, con temperaturas que superan los 50 grados, ruido constante de turbina de gas y 40 proyectiles acumulados a pocos centímetros de tu espalda. Esta es la realidad a bordo del tanque M1 Abrams. Cuatro hombres comparten menos de cuatro metros cuadrados de espacio útil.",
+      "query": "m1 abrams interior compartment",
+      "kind": "video",
+      "chapter": 0,
+      "image": "cutaway of a modern M1 Abrams main battle tank, showing four soldiers crammed in tight interior compartments surrounded by control panels and ammunition racks, desert sun outside"
+    },
+    {
+      "text": "Dentro de este coloso militar, la distribución es milimétrica. En la torreta viajan el comandante, el tirador y el cargador. Abajo, casi tumbado cerca del suelo, el conductor maneja las 60 toneladas de blindaje. Sin margen de maniobra, la convivencia depende de una coordinación perfecta.",
+      "query": "m1 abrams tank crew",
+      "kind": "video",
+      "chapter": 0,
+      "image": "cutaway diagram of an M1 Abrams tank turret and front hull, highlighting the driver in a semi-reclined position and three crew members shoulder to shoulder in the upper section"
+    },
+    {
+      "text": "El corazón del Abrams es una turbina de gas de mil quinientos caballos de fuerza. Este motor genera un calor sofocante en el interior y un ruido constante que ronda los noventa decibelios. Sin los cascos de comunicación con cancelación de ruido, la audición sufriría daños en cuestión de minutos.",
+      "query": "abrams tank turbine engine",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Cutaway of a modern M1 Abrams main battle tank, showing the glowing gas turbine engine in the rear section while four soldiers in helmets work inside the tight turret."
+    },
+    {
+      "text": "El espacio para descansar es prácticamente inexistente. No existen literas ni asientos reclinables. Para dormir unos minutos, los tripulantes deben recostarse sobre el suelo de metal, apretados entre cajas de munición o encorvados en sus propios puestos de trabajo.",
+      "query": "tank interior crew sleep",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Detailed cutaway of a modern military tank turret at night, showing a soldier sleeping curled up near ammunition storage while another crew member stays alert at the optics."
+    },
+    {
+      "text": "La alimentación se limita a las raciones de combate MRE. Cada soldado consume sus alimentos dentro de la cabina utilizando calentadores químicos sin llama. Las bolsas de residuos se almacenan cuidadosamente para no interferir con los mecanismos de la torreta.",
+      "query": "soldier eating inside tank",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Cutaway view of a tank crew member eating a field ration packet inside a tight steel cabin surrounded by mechanical controls and electronic screens."
+    },
+    {
+      "text": "Respirar aire filtrado y soportar la vibración continua produce un agotamiento físico profundo. El calor generado por los sistemas mecánicos convierte la cabina en un recinto sofocante, donde la concentración debe mantenerse intacta a pesar del cansancio acumulado.",
+      "query": "m1 abrams interior soldiers",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Cutaway of an M1 Abrams tank during a prolonged mission, showing heat shimmering from the engine compartment while four crewmen operate controls in the cramped interior."
+    },
+    {
+      "text": "Para mantener la operatividad durante tres días continuos, la tripulación divide las jornadas en turnos estrictos de vigilancia. Mientras el comandante y el cargador monitorean los visores térmicos y la radio, el conductor y el artillero descansan breves períodos en sus propios asientos. Ningún sistema funciona sin la sincronización perfecta entre los cuatro hombres.",
+      "query": "m1 abrams crew interior",
+      "kind": "video",
+      "chapter": 2,
+      "image": "cutaway of an M1 Abrams main battle tank during a night mission, showing the commander and loader inside the turret looking at thermal screens while another crew member rests in his seat, desert environment outside"
+    },
+    {
+      "text": "La higiene se reduce a lo estrictamente indispensable. Se utilizan toallitas húmedas para limpiar el rostro y el sudor acumulado, mientras que los desechos corporales se gestionan mediante bolsas herméticas de uso militar. La disciplina interna es la única barrera contra el deterioro físico dentro de un espacio tan reducido.",
+      "query": "tank crew military routine",
+      "kind": "video",
+      "chapter": 2,
+      "image": "cutaway of the interior compartment of a modern heavy tank, showing soldiers storing water packs and personal gear in tightly packed storage racks, dim red tactical lighting inside"
+    },
+    {
+      "text": "Cuatro personas sobreviven 72 horas dentro del M1 Abrams transformando un entorno extremo en un organismo único, sustentado por turnos rotativos, hidratación constante y absoluta confianza mutua. Así es la vida en este coloso blindado. ¿Qué gigante de la ingeniería quieres que abramos en el próximo episodio?",
+      "query": "m1 abrams tank desert",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "detailed cross section illustration of an M1 Abrams tank showing all four crew positions in full gear working together inside the armor shell, dusty desert background"
+    }
+  ],
+  "meta": {
+    "title": "Vivir 72 horas en un M1 Abrams: ¿Cómo sobrevive la tripulación?",
+    "description": "El M1 Abrams es una mole de acero de 60 toneladas diseñada para el combate pesado. Detrás de su impresionante blindaje y su potente turbina de gas, cuatro personas deben convivir y operar en menos de cuatro metros cuadrados de espacio útil durante misiones de 72 horas continuas.\n\nDesde turnos de sueño sobre el suelo de metal hasta temperaturas que superan los 50 grados, descubre cómo es realmente la disciplina, la alimentación y la supervivencia extrema en el interior de uno de los tanques más avanzados del mundo.",
+    "tags": [
+      "m1 abrams",
+      "tanque abrams",
+      "vida en un tanque",
+      "tanque de guerra",
+      "asi viven",
+      "documental militar",
+      "blindados",
+      "vida militar",
+      "tanques de combate",
+      "tecnologia militar",
+      "supervivencia",
+      "ejercito",
+      "72 horas"
+    ],
+    "hashtags": [
+      "#M1Abrams",
+      "#Tanques",
+      "#AsiViven"
+    ],
+    "thumbnail_text": "72 HORAS DENTRO",
+    "short_title": "¿Cómo se vive 72 horas dentro de un M1 Abrams?"
+  }
+}
