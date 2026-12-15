@@ -33,7 +33,7 @@ on:
       ai_images:
         description: "AI kesma rasmlar: mix = har sahna boshida, all = hamma kadr, off = faqat stok"
         type: choice
-        options: [mix, all, off]
+        options: ['mix', 'all', 'off']
         default: mix
       subtitles:
         description: "Subtitrni videoga yopishtirish"
