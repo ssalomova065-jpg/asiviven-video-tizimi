@@ -46,6 +46,8 @@ VARIANTS = [
 
 def mode() -> str:
     m = os.environ.get("AI_IMAGES", "mix").strip().lower()
+    if m in ("false", "0", "no", "none"):  # YAML "off" -> false bo'lib qolishi mumkin
+        return "off"
     return m if m in ("off", "mix", "all") else "mix"
 
 
