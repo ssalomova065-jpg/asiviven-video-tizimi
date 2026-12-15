@@ -108,7 +108,7 @@ def generate(scene: dict, variant: int, folder: Path):
     headers = {"Authorization": f"Bearer {_key('CLOUDFLARE_API_TOKEN')}"}
     for attempt in range(3):
         try:
-            r = requests.post(url, headers=headers, json={"prompt": prompt, "steps": steps, "seed": seed},
+            r = requests.post(url, headers=headers, json={"prompt": prompt, "steps": steps},
                               timeout=120)
         except (requests.exceptions.InvalidHeader, requests.exceptions.InvalidURL, ValueError) as e:
             _stop(f"kalit yoki Account ID formati noto'g'ri: {str(e)[:80]}")
@@ -141,6 +141,9 @@ def generate(scene: dict, variant: int, folder: Path):
         if r.status_code >= 500:
             time.sleep(5 * (attempt + 1))
             continue
+        if r.status_code == 400 and "not allowed" in text:
+            _stop(f"so'rov formati qabul qilinmadi: {text[:160]}")  # har sahnada bir xil bo'ladi
+            return None
         print(f"    [AI rasm] {r.status_code}: {text}")  # masalan xavfsizlik filtri: bu sahnani o'tkazamiz
         return None
     return None
