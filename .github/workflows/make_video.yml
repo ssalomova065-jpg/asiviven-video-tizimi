@@ -86,7 +86,7 @@ jobs:
       AI_IMAGE_STEPS: ${{ vars.AI_IMAGE_STEPS || '4' }}
       AI_IMAGE_MAX: ${{ vars.AI_IMAGE_MAX || '120' }}
       YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
-      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
       LLM_ORDER: ${{ vars.LLM_ORDER || 'gemini,groq' }}
       ACCENT: ${{ vars.ACCENT || 'latam' }}
     steps:
