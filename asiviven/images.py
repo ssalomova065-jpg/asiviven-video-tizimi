@@ -20,6 +20,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import os
+import re
 import time
 from pathlib import Path
 
@@ -56,10 +57,20 @@ class _State:
     disabled_reason: str | None = None
 
 
+def _key(name: str) -> str:
+    """Secret qiymatini tozalaydi: nusxalashda qo'shilib qolgan bo'sh joy, yangi qator,
+    qo'shtirnoq yoki "Bearer " so'zini olib tashlaydi."""
+    v = os.environ.get(name, "")
+    v = re.sub(r"\s+", "", v).strip("\"'")
+    if v.lower().startswith("bearer"):
+        v = v[6:]
+    return v
+
+
 def available() -> bool:
     if mode() == "off":
         return False
-    if not (os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")):
+    if not (_key("CLOUDFLARE_ACCOUNT_ID") and _key("CLOUDFLARE_API_TOKEN")):
         if _State.disabled_reason is None:
             _State.disabled_reason = "CLOUDFLARE_ACCOUNT_ID yoki CLOUDFLARE_API_TOKEN berilmagan"
             print(f"    [AI rasm] o'chiq: {_State.disabled_reason}; stok material ishlatiladi")
@@ -93,12 +104,15 @@ def generate(scene: dict, variant: int, folder: Path):
     if out.exists() and out.stat().st_size > 10_000:
         return out, "photo", "AI"
     steps = max(1, min(8, int(os.environ.get("AI_IMAGE_STEPS", "4"))))
-    url = URL.format(account=os.environ["CLOUDFLARE_ACCOUNT_ID"])
-    headers = {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"}
+    url = URL.format(account=_key("CLOUDFLARE_ACCOUNT_ID"))
+    headers = {"Authorization": f"Bearer {_key('CLOUDFLARE_API_TOKEN')}"}
     for attempt in range(3):
         try:
             r = requests.post(url, headers=headers, json={"prompt": prompt, "steps": steps, "seed": seed},
                               timeout=120)
+        except (requests.exceptions.InvalidHeader, requests.exceptions.InvalidURL, ValueError) as e:
+            _stop(f"kalit yoki Account ID formati noto'g'ri: {str(e)[:80]}")
+            return None
         except requests.RequestException as e:
             print(f"    [AI rasm] tarmoq xatosi: {e}")
             time.sleep(5)
