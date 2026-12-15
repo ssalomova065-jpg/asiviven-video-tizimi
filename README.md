@@ -4,7 +4,8 @@ Bu tizim bitta mavzudan to'liq ispancha video yasaydi:
 
 1. **Ssenariy**: Gemini (tekin) yozadi, limit tugasa Groq (tekin) davom ettiradi.
 2. **Ovoz**: Kokoro (tekin, ochiq kodli) ispancha o'qiydi. Ovozlar: `em_alex`, `ef_dora`, `em_santa`.
-3. **Tasvir**: Pexels va Pixabay'dan tekin stok video va rasmlar.
+3. **Tasvir**: ichida odamlar ko'rinadigan AI kesma rasmlar (Cloudflare Workers AI, tekin) va
+   Pexels, Pixabay'dan tekin stok video va rasmlar. AI rasm chiqmasa, tizim o'zi stokka o'tadi.
 4. **Yig'ish**: FFmpeg 1920x1080 video, subtitr (.srt), miniatyura va 1080x1920 Short yasaydi.
 5. **Yuklash (ixtiyoriy)**: YouTube'ning rasmiy API'si orqali, parolsiz.
 
@@ -18,15 +19,38 @@ Uzunligi: 3, 10 yoki 20 daqiqa.
 | Secret nomi | Qayerdan | Majburiymi |
 |---|---|---|
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey : "Create API key" | Ha |
-| `PEXELS_API_KEY` | https://www.pexels.com/api/ : ro'yxatdan o'tib "Your API Key" | Ha |
+| `PEXELS_API_KEY` | https://www.pexels.com/api/ : ro'yxatdan o'tib "Your API Key" | Tavsiya (bo'lmasa Pixabay ishlaydi) |
 | `PIXABAY_API_KEY` | https://pixabay.com/api/docs/ : kirgandan keyin sahifada kalitingiz chiqadi | Tavsiya |
 | `GROQ_API_KEY` | https://console.groq.com/keys | Zaxira, tavsiya |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare > Workers AI > Use REST API (1a-bo'lim) | AI kesma rasmlar uchun |
+| `CLOUDFLARE_API_TOKEN` | o'sha sahifada "Create a Workers AI API Token" (1a-bo'lim) | AI kesma rasmlar uchun |
 | `YT_TOKEN_JSON` | 5-bo'lim (o'z kompyuteringizda bir marta) | Faqat avtomatik yuklash uchun |
 
 Kalitlarni hech kimga, hech qaysi chatga yubormang. Ular faqat GitHub Secrets'ga kiritiladi.
 
 Eslatma: Gemini'ning tekin rejasida Google yuborilgan matnlardan o'z mahsulotlarini yaxshilash uchun foydalanishi mumkin.
 Ssenariy mavzulari ochiq ma'lumot bo'lgani uchun bu muammo emas.
+
+## 1a. AI kesma rasmlar uchun Cloudflare kaliti (tekin)
+
+Raqiblar ishlatadigan "ichini ochib ko'rsatilgan" rasmlarni stok saytlar bermaydi, shuning uchun
+ularni FLUX.1 schnell modeli Cloudflare'da tekin chizadi.
+
+1. https://dash.cloudflare.com/sign-up da tekin akkaunt oching (karta so'ralmaydi).
+2. **Workers AI** sahifasini oching (chap menyudagi AI bo'limida), **Use REST API** ni bosing.
+3. **Create a Workers AI API Token** ni bosing, tayyor shablonni o'zgartirmay **Create API Token** ni bosing.
+   Chiqqan tokenni nusxalang: bu `CLOUDFLARE_API_TOKEN`.
+4. Shu sahifadagi **Account ID** ni nusxalang: bu `CLOUDFLARE_ACCOUNT_ID`.
+5. Ikkalasini 3-bo'limdagidek GitHub Secrets'ga qo'ying.
+
+Tekin limit: kuniga 10 000 "neuron", har kuni 05:00 da (Toshkent vaqti) yangilanadi.
+Bitta rasm taxminan 58 neuron, ya'ni kuniga ~170 ta rasm. 10 daqiqalik videoga `mix` rejimida
+taxminan 30-40 ta, `all` rejimida 70-80 ta rasm ketadi. Limit tugasa, qolgan kadrlar stokdan olinadi.
+
+Litsenziya: FLUX.1 schnell modeli Apache-2.0 litsenziyasida. Black Forest Labs shartlarida
+chiqqan rasmlarga egalik da'vo qilinmaydi va o'z rasmingizdan tijoriy maqsadda (YouTube ham)
+foydalanishga ruxsat bor. Rasm to'liq odam chizgan deb ko'rsatish taqiqlanadi, shuning uchun video
+tavsifiga "Ilustraciones generadas con IA" qatori o'zi qo'shiladi.
 
 ## 2. GitHub'ga joylang
 
@@ -47,6 +71,8 @@ Ixtiyoriy sozlamalar (**Variables** yorlig'i):
 - `ACCENT`: `latam` (standart, Lotin Amerikasi talaffuzi) yoki `es` (Ispaniya talaffuzi)
 - `GEMINI_MODEL`: standart `gemini-2.5-flash`
 - `LLM_ORDER`: standart `gemini,groq`
+- `AI_IMAGE_STEPS`: AI rasm sifati, 1 dan 8 gacha (standart `4`; 8 chiroyliroq, lekin limit ikki baravar tez tugaydi)
+- `AI_IMAGE_MAX`: bitta videoga eng ko'p nechta AI rasm (standart `120`)
 
 ## 4. Video yasash
 
@@ -61,11 +87,16 @@ Repo > **Actions** > chapda **Video yasash** > **Run workflow**.
 **2-qadam, tekshirish**: `scripts/<nom>.md` ni oching, qalam belgisini bosib matnni tuzating.
 Raqam va sanalarni, ayniqsa `## Fuentes` bo'limini tekshiring: AI ba'zan xato qiladi.
 `_[video: icebreaker arctic]_` qatorlari qaysi tasvir qidirilishini bildiradi (inglizcha), ularni ham o'zgartirsa bo'ladi.
+`_[ai: cutaway of ...]_` qatorlari AI kesma rasmda nima chizilishini bildiradi (inglizcha). Uslub (kesma, ichida odamlar)
+o'zi qo'shiladi, siz faqat joy va odamlar nima qilayotganini yozasiz.
 
 **3-qadam, video** (10 daqiqalik video taxminan 20-40 daqiqa ishlaydi):
 - `stage`: `video`
 - `script_file`: `scripts/<nom>.md`
 - `voice`, `subtitles`, `shorts` ni tanlang, `upload` o'chiq qolsin (5-bo'limga qarang).
+- `ai_images`: `mix` (standart: har sahna AI kesma rasm bilan boshlanadi, keyin stok video),
+  `all` (hamma kadr AI rasm, stok faqat zaxira) yoki `off` (faqat stok).
+  AI rasmlar sekin yaqinlashib yoki yonga siljib harakatlanadi; Short ham shu videodan qirqiladi.
 - Tugagach, ishga tushirilgan jarayon sahifasining pastida **Artifacts > natija-N** ni yuklab oling.
   Ichida: `video.mp4`, `short.mp4`, `thumbnail.jpg`, `subs.srt`, `title.txt`, `description.txt`, `credits.txt`.
   Fayllar 3 kun saqlanadi.
@@ -105,13 +136,15 @@ Muhim cheklovlar:
 - YouTube 2026-yildan bir xil shablonda, takrorlanuvchi AI kontentni monetizatsiyadan chiqaradi.
   Har videoda bitta aniq savol bering, faktlarni tekshiring, mavzularni takrorlamang.
 - Haqiqiy odam yoki voqeani realistik tarzda soxtalashtirgan kontent bo'lsa, Studio'da "Altered content" belgisini qo'ying.
-- `credits.txt` dagi mualliflar tavsifda umumiy qilib eslatiladi (Pexels va Pixabay).
+  Kesma rasmlar chizma uslubida bo'lgani uchun odatda shart emas, lekin rasm haqiqiy fotoga o'xshab qolsa, belgilang.
+- AI rasmdagi raqam, yozuv va texnik tafsilotlar noto'g'ri bo'lishi mumkin: videoni chiqarishdan oldin ko'rib chiqing.
+- `credits.txt` dagi mualliflar tavsifda umumiy qilib eslatiladi (Pexels, Pixabay va AI rasmlar).
 
 ## 7. Keyinroq pullikka o'tish
 
 - Ssenariy sifati: `OPENAI_API_KEY` secret qo'shing va Variables'da `LLM_ORDER` = `openai,gemini,groq`.
   Model `OPENAI_MODEL` variable bilan o'zgaradi.
-- Ovoz, 3D kesma tasvirlar, avtomatik rejalashtirish keyingi bosqichda qo'shiladi.
+- Ovoz va avtomatik rejalashtirish keyingi bosqichda qo'shiladi.
 
 ## Tekin limitlar (taxminiy)
 
@@ -121,6 +154,7 @@ Muhim cheklovlar:
 | Groq | modelga qarab, masalan kuniga 100 so'rov |
 | Pexels | soatiga 200, oyiga 20 000 so'rov |
 | Pixabay | 60 soniyada 100 so'rov |
+| Cloudflare Workers AI | kuniga 10 000 neuron, taxminan 170 ta AI rasm |
 | GitHub Actions | public repoda tekin |
 | YouTube API | kuniga 100 ta yuklash |
 
@@ -132,5 +166,5 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 set GEMINI_API_KEY=...          (Windows)   |   export GEMINI_API_KEY=...   (Mac/Linux)
 python -m asiviven script --topic "La vida dentro de un submarino" --minutes 3
-python -m asiviven video --script scripts/<nom>.md --shorts
+python -m asiviven video --script scripts/<nom>.md --shorts --ai-images mix
 ```
