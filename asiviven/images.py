@@ -1,0 +1,134 @@
+"""Tekin AI kesma rasmlar: Cloudflare Workers AI (FLUX.1 schnell).
+
+Kalitlar (ikkalasi ham tekin Cloudflare akkauntidan):
+  CLOUDFLARE_ACCOUNT_ID  - Workers AI > Use REST API sahifasidagi Account ID
+  CLOUDFLARE_API_TOKEN   - o'sha sahifadagi "Create a Workers AI API Token"
+
+Sozlamalar:
+  AI_IMAGES      - off | mix | all (standart: mix)
+                   mix: har sahnaning birinchi kadri AI rasm, qolgani stok material
+                   all: hamma kadr AI rasm (stok faqat zaxira)
+  AI_IMAGE_MAX   - bitta videoga eng ko'p nechta AI rasm (standart 120)
+  AI_IMAGE_STEPS - 1..8, sifat va limit o'rtasidagi muvozanat (standart 4)
+
+Tekin limit: kuniga 10 000 "neuron" (00:00 UTC da yangilanadi).
+4 qadamli bitta rasm taxminan 58 neuron, ya'ni kuniga ~170 rasm.
+Limit tugasa yoki xizmat ishlamasa, tizim o'zi stok materialga o'tadi.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import os
+import time
+from pathlib import Path
+
+import requests
+
+MODEL = "@cf/black-forest-labs/flux-1-schnell"
+URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/" + MODEL
+
+# Hamma rasmlar bir xil uslubda chiqishi uchun har promptga qo'shiladi
+STYLE = (
+    "highly detailed cutaway illustration, cross-section view revealing the interior, "
+    "small people living and working inside each compartment, technical documentary art, "
+    "isometric three-quarter view, clean linework, muted realistic colors, soft lighting, "
+    "wide 16:9 composition with the subject centered, no text, no labels, no watermark"
+)
+# Har kadr boshqacha ko'rinishi uchun ("all" rejimida bitta sahnadan bir nechta rasm)
+VARIANTS = [
+    "",
+    "closer view of one compartment, people's faces and daily activity visible",
+    "wider view showing the whole structure in its surroundings",
+    "detail view of machinery and equipment with crew at work",
+]
+
+
+def mode() -> str:
+    m = os.environ.get("AI_IMAGES", "mix").strip().lower()
+    return m if m in ("off", "mix", "all") else "mix"
+
+
+class _State:
+    used = 0
+    disabled_reason: str | None = None
+
+
+def available() -> bool:
+    if mode() == "off":
+        return False
+    if not (os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")):
+        if _State.disabled_reason is None:
+            _State.disabled_reason = "CLOUDFLARE_ACCOUNT_ID yoki CLOUDFLARE_API_TOKEN berilmagan"
+            print(f"    [AI rasm] o'chiq: {_State.disabled_reason}; stok material ishlatiladi")
+        return False
+    if _State.disabled_reason:
+        return False
+    return _State.used < int(os.environ.get("AI_IMAGE_MAX", "120"))
+
+
+def build_prompt(scene: dict, variant: int = 0) -> str:
+    base = (scene.get("image") or "").strip()
+    if not base:  # eski ssenariylar uchun: qidiruv so'zlaridan yasaymiz
+        base = f"interior life of {scene.get('query', 'a giant ship')}"
+    extra = VARIANTS[variant % len(VARIANTS)]
+    parts = [base, extra, STYLE]
+    return ", ".join(p for p in parts if p)[:2000]
+
+
+def _stop(reason: str) -> None:
+    _State.disabled_reason = reason
+    print(f"    [AI rasm] to'xtatildi ({reason}); qolgan kadrlar stok materialdan olinadi")
+
+
+def generate(scene: dict, variant: int, folder: Path):
+    """AI rasm yasaydi. (fayl, "photo", kredit) yoki None qaytaradi."""
+    if not available():
+        return None
+    prompt = build_prompt(scene, variant)
+    seed = int(hashlib.sha1(prompt.encode()).hexdigest()[:8], 16) % 2_000_000_000
+    out = folder / f"ai-{seed}.jpg"
+    if out.exists() and out.stat().st_size > 10_000:
+        return out, "photo", "AI"
+    steps = max(1, min(8, int(os.environ.get("AI_IMAGE_STEPS", "4"))))
+    url = URL.format(account=os.environ["CLOUDFLARE_ACCOUNT_ID"])
+    headers = {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"}
+    for attempt in range(3):
+        try:
+            r = requests.post(url, headers=headers, json={"prompt": prompt, "steps": steps, "seed": seed},
+                              timeout=120)
+        except requests.RequestException as e:
+            print(f"    [AI rasm] tarmoq xatosi: {e}")
+            time.sleep(5)
+            continue
+        if r.status_code == 200:
+            try:
+                img = base64.b64decode(r.json()["result"]["image"])
+            except (KeyError, TypeError, ValueError):
+                print(f"    [AI rasm] kutilmagan javob: {r.text[:200]}")
+                return None
+            if len(img) < 10_000:
+                return None
+            out.write_bytes(img)
+            _State.used += 1
+            return out, "photo", "AI"
+        text = r.text[:300]
+        if r.status_code in (401, 403):
+            _stop(f"kalit noto'g'ri yoki ruxsati yo'q, {r.status_code}")
+            return None
+        if r.status_code == 429 or "allocation" in text.lower() or "neuron" in text.lower():
+            if attempt == 0 and "allocation" not in text.lower():
+                time.sleep(15)  # daqiqalik limit bo'lsa biroz kutib ko'ramiz
+                continue
+            _stop("kunlik tekin limit tugadi")
+            return None
+        if r.status_code >= 500:
+            time.sleep(5 * (attempt + 1))
+            continue
+        print(f"    [AI rasm] {r.status_code}: {text}")  # masalan xavfsizlik filtri: bu sahnani o'tkazamiz
+        return None
+    return None
+
+
+def used_count() -> int:
+    return _State.used

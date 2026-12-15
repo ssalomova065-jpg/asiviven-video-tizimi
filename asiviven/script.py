@@ -73,10 +73,14 @@ Extensión: unas {words} palabras en total, repartidas en {scenes} escenas.
 {"Empieza con el gancho: " + plan.get('hook', '') if idx == 0 else "Continúa de forma natural desde: " + previous_tail}
 {"Termina respondiendo claramente la pregunta y pide comentar qué gigante abrimos después." if idx == len(plan['chapters']) - 1 else "No cierres el video todavía."}
 
-Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video"}}]}}
+Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "image": "..."}}]}}
 - "text": narración en español de esa escena (2-4 frases).
 - "query": 2-4 palabras EN INGLÉS para buscar material de archivo (ej. "icebreaker ship arctic").
 - "kind": "video" o "photo".
+- "image": 1-2 frases EN INGLÉS que describen una ilustración en corte (cutaway) de esa escena:
+  qué lugar o vehículo se abre, qué compartimento se ve y qué hacen las personas dentro, época y ambiente
+  (ej. "cutaway of a 1950s nuclear icebreaker, sailors eating in the mess hall while the reactor room glows below,
+  polar night outside"). Sin nombres de personas reales, sin texto, sin violencia explícita.
 """
     data = generate_json(prompt, SYSTEM)
     out = []
@@ -88,6 +92,7 @@ Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video"}}]}
                 "query": (s.get("query") or plan.get("topic", "ship")).strip(),
                 "kind": s.get("kind", "video") if s.get("kind") in ("video", "photo") else "video",
                 "chapter": idx,
+                "image": (s.get("image") or "").strip(),
             })
     if not out:
         raise ValueError(f"{idx + 1}-bob bo'sh keldi")
@@ -134,7 +139,10 @@ def save_script(data: dict, folder: Path) -> None:
         lines += [f"## {i + 1}. {ch['title']}", ""]
         for s in data["scenes"]:
             if s["chapter"] == i:
-                lines += [s["text"], f"_[{s['kind']}: {s['query']}]_", ""]
+                lines.append(s["text"])
+                if s.get("image"):
+                    lines.append(f"_[ai: {s['image']}]_")
+                lines += [f"_[{s['kind']}: {s['query']}]_", ""]
     lines += ["## Fuentes (TEKSHIRING!)", ""] + [f"- {x}" for x in plan.get("sources", [])]
     words = sum(len(s["text"].split()) for s in data["scenes"])
     lines += ["", f"_So'zlar: {words}, taxminiy uzunlik: {words / WORDS_PER_MINUTE:.1f} daqiqa_"]
@@ -142,11 +150,12 @@ def save_script(data: dict, folder: Path) -> None:
 
 
 SCENE_TAG = re.compile(r"^_\[(video|photo):\s*(.*?)\]_$")
+AI_TAG = re.compile(r"^_\[ai:\s*(.*?)\]_$")
 
 
 def scenes_from_markdown(md: str) -> tuple[str | None, list[dict], list[str]]:
     """Tahrirlangan script.md dan sarlavha, sahnalar va bob nomlarini qayta o'qiydi."""
-    title, scenes, buf, chapter, headings = None, [], [], -1, []
+    title, scenes, buf, chapter, headings, image = None, [], [], -1, [], ""
     for raw in md.splitlines():
         line = raw.strip()
         if line.startswith("# ") and title is None:
@@ -157,22 +166,26 @@ def scenes_from_markdown(md: str) -> tuple[str | None, list[dict], list[str]]:
                 break
             chapter += 1
             headings.append(re.sub(r"^\d+\.\s*", "", line[3:].strip()))
-            buf = []
+            buf, image = [], ""
             continue
         if line.startswith("**Pregunta:**") or (line.startswith("_") and line.startswith("_So'zlar")):
+            continue
+        a = AI_TAG.match(line)
+        if a:
+            image = a.group(1).strip()
             continue
         m = SCENE_TAG.match(line)
         if m:
             text = " ".join(buf).strip()
             if text:
                 scenes.append({"text": text, "kind": m.group(1), "query": m.group(2).strip() or "ocean",
-                               "chapter": max(chapter, 0)})
-            buf = []
+                               "chapter": max(chapter, 0), "image": image})
+            buf, image = [], ""
         elif line:
             buf.append(line)
     if buf and " ".join(buf).strip():
         scenes.append({"text": " ".join(buf).strip(), "kind": "photo", "query": "ocean ship",
-                       "chapter": max(chapter, 0)})
+                       "chapter": max(chapter, 0), "image": image})
     return title, scenes, headings
 
 

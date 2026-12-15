@@ -59,7 +59,7 @@ def chapter_lines(data: dict, durations: list[float]) -> list[str]:
     return lines
 
 
-def build_description(data: dict, durations: list[float]) -> str:
+def build_description(data: dict, durations: list[float], ai_used: bool = False) -> str:
     meta, plan = data["meta"], data["plan"]
     parts = [meta.get("description", "").strip()]
     chap = chapter_lines(data, durations)
@@ -67,7 +67,10 @@ def build_description(data: dict, durations: list[float]) -> str:
         parts.append("Capítulos:\n" + "\n".join(chap))
     if plan.get("sources"):
         parts.append("Fuentes:\n" + "\n".join(f"- {s}" for s in plan["sources"]))
-    parts.append("Imágenes de archivo: Pexels y Pixabay. Narración con voz sintética.")
+    visual = "Imágenes de archivo: Pexels y Pixabay."
+    if ai_used:
+        visual += " Ilustraciones generadas con IA (FLUX.1 schnell), recreaciones artísticas."
+    parts.append(visual + " Narración con voz sintética.")
     tags = meta.get("hashtags") or []
     if tags:
         parts.append(" ".join(t if t.startswith("#") else "#" + t for t in tags))
@@ -89,7 +92,7 @@ def stage_script(args) -> Path:
 
 
 def stage_video(args, script_path: Path) -> None:
-    from . import media, render, shorts, thumbnail, tts
+    from . import images, media, render, shorts, thumbnail, tts
     from .script import load_script
 
     data = load_script(script_path)
@@ -107,19 +110,32 @@ def stage_video(args, script_path: Path) -> None:
     (work / "durations.json").write_text(json.dumps(durations), encoding="utf-8")
     print(f"    uzunlik: {fmt_time(sum(durations))}")
 
-    print("2/6 Rasm va video materiallar qidirilyapti, kliplar yasalyapti...")
-    used, credits, clips = set(), [], []
+    ai_mode = images.mode()
+    print(f"2/6 Rasm va video materiallar tayyorlanyapti (AI rasm: {ai_mode}), kliplar yasalyapti...")
+    used, credits, clips, ai_frames = set(), [], [], []
+    t = 0.0
     for i, (scene, dur) in enumerate(zip(scenes, durations)):
         parts = max(1, math.ceil(dur / SEGMENT_SECONDS))
         seg = dur / parts
         for j in range(parts):
-            hit = None if args.no_media else media.find_media(scene, used, media_dir)
-            if hit:
+            hit = None
+            want_ai = not args.no_media and (ai_mode == "all" or (ai_mode == "mix" and j == 0))
+            if want_ai:
+                hit = images.generate(scene, j, media_dir)
+                if hit:
+                    ai_frames.append((t, hit[0]))
+            if hit is None and not args.no_media:
+                hit = media.find_media(scene, used, media_dir)
+            if hit and hit[2] != "AI":
                 credits.append(hit[2])
+            t += seg
             clip = clips_dir / f"{i:03d}_{j:02d}.mp4"
             render.make_clip(hit, seg, clip)
             clips.append(clip)
         print(f"    sahna {i + 1}/{len(scenes)}")
+    if ai_frames:
+        credits.append(f"Ilustraciones IA: {len(ai_frames)} (FLUX.1 schnell, Cloudflare Workers AI)")
+        print(f"    AI rasmlar: {len(ai_frames)} ta")
     (out / "credits.txt").write_text("\n".join(dict.fromkeys(credits)), encoding="utf-8")
 
     print("3/6 Video yig'ilyapti...")
@@ -135,10 +151,14 @@ def stage_video(args, script_path: Path) -> None:
 
     print("4/6 Miniatyura...")
     frame = work / "frame.jpg"
-    try:
-        render.grab_frame(master, sum(durations) * 0.3, frame)
-    except RuntimeError:
-        frame = None
+    if ai_frames:  # miniatyura uchun videoning ~30% joyidagi AI rasmni olamiz
+        target = sum(durations) * 0.3
+        frame = min(ai_frames, key=lambda f: abs(f[0] - target))[1]
+    else:
+        try:
+            render.grab_frame(master, sum(durations) * 0.3, frame)
+        except RuntimeError:
+            frame = None
     meta = data["meta"]
     thumbnail.make_thumbnail(frame, meta.get("thumbnail_text", ""), meta.get("title", ""), out / "thumbnail.jpg")
 
@@ -148,7 +168,7 @@ def stage_video(args, script_path: Path) -> None:
         length = shorts.short_length(durations)
         short = shorts.make_short(master, out / "subs.srt", length, out / "short.mp4")
 
-    description = build_description(data, durations)
+    description = build_description(data, durations, bool(ai_frames))
     (out / "description.txt").write_text(description, encoding="utf-8")
     (out / "title.txt").write_text(meta.get("title", ""), encoding="utf-8")
 
@@ -186,8 +206,13 @@ def main() -> None:
     ap.add_argument("--upload", action="store_true", help="YouTube'ga yuklash")
     ap.add_argument("--privacy", default="private", choices=["private", "unlisted", "public"])
     ap.add_argument("--no-media", action="store_true", help="stok material o'rniga rangli fon (sinov)")
+    ap.add_argument("--ai-images", choices=["off", "mix", "all"],
+                    help="AI kesma rasmlar: off, mix (sahna boshida), all (hamma kadr)")
     ap.add_argument("--keep-work", action="store_true")
     args = ap.parse_args()
+    if args.ai_images:
+        import os
+        os.environ["AI_IMAGES"] = args.ai_images
 
     if args.stage in ("script", "all") and not args.topic.strip():
         ap.error("--topic kerak")

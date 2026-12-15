@@ -35,12 +35,24 @@ def clip_from_video(src: Path, dur: float, out: Path) -> None:
 
 
 def clip_from_photo(src: Path, dur: float, out: Path) -> None:
+    """Rasmdan sekin harakatli klip (Ken Burns): yaqinlashish, uzoqlashish yoki yon tomonga siljish."""
     frames = max(1, int(round(dur * FPS)))
-    zoom_in = random.random() < 0.6
-    z = "min(zoom+0.0007,1.25)" if zoom_in else "if(eq(on,1),1.25,max(zoom-0.0007,1.0))"
+    n = max(1, frames - 1)
+    zmax = 1.15
+    move = random.choices(["in", "out", "left", "right"], weights=[4, 2, 2, 2])[0]
+    cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    if move == "in":
+        z, x, y = f"1+{zmax - 1:.3f}*on/{n}", cx, cy
+    elif move == "out":
+        z, x, y = f"{zmax:.3f}-{zmax - 1:.3f}*on/{n}", cx, cy
+    elif move == "left":
+        z, x, y = f"{zmax:.3f}", f"(iw-iw/zoom)*on/{n}", cy
+    else:
+        z, x, y = f"{zmax:.3f}", f"(iw-iw/zoom)*(1-on/{n})", cy
+    # 1.5x kattalashtirib keyin zoompan qilish titrashni kamaytiradi
     vf = (f"scale={W * 3 // 2}:{H * 3 // 2}:force_original_aspect_ratio=increase,"
           f"crop={W * 3 // 2}:{H * 3 // 2},"
-          f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
+          f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},"
           f"setsar=1")
     run(["ffmpeg", "-y", "-i", str(src), "-vf", vf, "-frames:v", str(frames), *X264, str(out)])
 
