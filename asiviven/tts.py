@@ -28,31 +28,60 @@ SCENE_GAP = 0.45
 _pipe = None
 _edge_failed = False
 
+# Har ovoz uchun nomzodlar, eng tabiiysidan boshlab. Birinchi ishlagani tanlanadi.
+# Multilingual ovozlar Microsoft'ning eng yangi avlodi (odam ovoziga eng yaqin),
+# lekin bepul Edge xizmatida hammasi ham bo'lmasligi mumkin, shuning uchun zaxira bor.
 EDGE_VOICES = {
-    "latam": {"em_alex": "es-MX-JorgeNeural", "ef_dora": "es-MX-DaliaNeural", "em_santa": "es-US-AlonsoNeural"},
-    "es": {"em_alex": "es-ES-AlvaroNeural", "ef_dora": "es-ES-ElviraNeural", "em_santa": "es-ES-AlvaroNeural"},
+    "latam": {
+        "em_alex": ["es-ES-TristanMultilingualNeural", "es-MX-JorgeNeural"],
+        "ef_dora": ["es-ES-XimenaMultilingualNeural", "es-MX-DaliaNeural"],
+        "em_santa": ["es-US-AlonsoNeural", "es-MX-JorgeNeural"],
+    },
+    "es": {
+        "em_alex": ["es-ES-TristanMultilingualNeural", "es-ES-AlvaroNeural"],
+        "ef_dora": ["es-ES-XimenaMultilingualNeural", "es-ES-ElviraNeural"],
+        "em_santa": ["es-ES-AlvaroNeural"],
+    },
 }
+_resolved: dict[str, str] = {}
 
 
 def _engine() -> str:
     return "kokoro" if os.environ.get("TTS_ENGINE", "edge").strip().lower() == "kokoro" else "edge"
 
 
-def _edge_voice(voice: str) -> str:
+def _candidates(voice: str) -> list[str]:
     if "Neural" in voice:
-        return voice
+        return [voice]
     accent = "es" if os.environ.get("ACCENT", "latam").lower() == "es" else "latam"
-    return EDGE_VOICES[accent].get(voice, EDGE_VOICES[accent]["em_alex"])
+    table = EDGE_VOICES[accent]
+    return table.get(voice, table["em_alex"])
 
 
-def _edge_synth(text: str, voice: str, speed: float) -> np.ndarray:
+def _edge_voice(voice: str) -> str:
+    """Nomzodlardan birinchi ishlaganini topadi va eslab qoladi."""
+    if voice in _resolved:
+        return _resolved[voice]
+    cands = _candidates(voice)
+    for name in cands:
+        try:
+            _edge_raw("Hola.", name, "+0%")
+        except Exception as e:
+            print(f"    [ovoz] {name} ishlamadi: {str(e)[:80]}")
+            continue
+        _resolved[voice] = name
+        print(f"    [ovoz] tanlangan ovoz: {name}")
+        return name
+    _resolved[voice] = cands[-1]
+    return cands[-1]
+
+
+def _edge_raw(text: str, name: str, rate: str) -> bytes:
     import edge_tts
-
-    rate = f"{int(round((speed - 1.0) * 100)):+d}%"
 
     async def _run() -> bytes:
         buf = bytearray()
-        async for chunk in edge_tts.Communicate(text, _edge_voice(voice), rate=rate).stream():
+        async for chunk in edge_tts.Communicate(text, name, rate=rate).stream():
             if chunk.get("type") == "audio":
                 buf += chunk["data"]
         return bytes(buf)
@@ -60,6 +89,12 @@ def _edge_synth(text: str, voice: str, speed: float) -> np.ndarray:
     mp3 = asyncio.run(_run())
     if not mp3:
         raise RuntimeError("Edge bo'sh audio qaytardi")
+    return mp3
+
+
+def _edge_synth(text: str, voice: str, speed: float) -> np.ndarray:
+    rate = f"{int(round((speed - 1.0) * 100)):+d}%"
+    mp3 = _edge_raw(text, _edge_voice(voice), rate)
     pcm = subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-f", "mp3", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
         input=mp3, capture_output=True, check=True).stdout
