@@ -1,11 +1,22 @@
-"""Tekin ispancha ovoz: Kokoro-82M (Apache 2.0). Ovozlar: em_alex, ef_dora, em_santa.
+"""Tekin ispancha ovoz.
 
-ACCENT muhit o'zgaruvchisi: "latam" (standart, Lotin Amerikasi talaffuzi) yoki "es" (Ispaniya).
+Asosiy dvigatel: Microsoft Edge neyron ovozlari (edge-tts paketi, kalit kerak emas, internet kerak).
+Ular Kokoro'dan ancha tabiiy eshitiladi. Edge ishlamasa, tizim o'zi Kokoro-82M ga o'tadi.
+
+Ovoz nomlari (workflow'dagi tanlov): em_alex (erkak), ef_dora (ayol), em_santa (erkak, boshqa tembr).
+To'g'ridan-to'g'ri Edge ovoz nomini ham berish mumkin, masalan es-MX-JorgeNeural.
+
+Muhit o'zgaruvchilari:
+  TTS_ENGINE - edge (standart) yoki kokoro
+  ACCENT     - latam (standart, Lotin Amerikasi) yoki es (Ispaniya)
 """
 from __future__ import annotations
 
+import asyncio
 import os
 import re
+import subprocess
+import time
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +26,50 @@ SR = 24000
 SENTENCE_GAP = 0.22
 SCENE_GAP = 0.45
 _pipe = None
+_edge_failed = False
+
+EDGE_VOICES = {
+    "latam": {"em_alex": "es-MX-JorgeNeural", "ef_dora": "es-MX-DaliaNeural", "em_santa": "es-US-AlonsoNeural"},
+    "es": {"em_alex": "es-ES-AlvaroNeural", "ef_dora": "es-ES-ElviraNeural", "em_santa": "es-ES-AlvaroNeural"},
+}
+
+
+def _engine() -> str:
+    return "kokoro" if os.environ.get("TTS_ENGINE", "edge").strip().lower() == "kokoro" else "edge"
+
+
+def _edge_voice(voice: str) -> str:
+    if "Neural" in voice:
+        return voice
+    accent = "es" if os.environ.get("ACCENT", "latam").lower() == "es" else "latam"
+    return EDGE_VOICES[accent].get(voice, EDGE_VOICES[accent]["em_alex"])
+
+
+def _edge_synth(text: str, voice: str, speed: float) -> np.ndarray:
+    import edge_tts
+
+    rate = f"{int(round((speed - 1.0) * 100)):+d}%"
+
+    async def _run() -> bytes:
+        buf = bytearray()
+        async for chunk in edge_tts.Communicate(text, _edge_voice(voice), rate=rate).stream():
+            if chunk.get("type") == "audio":
+                buf += chunk["data"]
+        return bytes(buf)
+
+    mp3 = asyncio.run(_run())
+    if not mp3:
+        raise RuntimeError("Edge bo'sh audio qaytardi")
+    pcm = subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-f", "mp3", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+        input=mp3, capture_output=True, check=True).stdout
+    arr = np.frombuffer(pcm, dtype=np.float32).copy()
+    # Edge boshida va oxirida qisqa jimlik qo'yadi; pauzalarni o'zimiz boshqaramiz
+    loud = np.flatnonzero(np.abs(arr) > 0.01)
+    if loud.size:
+        pad = int(SR * 0.04)
+        arr = arr[max(0, loud[0] - pad):loud[-1] + pad]
+    return arr
 
 
 def _pipeline():
@@ -34,6 +89,22 @@ def split_sentences(text: str) -> list[str]:
 
 
 def synth(text: str, voice: str, speed: float) -> np.ndarray:
+    global _edge_failed
+    if _engine() == "edge" and not _edge_failed:
+        for attempt in range(3):
+            try:
+                return _edge_synth(text, voice, speed)
+            except Exception as e:  # tarmoq yoki xizmat xatosi
+                print(f"    [ovoz] Edge xatosi ({attempt + 1}/3): {str(e)[:120]}")
+                time.sleep(3 * (attempt + 1))
+        _edge_failed = True
+        print("    [ovoz] Edge ishlamadi, qolgan qismi Kokoro ovozida yoziladi")
+    return _kokoro_synth(text, voice, speed)
+
+
+def _kokoro_synth(text: str, voice: str, speed: float) -> np.ndarray:
+    if "Neural" in voice:
+        voice = "em_alex"
     chunks = []
     for result in _pipeline()(text, voice=voice, speed=speed, split_pattern=None):
         audio = result.audio

@@ -77,10 +77,13 @@ Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "i
 - "text": narración en español de esa escena (2-4 frases).
 - "query": 2-4 palabras EN INGLÉS para buscar material de archivo (ej. "icebreaker ship arctic").
 - "kind": "video" o "photo".
-- "image": 1-2 frases EN INGLÉS que describen una ilustración en corte (cutaway) de esa escena:
-  qué lugar o vehículo se abre, qué compartimento se ve y qué hacen las personas dentro, época y ambiente
-  (ej. "cutaway of a 1950s nuclear icebreaker, sailors eating in the mess hall while the reactor room glows below,
-  polar night outside"). Sin nombres de personas reales, sin texto, sin violencia explícita.
+- "image": 1 frase EN INGLÉS que describe la imagen que debe verse MIENTRAS se narra este texto:
+  muestra exactamente lo que dice la narración (el objeto, lugar o momento concreto, con su nombre real,
+  las personas y lo que hacen, el ambiente). Empieza por el sujeto principal, nada genérico ni decorativo
+  (ej. para "el conductor viaja recostado bajo el cañón": "M1 Abrams tank driver lying back in the narrow
+  front hull compartment under the main gun, steering handles and periscope in front of him").
+  Usa vista en corte solo si la escena habla de lo que hay dentro. Sin nombres de personas reales, sin texto,
+  sin violencia explícita.
 """
     data = generate_json(prompt, SYSTEM)
     out = []

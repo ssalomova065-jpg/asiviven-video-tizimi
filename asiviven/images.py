@@ -29,19 +29,19 @@ import requests
 MODEL = "@cf/black-forest-labs/flux-1-schnell"
 URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/" + MODEL
 
-# Hamma rasmlar bir xil uslubda chiqishi uchun har promptga qo'shiladi
+# Hamma rasmlar bir xil uslubda chiqishi uchun har promptga qo'shiladi.
+# Uslub neytral: rasmning mazmunini sahna tavsifi belgilaydi, uslub emas
+# (avvalgi "har bo'linmada kichik odamlar" uslubi rasmlarni mavzudan uzoqlashtirardi).
 STYLE = (
-    "highly detailed cutaway illustration, cross-section view revealing the interior, "
-    "small people living and working inside each compartment, technical documentary art, "
-    "isometric three-quarter view, clean linework, muted realistic colors, soft lighting, "
-    "wide 16:9 composition with the subject centered, no text, no labels, no watermark"
+    "realistic documentary illustration, accurate real-world details, cinematic lighting, "
+    "muted natural colors, main subject large and centered, no text, no labels, no watermark"
 )
 # Har kadr boshqacha ko'rinishi uchun ("all" rejimida bitta sahnadan bir nechta rasm)
 VARIANTS = [
     "",
-    "closer view of one compartment, people's faces and daily activity visible",
-    "wider view showing the whole structure in its surroundings",
-    "detail view of machinery and equipment with crew at work",
+    "close-up view",
+    "wide establishing view",
+    "medium view from another angle",
 ]
 
 
@@ -80,13 +80,19 @@ def available() -> bool:
     return _State.used < int(os.environ.get("AI_IMAGE_MAX", "120"))
 
 
-def build_prompt(scene: dict, variant: int = 0) -> str:
-    base = (scene.get("image") or "").strip()
+def build_prompt(scene: dict, variant: int = 0, topic: str = "") -> str:
+    """Rasm prompti: avval sahnaning aniq mavzusi, keyin uning tavsifi, oxirida uslub.
+    FLUX promptning boshiga ko'proq e'tibor beradi, shuning uchun mavzu birinchi turadi."""
+    base = (scene.get("image") or "").strip().rstrip(".")
+    query = (scene.get("query") or "").strip()
+    subject = query or topic.strip()
     if not base:  # eski ssenariylar uchun: qidiruv so'zlaridan yasaymiz
-        base = f"interior life of {scene.get('query', 'a giant ship')}"
+        base = f"{subject or 'the scene'}, people at work"
+    head = base
+    if subject and subject.lower() not in base.lower():
+        head = f"{subject}: {base}"
     extra = VARIANTS[variant % len(VARIANTS)]
-    parts = [base, extra, STYLE]
-    return ", ".join(p for p in parts if p)[:2000]
+    return ", ".join(p for p in (head, extra, STYLE) if p)[:1500]
 
 
 def _stop(reason: str) -> None:
@@ -94,11 +100,11 @@ def _stop(reason: str) -> None:
     print(f"    [AI rasm] to'xtatildi ({reason}); qolgan kadrlar stok materialdan olinadi")
 
 
-def generate(scene: dict, variant: int, folder: Path):
+def generate(scene: dict, variant: int, folder: Path, topic: str = ""):
     """AI rasm yasaydi. (fayl, "photo", kredit) yoki None qaytaradi."""
     if not available():
         return None
-    prompt = build_prompt(scene, variant)
+    prompt = build_prompt(scene, variant, topic)
     seed = int(hashlib.sha1(prompt.encode()).hexdigest()[:8], 16) % 2_000_000_000
     out = folder / f"ai-{seed}.jpg"
     if out.exists() and out.stat().st_size > 10_000:
@@ -127,6 +133,7 @@ def generate(scene: dict, variant: int, folder: Path):
                 return None
             out.write_bytes(img)
             _State.used += 1
+            print(f"    [AI rasm] {prompt[:120]}")
             return out, "photo", "AI"
         text = r.text[:300]
         if r.status_code in (401, 403):

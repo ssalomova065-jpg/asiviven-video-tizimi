@@ -111,6 +111,7 @@ def stage_video(args, script_path: Path) -> None:
     print(f"    uzunlik: {fmt_time(sum(durations))}")
 
     ai_mode = images.mode()
+    topic = (data.get("plan") or {}).get("topic") or data["meta"].get("title", "")
     print(f"2/6 Rasm va video materiallar tayyorlanyapti (AI rasm: {ai_mode}), kliplar yasalyapti...")
     used, credits, clips, ai_frames = set(), [], [], []
     t = 0.0
@@ -121,7 +122,7 @@ def stage_video(args, script_path: Path) -> None:
             hit = None
             want_ai = not args.no_media and (ai_mode == "all" or (ai_mode == "mix" and j == 0))
             if want_ai:
-                hit = images.generate(scene, j, media_dir)
+                hit = images.generate(scene, j, media_dir, topic)
                 if hit:
                     ai_frames.append((t, hit[0]))
             if hit is None and not args.no_media:
