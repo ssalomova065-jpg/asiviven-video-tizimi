@@ -2,6 +2,7 @@
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
 requests>=2.31
 kokoro>=0.9.4
+edge-tts>=7.0
 soundfile>=0.12
 numpy>=1.26
 Pillow>=10.0
