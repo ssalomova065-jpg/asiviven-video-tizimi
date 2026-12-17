@@ -1,0 +1,124 @@
+{
+  "plan": {
+    "question": "¿Cómo logran sobrevivir y operar cuatro personas en los cuatro metros cúbicos de espacio dentro de un tanque de combate?",
+    "title": "La vida a 50°C dentro de un tanque M1 Abrams de 60 toneladas",
+    "hook": "Imagina pasar veinticuatro horas encerrado en una caja de acero de cuatro metros cúbicos, donde la temperatura supera los cuarenta grados y el ruido del motor constante impide hablar sin un intercomunicador.",
+    "chapters": [
+      {
+        "title": "4 metros cúbicos para 4 hombres",
+        "goal": "Presentar el espacio vital limitado del tanque M1 Abrams y la pregunta central sobre cómo se organiza la vida en su interior.",
+        "share": 0.25
+      },
+      {
+        "title": "50 grados de temperatura y 100 decibelios",
+        "goal": "Describir el reparto de tareas entre los cuatro tripulantes y las condiciones extremas de calor, ruido y falta de higiene durante las misiones.",
+        "share": 0.45
+      },
+      {
+        "title": "Turnos de 24 horas y raciones MRE",
+        "goal": "Responder cómo la ergonomía militar, la rutina estricta y el entrenamiento permiten a la tripulación operar de forma continua.",
+        "share": 0.3
+      }
+    ],
+    "sources": [
+      "The Tank Museum Archives (Bovington, Reino Unido)",
+      "U.S. Army Armor School Training Manuals (Fort Moore)",
+      "M1 Abrams Main Battle Tank 1982–92 por Steven J. Zaloga",
+      "Deutsches Panzermuseum Munster"
+    ],
+    "minutes": 3.0,
+    "topic": "La vida dentro de un tanque"
+  },
+  "scenes": [
+    {
+      "text": "Imagina pasar veinticuatro horas encerrado en una caja de acero de cuatro metros cúbicos, donde la temperatura supera los cuarenta grados y el ruido del motor constante impide hablar sin un intercomunicador. Este es el hábitat del M1 Abrams, un vehículo de sesenta toneladas diseñado para la guerra, no para la comodidad humana.",
+      "query": "M1 Abrams interior",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Interior of an M1 Abrams tank turret showing the cramped space between the cannon breech and the crew seats, with cables and electronic panels surrounding the operators."
+    },
+    {
+      "text": "En este espacio compartido, cuatro hombres deben convivir, dormir y operar sistemas complejos en turnos rotativos. La pregunta es cómo logran mantenerse operativos en un entorno donde cada centímetro está ocupado por municiones, sistemas hidráulicos y combustible.",
+      "query": "tank crew working",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Four tank crew members in uniform sitting in their respective positions inside the turret, wearing headsets and monitoring screens in the confined space of an M1 Abrams."
+    },
+    {
+      "text": "El comandante, el artillero, el cargador y el conductor se reparten el espacio. El calor acumulado por el motor de turbina eleva la temperatura interior hasta los 50 grados Celsius. En este horno metálico, el aire apenas circula y la humedad se vuelve asfixiante.",
+      "query": "M1 Abrams interior crew",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Four tank crew members in uniform sitting inside the cramped turret of an M1 Abrams tank, visible sweat on their faces and restricted movement due to technical gear."
+    },
+    {
+      "text": "A la fatiga térmica se suma un ruido constante. El motor y los sistemas de tiro generan picos de 100 decibelios que golpean los oídos de forma incesante. Para comunicarse, la tripulación depende exclusivamente de sus auriculares conectados al sistema de intercomunicación interna.",
+      "query": "tank crew communication headsets",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Close up of an M1 Abrams tank crew member wearing a combat helmet with integrated headsets, speaking into a microphone inside the noisy tank turret."
+    },
+    {
+      "text": "La higiene es prácticamente inexistente durante las operaciones prolongadas. El espacio disponible está dominado por los proyectiles de 120 milímetros y las cajas de munición. No hay lugar para el aseo personal ni para estirar las extremidades con libertad.",
+      "query": "tank ammo storage interior",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Interior view of the M1 Abrams hull showing rows of large artillery shells stored in racks next to the crew seats and hydraulic machinery."
+    },
+    {
+      "text": "Cada tripulante conoce su posición exacta para no interferir con el otro. El cargador, por ejemplo, debe maniobrar proyectiles pesados en apenas un metro cuadrado. La disciplina férrea es la única herramienta que permite evitar errores críticos en medio del caos físico.",
+      "query": "tank loader inside turret",
+      "kind": "video",
+      "chapter": 1,
+      "image": "M1 Abrams loader standing in the turret, maneuvering a heavy tank shell near the breech of the main cannon within the confined steel structure."
+    },
+    {
+      "text": "Para sostener operaciones continuas de veinticuatro horas, la tripulación establece turnos estrictos de vigilancia. Dormir dentro del Abrams exige encogerse sobre los asientos o descansar sobre la torre durante las pausas. La ergonomía militar convierte cada esquina en espacio útil para almacenar agua, munición y equipo.",
+      "query": "m1 abrams interior crew",
+      "kind": "video",
+      "chapter": 2,
+      "image": "M1 Abrams tank crew member sleeping hunched over in the gunner seat inside the cramped dimly lit interior compartment."
+    },
+    {
+      "text": "Las raciones de combate se consumen frías o calentadas con el propio calor del motor. Beber agua constantemente es vital para resistir el sudor y las altas temperaturas. El entrenamiento intensivo condiciona a la tripulación para que la rutina elimine la claustrofobia y el agotamiento.",
+      "query": "soldier eating mre tank",
+      "kind": "video",
+      "chapter": 2,
+      "image": "US army soldier inside an M1 Abrams hull eating a combat MRE pouch with a plastic spoon near glowing control display panels."
+    },
+    {
+      "text": "Cuatro hombres sobreviven en cuatro metros cúbicos gracias a la especialización extrema, la ergonomía y una disciplina coordinada al milímetro. La vida dentro del tanque depende de la confianza ciega entre sus tripulantes. ¿Qué gigante del mundo quieres que abramos en el próximo video? Coméntalo abajo.",
+      "query": "m1 abrams tank crew",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Four M1 Abrams tank crew members in full combat gear standing together on top of the tank turret looking toward the horizon."
+    }
+  ],
+  "meta": {
+    "title": "M1 Abrams: Cómo sobreviven 4 personas en 4 metros cúbicos a 50°C",
+    "description": "Entramos en la realidad de la tripulación de un tanque M1 Abrams. Descubrimos cómo cuatro soldados logran operar, comer y descansar dentro de una caja de acero de apenas cuatro metros cúbicos, enfrentándose a temperaturas extremas y un ruido constante que supera los 100 decibelios.\n\nAnalizamos la logística interna de este gigante de 60 toneladas, donde cada centímetro está optimizado para el combate. Desde la gestión de municiones hasta la convivencia en turnos rotativos, exploramos el entrenamiento necesario para resistir en uno de los entornos más hostiles y reducidos del mundo militar.",
+    "tags": [
+      "M1 Abrams",
+      "tanque de guerra",
+      "vida militar",
+      "documental",
+      "tecnologia militar",
+      "ejercito",
+      "vehiculos blindados",
+      "historia militar",
+      "ingenieria militar",
+      "Asi Viven",
+      "supervivencia",
+      "blindados",
+      "guerra",
+      "logistica"
+    ],
+    "hashtags": [
+      "#AsiViven",
+      "#Tanques",
+      "#M1Abrams"
+    ],
+    "thumbnail_text": "50°C INTERIOR",
+    "short_title": "Vivir dentro de un tanque a 50 grados"
+  }
+}
