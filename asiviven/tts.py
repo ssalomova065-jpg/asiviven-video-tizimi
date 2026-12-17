@@ -28,18 +28,18 @@ SCENE_GAP = 0.45
 _pipe = None
 _edge_failed = False
 
-# Har ovoz uchun nomzodlar, eng tabiiysidan boshlab. Birinchi ishlagani tanlanadi.
-# Multilingual ovozlar Microsoft'ning eng yangi avlodi (odam ovoziga eng yaqin),
-# lekin bepul Edge xizmatida hammasi ham bo'lmasligi mumkin, shuning uchun zaxira bor.
+# Har ovoz uchun nomzodlar. Birinchi ishlagani tanlanadi, qolgani zaxira.
+# Multilingual ovozlar bepul Edge xizmatida ishlamadi (16-dekabr sinovi), shuning uchun olib tashlandi.
+# em_santa = ispaniyalik Alvaro (sinov uchun), em_alex = Jorge (asosiy).
 EDGE_VOICES = {
     "latam": {
-        "em_alex": ["es-ES-TristanMultilingualNeural", "es-MX-JorgeNeural"],
-        "ef_dora": ["es-ES-XimenaMultilingualNeural", "es-MX-DaliaNeural"],
-        "em_santa": ["es-US-AlonsoNeural", "es-MX-JorgeNeural"],
+        "em_alex": ["es-MX-JorgeNeural"],
+        "ef_dora": ["es-MX-DaliaNeural"],
+        "em_santa": ["es-ES-AlvaroNeural", "es-MX-JorgeNeural"],
     },
     "es": {
-        "em_alex": ["es-ES-TristanMultilingualNeural", "es-ES-AlvaroNeural"],
-        "ef_dora": ["es-ES-XimenaMultilingualNeural", "es-ES-ElviraNeural"],
+        "em_alex": ["es-ES-AlvaroNeural"],
+        "ef_dora": ["es-ES-ElviraNeural"],
         "em_santa": ["es-ES-AlvaroNeural"],
     },
 }
