@@ -29,7 +29,7 @@ on:
         description: "Ovoz"
         type: choice
         options: [em_alex, ef_dora, em_santa]
-        default: em_alex
+        default: em_santa
       ai_images:
         description: "AI kesma rasmlar: mix = har sahna boshida, all = hamma kadr, off = faqat stok"
         type: choice
