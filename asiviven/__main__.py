@@ -191,8 +191,11 @@ def stage_video(args, script_path: Path) -> None:
                 near = sorted(good, key=lambda n: abs(n - s["scene"]))
                 pool = good[near[0]] if near and abs(near[0] - s["scene"]) <= 2 else []
                 s["hit"], s["detail"], s["kind"] = (random.choice(pool), True, "detal") if pool else (None, False, "")
+    scene_media: dict[int, list] = {}  # Short uchun: har sahnaning tekshiruvdan o'tgan kadrlari
     for s in picks:
         hit = s["hit"]
+        if hit:
+            scene_media.setdefault(s["scene"], []).append((hit, s["detail"], scenes[s["scene"]].get("caption")))
         stats[s["kind"] or "fon"] += 1
         if hit and s["kind"] == "AI":
             ai_frames.append((s["t"], hit[0]))
@@ -237,9 +240,12 @@ def stage_video(args, script_path: Path) -> None:
 
     short = None
     if args.shorts:
-        print("5/6 Short (vertikal) qirqilyapti...")
-        length = shorts.short_length(durations)
-        short = shorts.make_short(master, out / "subs.srt", length, out / "short.mp4")
+        print("5/6 Short (vertikal, o'z ssenariysi bilan) yasalyapti...")
+        try:
+            short = shorts.make_short(data, scene_media, args.voice, args.speed, plan.get("music") or "tense",
+                                      work, out / "short.mp4")
+        except Exception as e:  # noqa: BLE001 - Short chiqmasa ham uzun video saqlanadi
+            print(f"    [short] chiqmadi: {str(e)[:300]}")
 
     description = build_description(data, durations, bool(ai_frames), list(dict.fromkeys(credits)))
     (out / "description.txt").write_text(description, encoding="utf-8")
