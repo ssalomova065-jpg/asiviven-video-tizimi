@@ -34,7 +34,8 @@ URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/" + MODEL
 # (avvalgi "har bo'linmada kichik odamlar" uslubi rasmlarni mavzudan uzoqlashtirardi).
 STYLE = (
     "realistic documentary illustration, accurate real-world details, cinematic lighting, "
-    "muted natural colors, main subject large and centered, no text, no labels, no watermark"
+    "muted natural colors, main subject large and centered, "
+    "no text, no letters, no writing, no signs, no labels, no logos, no watermark"
 )
 # Har kadr boshqacha ko'rinishi uchun ("all" rejimida bitta sahnadan bir nechta rasm)
 VARIANTS = [
@@ -80,7 +81,7 @@ def available() -> bool:
     return _State.used < int(os.environ.get("AI_IMAGE_MAX", "120"))
 
 
-def build_prompt(scene: dict, variant: int = 0, topic: str = "") -> str:
+def build_prompt(scene: dict, variant: int = 0, topic: str = "", setting: str = "") -> str:
     """Rasm prompti: avval sahnaning aniq mavzusi, keyin uning tavsifi, oxirida uslub.
     FLUX promptning boshiga ko'proq e'tibor beradi, shuning uchun mavzu birinchi turadi."""
     shots = [x for x in (scene.get("shots") or []) if x]
@@ -95,7 +96,10 @@ def build_prompt(scene: dict, variant: int = 0, topic: str = "") -> str:
     if subject and subject.lower() not in base.lower():
         head = f"{subject}: {base}"
     extra = VARIANTS[variant % len(VARIANTS)]
-    return ", ".join(p for p in (head, extra, STYLE) if p)[:1500]
+    # joy va davr (masalan "Arctic pack ice, 1928, no land") rasm Antarktida yoki boshqa davrga ketmasin
+    setting = setting.strip().rstrip(".")
+    place = setting if setting and setting.lower() not in head.lower() else ""
+    return ", ".join(p for p in (head, place, extra, STYLE) if p)[:1500]
 
 
 def _stop(reason: str) -> None:
@@ -103,11 +107,11 @@ def _stop(reason: str) -> None:
     print(f"    [AI rasm] to'xtatildi ({reason}); qolgan kadrlar stok materialdan olinadi")
 
 
-def generate(scene: dict, variant: int, folder: Path, topic: str = ""):
+def generate(scene: dict, variant: int, folder: Path, topic: str = "", setting: str = ""):
     """AI rasm yasaydi. (fayl, "photo", kredit) yoki None qaytaradi."""
     if not available():
         return None
-    prompt = build_prompt(scene, variant, topic)
+    prompt = build_prompt(scene, variant, topic, setting)
     seed = int(hashlib.sha1(prompt.encode()).hexdigest()[:8], 16) % 2_000_000_000
     out = folder / f"ai-{seed}.jpg"
     if out.exists() and out.stat().st_size > 10_000:
