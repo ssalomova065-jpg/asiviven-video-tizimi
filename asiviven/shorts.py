@@ -37,8 +37,8 @@ Escenas del video largo (número: narración):
 {listing}
 
 Escribe el guion de un YouTube Short en español que cuente la historia COMPLETA en 50-55 segundos:
-gancho fuerte en la primera frase, el momento clave y el desenlace (cómo termina). 95-115 palabras en total,
-7-9 frases cortas. Solo hechos de la narración de arriba, nada inventado.
+gancho fuerte en la primera frase, el momento clave y el desenlace (cómo termina). 140-155 palabras en total
+(la voz lee unas 2,9 palabras por segundo), 9-12 frases cortas. Solo hechos de la narración de arriba, nada inventado.
 La última frase invita a ver el video completo en el canal (ej. "La historia completa, en el video del canal.").
 Para cada frase indica la escena del video largo que mejor la ilustra.
 Devuelve JSON: {{"lines": [{{"text": "...", "scene": 0}}]}}""")
@@ -50,12 +50,12 @@ Devuelve JSON: {{"lines": [{{"text": "...", "scene": 0}}]}}""")
             return lines
     except Exception as e:  # noqa: BLE001
         print(f"    [short] Gemini ssenariy yozmadi, videoning boshidan olaman: {str(e)[:150]}")
-    # zaxira: birinchi sahnalardagi jumlalar ~105 so'zgacha + chaqiruv
+    # zaxira: birinchi sahnalardagi jumlalar ~150 so'zgacha + chaqiruv
     from .tts import split_sentences
     lines, words = [], 0
     for i, s in enumerate(scenes):
         for sent in split_sentences(s["text"]):
-            if words + len(sent.split()) > 105:
+            if words + len(sent.split()) > 150:
                 break
             lines.append({"text": sent, "scene": i})
             words += len(sent.split())
