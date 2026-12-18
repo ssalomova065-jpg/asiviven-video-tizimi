@@ -52,6 +52,10 @@ Crea el plan del video. Devuelve JSON con estas claves:
 - "music": ambiente musical del video, uno de {list(MOODS)}.
 - "visual_keywords": 2-4 palabras EN INGLÉS que describen visualmente el tema (lugar, época, objeto),
   para buscar material de archivo (ej. "arctic ice airship 1928").
+- "setting": 1 frase corta EN INGLÉS con los hechos visuales del lugar y la época (ej. "Arctic Ocean pack ice
+  north of Svalbard, 1928, no land, no trees"). Se añade a cada imagen.
+- "avoid": 4-10 palabras EN INGLÉS de cosas que NO deben verse porque serían un error de geografía, época o tema
+  (ej. para el Ártico: "penguin", "antarctica", "tree", "house", "modern ship", "cruise ship").
 - "chapters": lista de {n} capítulos; cada uno con "title" (corto, con dato concreto),
   "goal" (qué cuenta) y "share" (fracción del tiempo; la suma = 1).
   El primer capítulo es el gancho y la presentación de la pregunta; el último responde la pregunta.
@@ -66,6 +70,7 @@ Crea el plan del video. Devuelve JSON con estas claves:
         c["share"] = float(c.get("share", 1)) / total
     plan["minutes"] = minutes
     plan["topic"] = topic
+    plan["avoid"] = [str(x).lower() for x in plan.get("avoid") or []]
     return plan
 
 
@@ -77,6 +82,7 @@ def write_chapter(plan: dict, idx: int, previous_tail: str) -> list[dict]:
     prompt = f"""
 Pregunta del video: {plan['question']}
 Título: {plan['title']}
+Lugar y época (las imágenes deben respetarlo): {plan.get('setting', '')}
 Plan completo:
 {outline}
 
@@ -96,7 +102,10 @@ Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "i
   (ej. para "el conductor viaja recostado bajo el cañón": "M1 Abrams tank driver lying back in the narrow
   front hull compartment under the main gun, steering handles and periscope in front of him").
   Usa vista en corte solo si la escena habla de lo que hay dentro. Sin nombres de personas reales, sin texto,
-  sin violencia explícita.
+  sin violencia explícita. Respeta el lugar y la época: nada de animales, plantas, edificios o vehículos que
+  no existan allí o entonces. Si aparece un barco, vehículo o aparato real, describe su aspecto real (tipo,
+  número de chimeneas o motores, color del casco, época), no solo su nombre. Nunca objetos con letras o
+  números (carteles, papeles, cuadernos, pantallas, etiquetas, esferas): la IA dibuja letras falsas.
 - "shots": 2 frases EN INGLÉS más, cada una otra imagen distinta del MISMO momento (otro detalle, otro ángulo,
   un primer plano de un objeto o de las manos, el paisaje alrededor). Mismas reglas que "image".
 - "caption": texto corto para la pantalla SOLO si la escena menciona una fecha, lugar o cifra clave
