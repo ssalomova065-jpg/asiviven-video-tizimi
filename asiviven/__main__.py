@@ -98,7 +98,7 @@ def stage_script(args) -> Path:
 
 
 def stage_video(args, script_path: Path) -> None:
-    from . import images, media, render, sfx, shorts, thumbnail, tts
+    from . import check, images, media, render, sfx, shorts, thumbnail, tts
     from .script import load_script
 
     data = load_script(script_path)
@@ -129,55 +129,80 @@ def stage_video(args, script_path: Path) -> None:
           f"sahnaga {ai_per_scene} tagacha)...")
     used, credits, clips, ai_frames = set(), [], [], []
     stats = {"AI": 0, "arxiv": 0, "stok": 0, "detal": 0, "fon": 0}
+    if not args.no_media:
+        check.ensure_rules(plan, scenes)
+    setting, avoid = plan.get("setting") or "", plan.get("avoid") or []
     last_photo = None
     t = 0.0
     prev_ch = None
+    picks = []  # avval hamma kadrlar tanlanadi, keyin tekshiriladi, oxirida kliplar yasaladi
     for i, (scene, dur) in enumerate(zip(scenes, durations)):
         parts = max(1, round(dur / shot_len))
         seg = dur / parts
         scene_photos: list[tuple] = []
         ai_done = 0
-        archive_done = False
         ch = scene.get("chapter", 0)
         chapter_start = ch != prev_ch and i > 0
         prev_ch = ch
         for j in range(parts):
             hit, detail, kind = None, False, ""
             if not args.no_media:
-                ai_limit = (1 + len(scene.get("shots") or [])) if ai_mode == "all" else ai_per_scene
-                want_ai = ai_done < ai_limit and (j % 2 == 0 or ai_mode == "all")
-                if want_ai:
-                    hit = images.generate(scene, ai_done, media_dir, topic)
-                    ai_done += 1
-                    if hit:
-                        kind = "AI"
-                        ai_frames.append((t, hit[0]))
-                if hit is None and not archive_done and scene.get("archive"):
-                    archive_done = True
+                # haqiqiy arxiv surati (aniq kema, dirijabl, odam) AI rasmdan to'g'riroq: sahna shundan boshlanadi
+                if j == 0 and scene.get("archive"):
                     hit = media.find_archive(scene, used, media_dir)
                     kind = "arxiv" if hit else ""
+                ai_limit = (1 + len(scene.get("shots") or [])) if ai_mode == "all" else ai_per_scene
+                if hit is None and ai_done < ai_limit and (j % 2 == 0 or ai_mode == "all" or j == 0):
+                    hit = images.generate(scene, ai_done, media_dir, topic, setting)
+                    ai_done += 1
+                    kind = "AI" if hit else ""
                 if hit is None:
-                    hit = media.find_media(scene, used, media_dir, fallback)
+                    hit = media.find_media(scene, used, media_dir, fallback, avoid)
                     kind = "stok" if hit else ""
                 if hit is None and (scene_photos or last_photo):
                     hit, detail, kind = random.choice(scene_photos or [last_photo]), True, "detal"
-            stats[kind or "fon"] += 1
             if hit and hit[1] == "photo" and not detail:
                 scene_photos.append(hit)
                 last_photo = hit
-            if hit and hit[2] not in ("AI",) and not detail:
-                credits.append(hit[2])
             caption = None
             if j == 0:
                 caption = scene.get("caption") or None
                 if not caption and chapter_start and ch < len(chapters):
                     caption = f"{ch + 1}. {chapters[ch].get('title', '')}"[:60]
-            clip = clips_dir / f"{i:03d}_{j:02d}.mp4"
-            render.make_clip(hit, seg, clip, caption, detail)
-            clips.append(clip)
+            picks.append({"scene": i, "j": j, "t": t, "seg": seg, "hit": hit, "detail": detail,
+                          "kind": kind, "caption": caption})
             t += seg
         print(f"    sahna {i + 1}/{len(scenes)}: {parts} kadr")
-    print("    kadrlar: " + ", ".join(f"{k} {v}" for k, v in stats.items() if v))
+
+    # Tekshiruv: xato kadr (pingvin, yozuv, noto'g'ri kema, aloqasiz manzara) yaqin sahnaning
+    # yaroqli suratidan olingan yaqin kadr bilan almashtiriladi
+    fresh = [k for k, s in enumerate(picks) if s["hit"] and not s["detail"]]
+    bad = {} if args.no_media or not fresh else check.review(
+        [(k, picks[k]["hit"][0], picks[k]["scene"]) for k in fresh], plan, scenes)
+    if bad:
+        bad_files = {picks[k]["hit"][0] for k in bad}
+        good: dict[int, list] = {}
+        for k in fresh:
+            s = picks[k]
+            if k not in bad and s["hit"][1] == "photo":
+                good.setdefault(s["scene"], []).append(s["hit"])
+        for s in picks:
+            if s["hit"] and s["hit"][0] in bad_files:
+                near = sorted(good, key=lambda n: abs(n - s["scene"]))
+                pool = good[near[0]] if near and abs(near[0] - s["scene"]) <= 2 else []
+                s["hit"], s["detail"], s["kind"] = (random.choice(pool), True, "detal") if pool else (None, False, "")
+    for s in picks:
+        hit = s["hit"]
+        stats[s["kind"] or "fon"] += 1
+        if hit and s["kind"] == "AI":
+            ai_frames.append((s["t"], hit[0]))
+        if hit and hit[2] != "AI" and not s["detail"]:
+            credits.append(hit[2])
+        clip = clips_dir / f"{s['scene']:03d}_{s['j']:02d}.mp4"
+        render.make_clip(hit, s["seg"], clip, s["caption"], s["detail"])
+        clips.append(clip)
+    print("    kadrlar: " + ", ".join(f"{k} {v}" for k, v in stats.items() if v)
+          + (f" (tekshiruvda {len(bad)} ta almashtirildi)" if bad else ""))
     if ai_frames:
         credits.append(f"Ilustraciones IA: {len(ai_frames)} (FLUX.1 schnell, Cloudflare Workers AI)")
         print(f"    AI rasmlar: {len(ai_frames)} ta")
