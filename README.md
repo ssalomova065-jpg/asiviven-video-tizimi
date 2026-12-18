@@ -105,6 +105,19 @@ o'zi qo'shiladi, siz faqat joy va odamlar nima qilayotganini yozasiz.
 
 Fon musiqasi kerak bo'lsa, `assets/music/` ga ruxsatli .mp3 qo'ying (u yerdagi README'ga qarang).
 
+## 4a. Video sifati (17-dekabr yangilanishi)
+
+- Kadr har ~3.5 soniyada almashadi (Variables'da `SHOT_SECONDS` bilan o'zgartirish mumkin).
+- Har sahna uchun: AI rasm (sahnaning o'zi va 2 ta qo'shimcha burchak), Wikimedia Commons'dan arxiv surati,
+  mavzuga mos stok video. Stok natija teglari qidiruv so'zlariga mos kelmasa olinmaydi.
+  Hech narsa topilmasa, o'sha sahna rasmining yaqin (detal) kadri qo'yiladi.
+- Ekranda sana/joy/raqam yozuvi va bob nomi chiqadi.
+- Ssenariy kuchli gancho bilan boshlanadi va tomoshabinga savol bilan tugaydi.
+- Kayfiyatga mos kinematik fon musiqasi va ovoz effektlari (shamol, muz, radio, motor...) kod bilan
+  sintez qilinadi; ovoz paytida musiqa pasayadi. O'z musiqangiz uchun: assets/music/README.md.
+- AI rasm byudjeti `AI_IMAGE_MAX` (standart 120) sahnalarga teng bo'linadi. Cloudflare tekin limiti
+  kuniga ~170 rasm: 20 daqiqalik video kuniga bittadan ko'p bo'lsa, ikkinchisi stok/arxivga tushadi.
+
 ## 5. YouTube'ga avtomatik yuklash (ixtiyoriy)
 
 Parolingiz hech qachon kerak emas. Ruxsatni Google sahifasida o'zingiz berasiz.
