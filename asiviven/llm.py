@@ -168,6 +168,36 @@ def generate(prompt: str, system: str = "", want_json: bool = False, retries: in
     raise LLMError("Hech bir AI javob bermadi:\n" + "\n".join(errors))
 
 
+def gemini_vision(prompt: str, images: list[bytes]) -> str | None:
+    """Gemini'ga matn va JPEG rasmlarni yuboradi (kadr tekshiruvi uchun). Bo'lmasa None."""
+    import base64
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key or not images:
+        return None
+    parts = [{"text": prompt}] + [
+        {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in images]
+    body = {"contents": [{"role": "user", "parts": parts}],
+            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+    for model in _gemini_models():
+        for attempt in range(2):
+            try:
+                r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=180,
+                                  headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+            except requests.RequestException:
+                time.sleep(5)
+                continue
+            if r.status_code == 200:
+                try:
+                    return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+                except (KeyError, IndexError, ValueError):
+                    break
+            if r.status_code in (429, 500, 502, 503, 504) and attempt == 0:
+                time.sleep(20)
+                continue
+            break
+    return None
+
+
 def parse_json(text: str):
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
