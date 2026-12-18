@@ -6,6 +6,8 @@
     "final_question": "¿Habrías mantenido la cordura tras 48 días en la soledad del hielo ártico? Escríbelo en los comentarios.",
     "music": "tense",
     "visual_keywords": "airship arctic crash 1928",
+    "setting": "Arctic Ocean pack ice north of Svalbard, 1928, no land, no trees",
+    "avoid": ["penguin", "antarctica", "tree", "house", "roof", "forest", "city", "passenger liner", "cruise ship", "modern ship"],
     "chapters": [
       {
         "title": "La caída del gigante de aire (1928)",
