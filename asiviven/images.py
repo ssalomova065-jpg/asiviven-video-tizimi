@@ -83,7 +83,10 @@ def available() -> bool:
 def build_prompt(scene: dict, variant: int = 0, topic: str = "") -> str:
     """Rasm prompti: avval sahnaning aniq mavzusi, keyin uning tavsifi, oxirida uslub.
     FLUX promptning boshiga ko'proq e'tibor beradi, shuning uchun mavzu birinchi turadi."""
+    shots = [x for x in (scene.get("shots") or []) if x]
     base = (scene.get("image") or "").strip().rstrip(".")
+    if variant > 0 and variant <= len(shots):  # sahnaning boshqa kadri: boshqa detal yoki burchak
+        base, variant = shots[variant - 1].strip().rstrip("."), 0
     query = (scene.get("query") or "").strip()
     subject = query or topic.strip()
     if not base:  # eski ssenariylar uchun: qidiruv so'zlaridan yasaymiz
