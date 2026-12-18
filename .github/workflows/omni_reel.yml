@@ -1,0 +1,50 @@
+name: Realistik reel (Gemini Omni)
+
+# Faqat qo'lda ishga tushadi. Har ishga tushirish Gemini API hisobidan pul yechadi
+# (taxminan 720p uchun ~0.10 $ / soniya), shuning uchun jadval yo'q.
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Video tavsifi (inglizcha yaxshiroq ishlaydi)"
+        type: string
+        default: "Vertical 9:16, photorealistic first-person POV from the front seat of a glossy deep-teal roller coaster car, its rounded nose visible at the bottom of the frame. Night, clear starry sky, snowy mountain valley. The car slowly tips over a crest, then speeds down twin steel rails through snow-covered pine trees. After two seconds, thousands of warm lights switch on in a wave down the valley: trees glowing gold, red and green, light reflecting on the car's hood. The track leads to a small village with glowing windows and a tall blue-tiled Central Asian arch outlined in gold lights. Light snowfall, cinematic motion blur, no text, no people. Audio: soft wind, rails clicking faster, a gentle music-box melody that swells when the lights turn on, no speech."
+      aspect:
+        description: "Nisbat"
+        type: choice
+        options: ["9:16", "16:9"]
+        default: "9:16"
+      resolution:
+        description: "Sifat (yuqorisi qimmatroq)"
+        type: choice
+        options: ["720p", "1080p"]
+        default: "720p"
+
+permissions:
+  contents: read
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "google-genai>=1.50"
+      - name: Video yaratish
+        env:
+          PROMPT: ${{ inputs.prompt }}
+          ASPECT: ${{ inputs.aspect }}
+          RES: ${{ inputs.resolution }}
+        run: python -m asiviven.omni_reel --prompt "$PROMPT" --aspect "$ASPECT" --resolution "$RES" --out output/reel.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reel-${{ github.run_number }}
+          path: output/
+          retention-days: 7
+          if-no-files-found: ignore
