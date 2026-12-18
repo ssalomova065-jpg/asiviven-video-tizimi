@@ -10,6 +10,19 @@ X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv
 SUB_STYLE = ("FontName=DejaVu Sans,FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,"
              "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=40")
 FALLBACK_COLORS = ["0x10202c", "0x1c2833", "0x22313f", "0x2c3e50"]
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def caption_filter(caption: str | None, out: Path, dur: float) -> str:
+    """Ekrandagi yozuv (sana, joy, raqam yoki bob nomi): pastki chapda, yumshoq paydo bo'ladi."""
+    if not caption:
+        return ""
+    txt = out.with_suffix(".txt")
+    txt.write_text(caption.strip(), encoding="utf-8")
+    fade = f"if(lt(t,0.35),t/0.35,if(gt(t,{dur - 0.35:.2f}),max(0,({dur:.2f}-t)/0.35),1))"
+    return (f",drawtext=fontfile={FONT}:textfile={txt.resolve()}:fontsize=58:fontcolor=white:"
+            f"box=1:boxcolor=black@0.55:boxborderw=24:x=90:y=h-230:alpha='{fade}',"
+            f"drawbox=x=90:y=ih-268:w=140:h=8:color=0xE53935@1:t=fill")
 
 
 def run(cmd: list[str], cwd: Path | None = None) -> None:
@@ -27,21 +40,28 @@ def probe_duration(path: Path) -> float:
         return 0.0
 
 
-def clip_from_video(src: Path, dur: float, out: Path) -> None:
+def clip_from_video(src: Path, dur: float, out: Path, caption: str | None = None) -> None:
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-          f"fps={FPS},setsar=1,eq=saturation=0.9")
+          f"fps={FPS},setsar=1,eq=saturation=0.9" + caption_filter(caption, out, dur))
     run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(src), "-t", f"{dur:.3f}",
          "-vf", vf, "-an", *X264, str(out)])
 
 
-def clip_from_photo(src: Path, dur: float, out: Path) -> None:
-    """Rasmdan sekin harakatli klip (Ken Burns): yaqinlashish, uzoqlashish yoki yon tomonga siljish."""
+def clip_from_photo(src: Path, dur: float, out: Path, caption: str | None = None,
+                    detail: bool = False) -> None:
+    """Rasmdan harakatli klip (Ken Burns): yaqinlashish, uzoqlashish, yon tomonga siljish.
+    detail=True: rasmning bir qismiga yaqin kadr (o'sha rasmdan yangi kadr sifatida)."""
     frames = max(1, int(round(dur * FPS)))
     n = max(1, frames - 1)
-    zmax = 1.15
+    zmax = 1.22 if dur < 5 else 1.15  # qisqa kadrda harakat sezilarli bo'lsin
     move = random.choices(["in", "out", "left", "right"], weights=[4, 2, 2, 2])[0]
     cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
-    if move == "in":
+    if detail:
+        z0 = random.uniform(1.45, 1.7)
+        fx, fy = random.uniform(0.15, 0.85), random.uniform(0.2, 0.8)
+        z = f"{z0:.3f}+0.12*on/{n}"
+        x, y = f"(iw-iw/zoom)*{fx:.2f}", f"(ih-ih/zoom)*{fy:.2f}"
+    elif move == "in":
         z, x, y = f"1+{zmax - 1:.3f}*on/{n}", cx, cy
     elif move == "out":
         z, x, y = f"{zmax:.3f}-{zmax - 1:.3f}*on/{n}", cx, cy
@@ -53,24 +73,26 @@ def clip_from_photo(src: Path, dur: float, out: Path) -> None:
     vf = (f"scale={W * 3 // 2}:{H * 3 // 2}:force_original_aspect_ratio=increase,"
           f"crop={W * 3 // 2}:{H * 3 // 2},"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},"
-          f"setsar=1")
+          f"setsar=1" + caption_filter(caption, out, dur))
     run(["ffmpeg", "-y", "-i", str(src), "-vf", vf, "-frames:v", str(frames), *X264, str(out)])
 
 
-def clip_color(dur: float, out: Path) -> None:
+def clip_color(dur: float, out: Path, caption: str | None = None) -> None:
     color = random.choice(FALLBACK_COLORS)
-    run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c={color}:s={W}x{H}:r={FPS}",
-         "-t", f"{dur:.3f}", *X264, str(out)])
+    cmd = ["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c={color}:s={W}x{H}:r={FPS}", "-t", f"{dur:.3f}"]
+    vf = caption_filter(caption, out, dur).lstrip(",")
+    run(cmd + (["-vf", vf] if vf else []) + [*X264, str(out)])
 
 
-def make_clip(media: tuple | None, dur: float, out: Path) -> None:
+def make_clip(media: tuple | None, dur: float, out: Path, caption: str | None = None,
+              detail: bool = False) -> None:
     try:
         if media is None:
-            clip_color(dur, out)
+            clip_color(dur, out, caption)
         elif media[1] == "video":
-            clip_from_video(media[0], dur, out)
+            clip_from_video(media[0], dur, out, caption)
         else:
-            clip_from_photo(media[0], dur, out)
+            clip_from_photo(media[0], dur, out, caption, detail)
     except RuntimeError as e:
         print(f"    klip chiqmadi, rangli fon qo'yaman: {str(e)[:200]}")
         clip_color(dur, out)
@@ -85,6 +107,31 @@ def concat(clips: list[Path], out: Path) -> None:
 def pick_music(music_dir: Path) -> Path | None:
     files = [p for p in music_dir.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".ogg")]
     return random.choice(files) if files else None
+
+
+def mux_full(body: Path, narration: Path, out: Path, music: Path | None, sfx: Path | None,
+             music_volume: float = 0.35, sfx_volume: float = 0.8) -> None:
+    """Ovoz + kinematik musiqa (ovoz paytida pasayadi, "ducking") + ovoz effektlari."""
+    inputs = ["-i", str(body), "-i", str(narration)]
+    parts, mix = ["[1:a]aresample=48000,asplit=2[nar][key]"], ["[nar]"]
+    k = 2
+    if music:
+        inputs += ["-stream_loop", "-1", "-i", str(music)]
+        parts.append(f"[{k}:a]aresample=48000,volume={music_volume}[mraw]")
+        parts.append("[mraw][key]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=600[mus]")
+        mix.append("[mus]")
+        k += 1
+    else:
+        parts.append("[key]anullsink")
+    if sfx:
+        inputs += ["-i", str(sfx)]
+        parts.append(f"[{k}:a]aresample=48000,volume={sfx_volume}[fx]")
+        mix.append("[fx]")
+    parts.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,"
+                 "loudnorm=I=-15:TP=-1.5:LRA=11[a]")
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "0:v", "-map", "[a]",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
+         "-movflags", "+faststart", str(out)])
 
 
 def mux(body: Path, narration: Path, out: Path, music: Path | None, music_volume: float = 0.07) -> None:
