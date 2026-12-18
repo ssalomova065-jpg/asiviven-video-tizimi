@@ -28,13 +28,20 @@ def keywords(q: str) -> list[str]:
     return [w for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in GENERIC and len(w) > 2]
 
 
-def relevant(text: str, q: str) -> bool:
-    """Natija teglari/nomi qidiruvdagi kamida bitta muhim so'zni o'z ichiga oladimi."""
-    keys = keywords(q)
+AVOID: list[str] = []  # ssenariydagi "avoid": bu so'zlar teglarida bor natija olinmaydi (Arktikada pingvin)
+
+
+def relevant(text: str, q: str, need: int = 2) -> bool:
+    """Natija teglari/nomi qidiruvdagi muhim so'zlardan kamida ikkitasini (so'z bitta bo'lsa bittasini)
+    o'z ichiga oladimi va taqiqlangan so'z yo'qmi. Faqat "ice" mos kelsa pingvin ham o'tib ketardi."""
+    keys = list(dict.fromkeys(keywords(q)))
     if not keys:
         return False
     words = re.findall(r"[a-z0-9]+", (text or "").lower())
-    return any(w[:5] == k[:5] for k in keys for w in words if len(w) > 2)
+    if any(w.startswith(a[:6]) for a in AVOID for w in words if len(a) > 2):
+        return False
+    hits = sum(1 for k in keys if any(w[:5] == k[:5] for w in words if len(w) > 2))
+    return hits >= min(need, len(keys))
 
 
 class _Resp:
@@ -147,7 +154,7 @@ def _commons_photo(q: str, used: set):
     for p in pages:
         pid = f"commons-{p.get('pageid')}"
         info = (p.get("imageinfo") or [{}])[0]
-        if pid in used or (info.get("width") or 0) < 800 or not relevant(p.get("title", ""), q):
+        if pid in used or (info.get("width") or 0) < 800 or not relevant(p.get("title", ""), q, need=1):
             continue
         meta = info.get("extmetadata") or {}
         artist = re.sub(r"<[^>]+>", "", html.unescape((meta.get("Artist") or {}).get("value", ""))).strip()
@@ -178,11 +185,13 @@ def find_archive(scene: dict, used: set, folder: Path):
     return None
 
 
-def find_media(scene: dict, used: set, folder: Path, fallback: str = ""):
+def find_media(scene: dict, used: set, folder: Path, fallback: str = "", avoid=None):
     """Sahna uchun mavzuga mos material topib yuklaydi. (fayl, tur, kredit) yoki None qaytaradi.
     Natija teglari qidiruv so'zlariga mos kelmasa olinmaydi; zaxira qidiruv mavzu so'zlari bilan
     (avval bitta umumiy so'z bilan qidirilardi va mavzuga aloqasiz kadrlar chiqardi)."""
     q = scene["query"]
+    if avoid is not None:
+        AVOID[:] = [a.lower() for a in avoid]
     keys = keywords(q)
     queries = [q]
     if len(keys) > 2:
