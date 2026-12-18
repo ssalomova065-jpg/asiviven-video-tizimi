@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
+import os
+import random
 import re
 import shutil
 import unicodedata
@@ -18,7 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "output"
 SCRIPTS = ROOT / "scripts"
 MUSIC = ROOT / "assets" / "music"
-SEGMENT_SECONDS = 8.0  # bitta kadr shuncha soniyadan oshmasin
+# Raqobatchilar kabi kadr har 2-4 soniyada almashadi (SHOT_SECONDS o'zgaruvchisi bilan o'zgartirsa bo'ladi)
+SHOT_SECONDS = 3.5
 
 
 def slugify(text: str) -> str:
@@ -59,7 +61,8 @@ def chapter_lines(data: dict, durations: list[float]) -> list[str]:
     return lines
 
 
-def build_description(data: dict, durations: list[float], ai_used: bool = False) -> str:
+def build_description(data: dict, durations: list[float], ai_used: bool = False,
+                      credits: list[str] | None = None) -> str:
     meta, plan = data["meta"], data["plan"]
     parts = [meta.get("description", "").strip()]
     chap = chapter_lines(data, durations)
@@ -67,10 +70,13 @@ def build_description(data: dict, durations: list[float], ai_used: bool = False)
         parts.append("Capítulos:\n" + "\n".join(chap))
     if plan.get("sources"):
         parts.append("Fuentes:\n" + "\n".join(f"- {s}" for s in plan["sources"]))
-    visual = "Imágenes de archivo: Pexels y Pixabay."
+    visual = "Imágenes de archivo: Pexels, Pixabay y Wikimedia Commons (créditos en credits.txt)."
     if ai_used:
         visual += " Ilustraciones generadas con IA (FLUX.1 schnell), recreaciones artísticas."
-    parts.append(visual + " Narración con voz sintética.")
+    parts.append(visual + " Narración con voz sintética. Música y efectos de sonido originales.")
+    cc = [c for c in (credits or []) if "Wikimedia" in c][:30]  # CC litsenziyalari muallifni ko'rsatishni talab qiladi
+    if cc:
+        parts.append("Fotos de archivo:\n" + "\n".join(f"- {c.replace('Foto: ', '')}" for c in cc))
     tags = meta.get("hashtags") or []
     if tags:
         parts.append(" ".join(t if t.startswith("#") else "#" + t for t in tags))
@@ -92,7 +98,7 @@ def stage_script(args) -> Path:
 
 
 def stage_video(args, script_path: Path) -> None:
-    from . import images, media, render, shorts, thumbnail, tts
+    from . import images, media, render, sfx, shorts, thumbnail, tts
     from .script import load_script
 
     data = load_script(script_path)
@@ -111,39 +117,80 @@ def stage_video(args, script_path: Path) -> None:
     print(f"    uzunlik: {fmt_time(sum(durations))}")
 
     ai_mode = images.mode()
-    topic = (data.get("plan") or {}).get("topic") or data["meta"].get("title", "")
-    print(f"2/6 Rasm va video materiallar tayyorlanyapti (AI rasm: {ai_mode}), kliplar yasalyapti...")
+    plan = data.get("plan") or {}
+    topic = plan.get("topic") or data["meta"].get("title", "")
+    fallback = plan.get("visual_keywords") or ""
+    shot_len = float(os.environ.get("SHOT_SECONDS", SHOT_SECONDS))
+    # AI rasm byudjeti: videoga AI_IMAGE_MAX ta, sahnalarga teng bo'linadi (qisqa videoda sahnaga 2-3 ta)
+    ai_max = int(os.environ.get("AI_IMAGE_MAX", "120"))
+    ai_per_scene = 0 if ai_mode == "off" else max(1, ai_max // max(1, len(scenes)))
+    chapters = plan.get("chapters") or []
+    print(f"2/6 Kadrlar tayyorlanyapti (har ~{shot_len:g} s yangi kadr, AI rasm: {ai_mode}, "
+          f"sahnaga {ai_per_scene} tagacha)...")
     used, credits, clips, ai_frames = set(), [], [], []
+    stats = {"AI": 0, "arxiv": 0, "stok": 0, "detal": 0, "fon": 0}
+    last_photo = None
     t = 0.0
+    prev_ch = None
     for i, (scene, dur) in enumerate(zip(scenes, durations)):
-        parts = max(1, math.ceil(dur / SEGMENT_SECONDS))
+        parts = max(1, round(dur / shot_len))
         seg = dur / parts
+        scene_photos: list[tuple] = []
+        ai_done = 0
+        archive_done = False
+        ch = scene.get("chapter", 0)
+        chapter_start = ch != prev_ch and i > 0
+        prev_ch = ch
         for j in range(parts):
-            hit = None
-            want_ai = not args.no_media and (ai_mode == "all" or (ai_mode == "mix" and j == 0))
-            if want_ai:
-                hit = images.generate(scene, j, media_dir, topic)
-                if hit:
-                    ai_frames.append((t, hit[0]))
-            if hit is None and not args.no_media:
-                hit = media.find_media(scene, used, media_dir)
-            if hit and hit[2] != "AI":
+            hit, detail, kind = None, False, ""
+            if not args.no_media:
+                ai_limit = (1 + len(scene.get("shots") or [])) if ai_mode == "all" else ai_per_scene
+                want_ai = ai_done < ai_limit and (j % 2 == 0 or ai_mode == "all")
+                if want_ai:
+                    hit = images.generate(scene, ai_done, media_dir, topic)
+                    ai_done += 1
+                    if hit:
+                        kind = "AI"
+                        ai_frames.append((t, hit[0]))
+                if hit is None and not archive_done and scene.get("archive"):
+                    archive_done = True
+                    hit = media.find_archive(scene, used, media_dir)
+                    kind = "arxiv" if hit else ""
+                if hit is None:
+                    hit = media.find_media(scene, used, media_dir, fallback)
+                    kind = "stok" if hit else ""
+                if hit is None and (scene_photos or last_photo):
+                    hit, detail, kind = random.choice(scene_photos or [last_photo]), True, "detal"
+            stats[kind or "fon"] += 1
+            if hit and hit[1] == "photo" and not detail:
+                scene_photos.append(hit)
+                last_photo = hit
+            if hit and hit[2] not in ("AI",) and not detail:
                 credits.append(hit[2])
-            t += seg
+            caption = None
+            if j == 0:
+                caption = scene.get("caption") or None
+                if not caption and chapter_start and ch < len(chapters):
+                    caption = f"{ch + 1}. {chapters[ch].get('title', '')}"[:60]
             clip = clips_dir / f"{i:03d}_{j:02d}.mp4"
-            render.make_clip(hit, seg, clip)
+            render.make_clip(hit, seg, clip, caption, detail)
             clips.append(clip)
-        print(f"    sahna {i + 1}/{len(scenes)}")
+            t += seg
+        print(f"    sahna {i + 1}/{len(scenes)}: {parts} kadr")
+    print("    kadrlar: " + ", ".join(f"{k} {v}" for k, v in stats.items() if v))
     if ai_frames:
         credits.append(f"Ilustraciones IA: {len(ai_frames)} (FLUX.1 schnell, Cloudflare Workers AI)")
         print(f"    AI rasmlar: {len(ai_frames)} ta")
     (out / "credits.txt").write_text("\n".join(dict.fromkeys(credits)), encoding="utf-8")
 
+    print("    musiqa va ovoz effektlari...")
+    music_path, sfx_path = sfx.build_tracks(scenes, durations, plan.get("music") or "tense", work, MUSIC)
+
     print("3/6 Video yig'ilyapti...")
     body = work / "body.mp4"
     render.concat(clips, body)
     master = out / "master.mp4"
-    render.mux(body, out / "narration.wav", master, render.pick_music(MUSIC))
+    render.mux_full(body, out / "narration.wav", master, music_path, sfx_path)
     final = out / "video.mp4"
     if args.subtitles:
         render.burn_subs(master, out / "subs.srt", final)
@@ -169,7 +216,7 @@ def stage_video(args, script_path: Path) -> None:
         length = shorts.short_length(durations)
         short = shorts.make_short(master, out / "subs.srt", length, out / "short.mp4")
 
-    description = build_description(data, durations, bool(ai_frames))
+    description = build_description(data, durations, bool(ai_frames), list(dict.fromkeys(credits)))
     (out / "description.txt").write_text(description, encoding="utf-8")
     (out / "title.txt").write_text(meta.get("title", ""), encoding="utf-8")
 
