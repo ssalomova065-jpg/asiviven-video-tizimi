@@ -5,13 +5,36 @@ Pexels: soatiga 200, oyiga 20 000 so'rov. Pixabay: 60 soniyada 100 so'rov.
 """
 from __future__ import annotations
 
+import html
 import os
+import re
 from pathlib import Path
 
 import requests
 
-UA = {"User-Agent": "asiviven-video-pipeline/1.0"}
+UA = {"User-Agent": "asiviven-video-pipeline/1.0 (python-requests)"}
 _CACHE: dict = {}
+
+# Bu so'zlar yolg'iz o'zi mavzuni bildirmaydi: "giant" bilan qidirsa ekskavator chiqadi.
+GENERIC = {
+    "a", "an", "the", "of", "in", "on", "at", "to", "and", "with", "inside", "interior", "view", "close",
+    "up", "giant", "big", "huge", "large", "massive", "machine", "people", "person", "man", "men", "woman",
+    "crew", "worker", "workers", "life", "living", "old", "new", "dark", "night", "day", "scene", "background",
+    "detail", "details", "world", "extreme", "real", "historic", "historical", "vintage",
+}
+
+
+def keywords(q: str) -> list[str]:
+    return [w for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in GENERIC and len(w) > 2]
+
+
+def relevant(text: str, q: str) -> bool:
+    """Natija teglari/nomi qidiruvdagi kamida bitta muhim so'zni o'z ichiga oladimi."""
+    keys = keywords(q)
+    if not keys:
+        return False
+    words = re.findall(r"[a-z0-9]+", (text or "").lower())
+    return any(w[:5] == k[:5] for k in keys for w in words if len(w) > 2)
 
 
 class _Resp:
@@ -53,7 +76,7 @@ def _pexels_video(q: str, used: set):
         return None
     for v in r.json().get("videos", []):
         vid = f"pexels-v-{v['id']}"
-        if vid in used:
+        if vid in used or not relevant(v.get("url", ""), q):
             continue
         files = [f for f in v.get("video_files", [])
                  if f.get("file_type") == "video/mp4" and (f.get("width") or 0) >= 1280]
@@ -74,7 +97,7 @@ def _pixabay_video(q: str, used: set):
         return None
     for h in r.json().get("hits", []):
         vid = f"pixabay-v-{h['id']}"
-        if vid in used:
+        if vid in used or not relevant(h.get("tags", ""), q):
             continue
         vids = h.get("videos", {})
         pick = vids.get("large") if (vids.get("large") or {}).get("url") else vids.get("medium")
@@ -92,7 +115,7 @@ def _pexels_photo(q: str, used: set):
         return None
     for p in r.json().get("photos", []):
         pid = f"pexels-p-{p['id']}"
-        if pid not in used:
+        if pid not in used and relevant(f"{p.get('alt', '')} {p.get('url', '')}", q):
             return pid, p["src"]["large2x"], "photo", f"Foto: {p.get('photographer', 'Pexels')} (Pexels) {p.get('url', '')}"
     return None
 
@@ -107,24 +130,73 @@ def _pixabay_photo(q: str, used: set):
         return None
     for h in r.json().get("hits", []):
         pid = f"pixabay-p-{h['id']}"
-        if pid not in used:
+        if pid not in used and relevant(h.get("tags", ""), q):
             return pid, h["largeImageURL"], "photo", f"Foto: {h.get('user', 'Pixabay')} (Pixabay) {h.get('pageURL', '')}"
     return None
 
 
-def find_media(scene: dict, used: set, folder: Path):
-    """Sahna uchun material topib yuklaydi. (fayl, tur, kredit) yoki None qaytaradi."""
+def _commons_photo(q: str, used: set):
+    """Wikimedia Commons: haqiqiy arxiv suratlari (kalit kerak emas, erkin litsenziyalar)."""
+    r = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params={
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+        "gsrsearch": f"{q} filetype:bitmap", "gsrlimit": 12, "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata", "iiurlwidth": 1920})
+    if r.status_code != 200 or not r.json():
+        return None
+    pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for p in pages:
+        pid = f"commons-{p.get('pageid')}"
+        info = (p.get("imageinfo") or [{}])[0]
+        if pid in used or (info.get("width") or 0) < 800 or not relevant(p.get("title", ""), q):
+            continue
+        meta = info.get("extmetadata") or {}
+        artist = re.sub(r"<[^>]+>", "", html.unescape((meta.get("Artist") or {}).get("value", ""))).strip()
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        url = info.get("thumburl") or info.get("url")
+        if url:
+            credit = f"Foto: {artist or 'Wikimedia Commons'} ({lic}, Wikimedia Commons) {info.get('descriptionurl', '')}"
+            return pid, url, "photo", credit[:300]
+    return None
+
+
+def find_archive(scene: dict, used: set, folder: Path):
+    """Sahnada "archive" so'rovi bo'lsa, Wikimedia Commons'dan haqiqiy surat."""
+    q = (scene.get("archive") or "").strip()
+    if not q:
+        return None
+    for query in dict.fromkeys([q, " ".join(q.split()[:3])]):
+        try:
+            hit = _commons_photo(query, used)
+        except (requests.RequestException, ValueError):
+            hit = None
+        if hit:
+            mid, url, kind, credit = hit
+            path = _download(url, folder / f"{mid}.jpg")
+            if path:
+                used.add(mid)
+                return path, kind, credit
+    return None
+
+
+def find_media(scene: dict, used: set, folder: Path, fallback: str = ""):
+    """Sahna uchun mavzuga mos material topib yuklaydi. (fayl, tur, kredit) yoki None qaytaradi.
+    Natija teglari qidiruv so'zlariga mos kelmasa olinmaydi; zaxira qidiruv mavzu so'zlari bilan
+    (avval bitta umumiy so'z bilan qidirilardi va mavzuga aloqasiz kadrlar chiqardi)."""
     q = scene["query"]
-    words = q.split()
-    queries = [q] + ([" ".join(words[:2])] if len(words) > 2 else []) + ([words[0]] if words else [])
+    keys = keywords(q)
+    queries = [q]
+    if len(keys) > 2:
+        queries.append(" ".join(keys[:2]))
+    if fallback:
+        queries.append(fallback)
     order = [_pexels_video, _pixabay_video, _pexels_photo, _pixabay_photo]
     if scene.get("kind") == "photo":
         order = [_pexels_photo, _pixabay_photo, _pexels_video, _pixabay_video]
-    for query in queries:
+    for query in dict.fromkeys(queries):
         for fn in order:
             try:
                 hit = fn(query, used)
-            except requests.RequestException:
+            except (requests.RequestException, ValueError):
                 hit = None
             if not hit:
                 continue
