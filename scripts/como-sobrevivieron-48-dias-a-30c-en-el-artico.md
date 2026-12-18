@@ -47,8 +47,8 @@ _[extra: {"shots": ["Hands holding a vintage rifle aiming through misty Arctic a
 _[video: polar bear arctic ice camp]_
 
 Sin esperanzas de ser vistos por barcos en la deriva polar, el tiempo se agotaba implacablemente. Pero guardaban una última baza técnica en una caja de madera semi destruida.
-_[ai: A battered wooden box containing a small emergency radio transmitter resting on a rough block of pack ice, surrounded by snow.]_
-_[extra: {"shots": ["Close-up of a hand turning a brass dial on a portable radio set with exposed wires.", "Extreme wide shot of the lonely red tent on shifting pack ice under a cold blue twilight."], "caption": "48 días en el hielo", "sfx": "radio", "archive": "airship Italia radio Ondina 33"}]_
+_[ai: A battered plain wooden crate holding a small homemade radio transmitter of bare wires and glass vacuum tubes, no markings, resting on rough pack ice beside a red tent, surrounded by snow.]_
+_[extra: {"shots": ["Close-up of frost-covered gloved hands holding plain black headphones next to bare radio wires and glowing vacuum tubes.", "Extreme wide shot of the lonely red tent on shifting pack ice under a cold blue twilight."], "caption": "48 días en el hielo", "sfx": "radio", "archive": "airship Italia radio Ondina 33"}]_
 _[photo: wrecked radio box arctic ice]_
 
 ## 3. La señal de SOS que lo cambió todo
@@ -60,16 +60,16 @@ _[video: arctic radio transmitter ice]_
 
 A más de mil kilómetros, en Rusia, un joven radioaficionado captó los débiles impulsos entre la estática. La ubicación del campamento rojo por fin salió del silencio.
 _[ai: A young male radio operator sitting in a dimly lit room with large vintage headphones, tuning dial of a shortwave radio receiver.]_
-_[extra: {"shots": ["Close-up of a pencil writing down Morse code dots and dashes on a paper notepad.", "Wide view of a 1920s wooden desk covered with vacuum tubes, wires, and headphones."], "caption": "Rusia · 3 de junio de 1928", "sfx": "radio", "archive": "nikolai schmidt radio operator 1928"}]_
+_[extra: {"shots": ["Close-up of a young man's face in a dim room, eyes closed in concentration, wearing large 1920s headphones.", "Wide view of a 1920s wooden desk covered with vacuum tubes, wires, and headphones."], "caption": "Rusia · 3 de junio de 1928", "sfx": "radio", "archive": ""}]_
 _[photo: vintage radio operator desk]_
 
 Se desató la mayor operación de rescate ártico de la época. Aviones y rompehielos de varias naciones abrieron paso entre densas capas de hielo flotante a punto de quebrarse.
-_[ai: A massive early 20th-century steel icebreaker ship forcing its bow through thick cracked Arctic sea ice surrounded by freezing mist.]_
-_[extra: {"shots": ["High angle view of black iron hull crushing large white ice floes into dark ocean water.", "Small biplane with ski landing gear parked on an icy ridge beside dark ocean leads."], "caption": "Rompehielos Krassin · 1928", "sfx": "ice", "archive": "icebreaker krassin arctic 1928"}]_
+_[ai: The Soviet steam icebreaker Krasin of 1928: black hull, two tall funnels with dark smoke and two masts, forcing its bow through thick cracked Arctic pack ice in freezing mist.]_
+_[extra: {"shots": ["High angle view of black iron hull crushing large white ice floes into dark ocean water.", "Small biplane with ski landing gear parked on an icy ridge beside dark ocean leads."], "caption": "Rompehielos Krassin · 1928", "sfx": "ice", "archive": "icebreaker Krassin"}]_
 _[video: soviet icebreaker arctic ice]_
 
 El 12 de julio de 1928, tras cuarenta y ocho días de agonía sobre una placa menguante, el rompehielos soviético Krassin avistó la desgastada tienda roja.
-_[ai: Exhausted men in heavy fur coats standing on a flat ice floe next to a faded red tent as a large steam icebreaker approaches.]_
+_[ai: Exhausted men in heavy fur coats standing on a flat ice floe next to a faded red tent as a black two-funnel steam icebreaker approaches.]_
 _[extra: {"shots": ["Close-up of bearded, weather-beaten survivors waving their arms toward the looming bow of a rescue ship.", "Low angle shot of the bow of an icebreaker coming to a stop near small human figures on the vast frozen landscape."], "caption": "12 de julio de 1928 · El rescate", "sfx": "engine", "archive": "airship italia survivors rescue krassin"}]_
 _[photo: arctic icebreaker survivors red tent]_
 
