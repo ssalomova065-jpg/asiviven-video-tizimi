@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from .llm import generate_json
+from .sfx import MOODS, SFX_TYPES
 
 WORDS_PER_MINUTE = 145  # ispancha hikoya tezligi (taxminiy)
 
@@ -21,7 +22,10 @@ SYSTEM = (
     "Eres guionista senior de documentales para YouTube. " + CHANNEL +
     " Escribes en español neutro, frases cortas para narración en voz alta, sin acotaciones, "
     "sin emojis, sin markdown dentro del texto narrado. Cada video responde UNA pregunta concreta. "
-    "Si no estás seguro de un dato, no lo inventes: formula la frase sin la cifra."
+    "Si no estás seguro de un dato, no lo inventes: formula la frase sin la cifra. "
+    "Narras como un documental de suspense: tensión, detalles sensoriales (frío, ruido, miedo), "
+    "frases cortas que dejan una pregunta abierta para que el espectador siga mirando. "
+    "Nunca empieces con saludos ni con 'En este video'."
 )
 
 
@@ -39,7 +43,15 @@ Notas del autor: {notes or "ninguna"}
 Crea el plan del video. Devuelve JSON con estas claves:
 - "question": la pregunta única que responde el video (empieza con ¿Por qué / ¿Cómo / ¿Qué).
 - "title": título para YouTube de máximo 70 caracteres, con número o año si existe.
-- "hook": idea del gancho de los primeros 20 segundos.
+- "hook": la PRIMERA FRASE del video, palabra por palabra. Debe ser un gancho fuerte: un año, una cifra
+  extrema o un peligro concreto, y una pregunta o giro que obligue a seguir mirando. Ejemplo de estilo:
+  "En 1928, a 25 grados bajo cero, dieciséis hombres estaban condenados a morir sobre el hielo... pero
+  una pequeña radio lo cambió todo." Máximo 35 palabras. Sin saludos.
+- "final_question": pregunta directa al espectador para el final, que invite a comentar con su opinión
+  (ej. "¿Tú habrías aguantado 48 días sobre el hielo? Escríbelo en los comentarios.").
+- "music": ambiente musical del video, uno de {list(MOODS)}.
+- "visual_keywords": 2-4 palabras EN INGLÉS que describen visualmente el tema (lugar, época, objeto),
+  para buscar material de archivo (ej. "arctic ice airship 1928").
 - "chapters": lista de {n} capítulos; cada uno con "title" (corto, con dato concreto),
   "goal" (qué cuenta) y "share" (fracción del tiempo; la suma = 1).
   El primer capítulo es el gancho y la presentación de la pregunta; el último responde la pregunta.
@@ -60,7 +72,7 @@ Crea el plan del video. Devuelve JSON con estas claves:
 def write_chapter(plan: dict, idx: int, previous_tail: str) -> list[dict]:
     ch = plan["chapters"][idx]
     words = max(60, int(plan["minutes"] * WORDS_PER_MINUTE * ch["share"]))
-    scenes = max(2, round(words / 45))
+    scenes = max(2, round(words / 30))
     outline = "\n".join(f"{i + 1}. {c['title']}: {c.get('goal', '')}" for i, c in enumerate(plan["chapters"]))
     prompt = f"""
 Pregunta del video: {plan['question']}
@@ -70,12 +82,13 @@ Plan completo:
 
 Escribe SOLO el capítulo {idx + 1}: "{ch['title']}" ({ch.get('goal', '')}).
 Extensión: unas {words} palabras en total, repartidas en {scenes} escenas.
-{"Empieza con el gancho: " + plan.get('hook', '') if idx == 0 else "Continúa de forma natural desde: " + previous_tail}
-{"Termina respondiendo claramente la pregunta y pide comentar qué gigante abrimos después." if idx == len(plan['chapters']) - 1 else "No cierres el video todavía."}
+{"La PRIMERA escena empieza exactamente con esta frase de gancho: " + plan.get('hook', '') + " Después presenta la pregunta del video en 1-2 frases." if idx == 0 else "Continúa de forma natural desde: " + previous_tail}
+{"Responde claramente la pregunta y TERMINA la última escena con esta pregunta al espectador: " + plan.get('final_question', '¿Y tú qué opinas? Escríbelo en los comentarios.') if idx == len(plan['chapters']) - 1 else "No cierres el video todavía; termina el capítulo con una frase que dé ganas de seguir mirando."}
 
-Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "image": "..."}}]}}
-- "text": narración en español de esa escena (2-4 frases).
-- "query": 2-4 palabras EN INGLÉS para buscar material de archivo (ej. "icebreaker ship arctic").
+Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "image": "...", "shots": ["...", "..."], "caption": "", "sfx": "none", "archive": ""}}]}}
+- "text": narración en español de esa escena (1-3 frases, unas 30 palabras).
+- "query": 2-4 palabras EN INGLÉS, concretas y visuales, que SIEMPRE incluyen el sujeto o lugar de este tema
+  (ej. "arctic sea ice", "airship over ice", nunca palabras sueltas genéricas como "giant", "machine", "people").
 - "kind": "video" o "photo".
 - "image": 1 frase EN INGLÉS que describe la imagen que debe verse MIENTRAS se narra este texto:
   muestra exactamente lo que dice la narración (el objeto, lugar o momento concreto, con su nombre real,
@@ -84,18 +97,31 @@ Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "i
   front hull compartment under the main gun, steering handles and periscope in front of him").
   Usa vista en corte solo si la escena habla de lo que hay dentro. Sin nombres de personas reales, sin texto,
   sin violencia explícita.
+- "shots": 2 frases EN INGLÉS más, cada una otra imagen distinta del MISMO momento (otro detalle, otro ángulo,
+  un primer plano de un objeto o de las manos, el paisaje alrededor). Mismas reglas que "image".
+- "caption": texto corto para la pantalla SOLO si la escena menciona una fecha, lugar o cifra clave
+  (ej. "Mayo de 1928 · Ártico", "-25 °C", "48 días"); si no, "". Máximo 30 caracteres, en español.
+- "sfx": sonido de ambiente que encaja con lo que se narra, uno de {SFX_TYPES} ("none" si nada encaja).
+- "archive": si la escena trata de un hecho, lugar, persona o vehículo histórico real que tiene fotos de época,
+  2-5 palabras EN INGLÉS para buscar esa foto en Wikimedia Commons (ej. "airship Italia 1928"); si no, "".
 """
     data = generate_json(prompt, SYSTEM)
     out = []
     for s in data.get("scenes", []):
         text = (s.get("text") or "").strip()
         if text:
+            shots = [str(x).strip() for x in (s.get("shots") or []) if str(x).strip()][:3]
+            sfx = (s.get("sfx") or "none").strip().lower()
             out.append({
                 "text": text,
-                "query": (s.get("query") or plan.get("topic", "ship")).strip(),
+                "query": (s.get("query") or plan.get("visual_keywords") or plan.get("topic", "ship")).strip(),
                 "kind": s.get("kind", "video") if s.get("kind") in ("video", "photo") else "video",
                 "chapter": idx,
                 "image": (s.get("image") or "").strip(),
+                "shots": shots,
+                "caption": (s.get("caption") or "").strip()[:40],
+                "sfx": sfx if sfx in SFX_TYPES else "none",
+                "archive": (s.get("archive") or "").strip(),
             })
     if not out:
         raise ValueError(f"{idx + 1}-bob bo'sh keldi")
@@ -120,6 +146,22 @@ Devuelve JSON con:
     return generate_json(prompt, SYSTEM)
 
 
+def _norm(t: str) -> str:
+    return re.sub(r"[^a-z0-9áéíóúñü]+", " ", t.lower()).strip()
+
+
+def ensure_hook_and_question(plan: dict, scenes: list[dict]) -> None:
+    """Gemini unutgan bo'lsa ham: video gancho bilan boshlanadi va tomoshabinga savol bilan tugaydi."""
+    if plan.get("music") not in MOODS:
+        plan["music"] = "tense"
+    hook = (plan.get("hook") or "").strip()
+    if scenes and hook and _norm(hook)[:40] not in _norm(scenes[0]["text"]):
+        scenes[0]["text"] = hook + " " + scenes[0]["text"]
+    q = (plan.get("final_question") or "").strip()
+    if scenes and q and _norm(q)[:30] not in _norm(scenes[-1]["text"]):
+        scenes[-1]["text"] = scenes[-1]["text"].rstrip() + " " + q
+
+
 def build_script(topic: str, minutes: float, notes: str = "") -> dict:
     print("1/3 Reja tuzilyapti...")
     plan = make_plan(topic, minutes, notes)
@@ -128,6 +170,7 @@ def build_script(topic: str, minutes: float, notes: str = "") -> dict:
         print(f"2/3 {i + 1}-bob yozilyapti: {plan['chapters'][i]['title']}")
         tail = scenes[-1]["text"] if scenes else ""
         scenes.extend(write_chapter(plan, i, tail))
+    ensure_hook_and_question(plan, scenes)
     print("3/3 Sarlavha, tavsif, teglar...")
     meta = make_metadata(plan, scenes)
     return {"plan": plan, "scenes": scenes, "meta": meta}
@@ -145,6 +188,9 @@ def save_script(data: dict, folder: Path) -> None:
                 lines.append(s["text"])
                 if s.get("image"):
                     lines.append(f"_[ai: {s['image']}]_")
+                extra = {k: s[k] for k in EXTRA_KEYS if s.get(k)}
+                if extra:
+                    lines.append(f"_[extra: {json.dumps(extra, ensure_ascii=False)}]_")
                 lines += [f"_[{s['kind']}: {s['query']}]_", ""]
     lines += ["## Fuentes (TEKSHIRING!)", ""] + [f"- {x}" for x in plan.get("sources", [])]
     words = sum(len(s["text"].split()) for s in data["scenes"])
@@ -154,11 +200,13 @@ def save_script(data: dict, folder: Path) -> None:
 
 SCENE_TAG = re.compile(r"^_\[(video|photo):\s*(.*?)\]_$")
 AI_TAG = re.compile(r"^_\[ai:\s*(.*?)\]_$")
+EXTRA_TAG = re.compile(r"^_\[extra:\s*(\{.*\})\]_$")
+EXTRA_KEYS = ("shots", "caption", "sfx", "archive")
 
 
 def scenes_from_markdown(md: str) -> tuple[str | None, list[dict], list[str]]:
     """Tahrirlangan script.md dan sarlavha, sahnalar va bob nomlarini qayta o'qiydi."""
-    title, scenes, buf, chapter, headings, image = None, [], [], -1, [], ""
+    title, scenes, buf, chapter, headings, image, extra = None, [], [], -1, [], "", {}
     for raw in md.splitlines():
         line = raw.strip()
         if line.startswith("# ") and title is None:
@@ -169,7 +217,7 @@ def scenes_from_markdown(md: str) -> tuple[str | None, list[dict], list[str]]:
                 break
             chapter += 1
             headings.append(re.sub(r"^\d+\.\s*", "", line[3:].strip()))
-            buf, image = [], ""
+            buf, image, extra = [], "", {}
             continue
         if line.startswith("**Pregunta:**") or (line.startswith("_") and line.startswith("_So'zlar")):
             continue
@@ -177,13 +225,21 @@ def scenes_from_markdown(md: str) -> tuple[str | None, list[dict], list[str]]:
         if a:
             image = a.group(1).strip()
             continue
+        e = EXTRA_TAG.match(line)
+        if e:
+            try:
+                extra = json.loads(e.group(1))
+            except ValueError:
+                extra = {}
+            continue
         m = SCENE_TAG.match(line)
         if m:
             text = " ".join(buf).strip()
             if text:
                 scenes.append({"text": text, "kind": m.group(1), "query": m.group(2).strip() or "ocean",
-                               "chapter": max(chapter, 0), "image": image})
-            buf, image = [], ""
+                               "chapter": max(chapter, 0), "image": image,
+                               **{k: extra[k] for k in EXTRA_KEYS if k in extra}})
+            buf, image, extra = [], "", {}
         elif line:
             buf.append(line)
     if buf and " ".join(buf).strip():
