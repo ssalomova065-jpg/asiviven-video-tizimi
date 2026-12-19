@@ -52,9 +52,10 @@ on:
         type: choice
         options: [private, unlisted, public]
         default: private
-  # bir martalik avtomatik ishga tushirish: 19-dekabr 2026, 09:00 Toshkent (04:00 UTC)
+  # haftasiga 3 ta uzun video: seshanba, payshanba, shanba 09:00 Toshkent (04:00 UTC),
+  # tekin AI rasm limiti yangilangan payt. Mavzu scripts/topics.txt navbatidan olinadi, Short yo'q.
   schedule:
-    - cron: "0 4 19 12 *"
+    - cron: "0 4 * * 2,4,6"
 
 permissions:
   contents: write
@@ -69,13 +70,13 @@ jobs:
     timeout-minutes: 180
     env:
       STAGE: ${{ inputs.stage || 'all' }}
-      TOPIC: ${{ inputs.topic || 'Cómo vivían 50 hombres durante meses dentro de un submarino de la Segunda Guerra Mundial' }}
+      TOPIC: ${{ inputs.topic }}
       MINUTES: ${{ inputs.minutes || '15' }}
       NOTES: ${{ inputs.notes }}
       SCRIPT_FILE: ${{ inputs.script_file }}
       VOICE: ${{ inputs.voice || 'em_santa' }}
       SUBTITLES: ${{ inputs.subtitles }}
-      SHORTS: ${{ github.event_name == 'schedule' && 'true' || inputs.shorts }}
+      SHORTS: ${{ inputs.shorts }}
       UPLOAD: ${{ inputs.upload }}
       PRIVACY: ${{ inputs.privacy || 'private' }}
       AI_IMAGES: ${{ inputs.ai_images || 'mix' }}
@@ -126,7 +127,11 @@ jobs:
 
       - name: Ishga tushirish
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(date -u +%Y)" != "2026" ]; then echo "Bir martalik jadval: o'tkazib yuborildi"; exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ -z "$TOPIC" ]; then
+            TOPIC=$(python -m asiviven.topics | tail -n 1)
+            echo "TOPIC=$TOPIC" >> "$GITHUB_ENV"
+            echo "Navbatdagi mavzu: $TOPIC"
+          fi
           ARGS=(--minutes "$MINUTES" --voice "$VOICE" --privacy "$PRIVACY")
           [ "$SUBTITLES" = "true" ] && ARGS+=(--subtitles)
           [ "$SHORTS" = "true" ] && ARGS+=(--shorts)
