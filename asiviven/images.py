@@ -34,6 +34,7 @@ URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/" + MODEL
 # (avvalgi "har bo'linmada kichik odamlar" uslubi rasmlarni mavzudan uzoqlashtirardi).
 STYLE = (
     "realistic documentary illustration, accurate real-world details, cinematic lighting, "
+    "people with serious, tired or tense faces that fit a hard situation, nobody smiling or grinning, "
     "muted natural colors, main subject large and centered, "
     "no text, no letters, no writing, no signs, no labels, no logos, no watermark"
 )
