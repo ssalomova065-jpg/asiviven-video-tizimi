@@ -170,7 +170,9 @@ def stage_video(args, script_path: Path) -> None:
                 caption = scene.get("caption") or None
                 if not caption and chapter_start and ch < len(chapters):
                     caption = f"{ch + 1}. {chapters[ch].get('title', '')}"[:60]
-            picks.append({"scene": i, "j": j, "t": t, "seg": seg, "hit": hit, "detail": detail,
+            # sana/raqam bor sahnada birinchi kadr katta raqam kartasi bo'ladi (sahnada boshqa kadrlar ham bo'lsa)
+            card = bool(caption and parts > 1 and re.search(r"\d", caption))
+            picks.append({"scene": i, "j": j, "t": t, "seg": seg, "hit": hit, "detail": detail, "card": card,
                           "kind": kind, "caption": caption})
             t += seg
         print(f"    sahna {i + 1}/{len(scenes)}: {parts} kadr")
@@ -205,7 +207,7 @@ def stage_video(args, script_path: Path) -> None:
         if hit and hit[2] != "AI" and not s["detail"]:
             credits.append(hit[2])
         clip = clips_dir / f"{s['scene']:03d}_{s['j']:02d}.mp4"
-        render.make_clip(hit, s["seg"], clip, s["caption"], s["detail"])
+        render.make_clip(hit, s["seg"], clip, s["caption"], s["detail"], s.get("card", False))
         clips.append(clip)
     print("    kadrlar: " + ", ".join(f"{k} {v}" for k, v in stats.items() if v)
           + (f" (tekshiruvda {len(bad)} ta almashtirildi)" if bad else ""))
