@@ -9,6 +9,7 @@ Eski usul uzun videoni markazdan qirqardi: chapdagi yozuvlar yarmi kesilib qolar
 """
 from __future__ import annotations
 
+import math
 import random
 import textwrap
 from pathlib import Path
@@ -16,17 +17,19 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from .render import FONT, FPS, SUB_STYLE, X264, run
+from .render import FONT, FPS, SUB_STYLE, X264, clean_text, run
 
 SW, SH = 1080, 1920
 MAX_SHORT = 57.0
 SHOT = 2.6  # Shortda kadr tezroq almashadi
 GAP = 0.18
 CTA_TEXT = "Historia completa en el canal"
+QUESTION = "¿Tú lo habrías aguantado?"  # zaxira savol
+LINE_STEP = 114  # yozuv qatorlari orasidagi masofa (shrift 62 + quti chetlari)
 
 
 def write_lines(data: dict) -> list[dict]:
-    """Short matni: [{"text": jumla, "scene": sahna raqami}], oxirgisi chaqiruv."""
+    """Short matni: [{"text": jumla, "scene": sahna raqami}], oxirida chaqiruv va tomoshabinga savol."""
     scenes = data["scenes"]
     plan = data.get("plan") or {}
     listing = "\n".join(f"{i}: {s['text'][:300]}" for i, s in enumerate(scenes))
@@ -40,13 +43,18 @@ Escribe el guion de un YouTube Short en español que cuente la historia COMPLETA
 gancho fuerte en la primera frase, el momento clave y el desenlace (cómo termina). 140-155 palabras en total
 (la voz lee unas 2,9 palabras por segundo), 9-12 frases cortas. Solo hechos de la narración de arriba, nada inventado.
 La última frase invita a ver el video completo en el canal (ej. "La historia completa, en el video del canal.").
+Además "question": una pregunta muy corta a los espectadores para que comenten (máx. 40 caracteres,
+ej. "¿Tú aguantarías 60 días ahí dentro?"); no la repitas en "lines".
 Para cada frase indica la escena del video largo que mejor la ilustra.
-Devuelve JSON: {{"lines": [{{"text": "...", "scene": 0}}]}}""")
+Devuelve JSON: {{"lines": [{{"text": "...", "scene": 0}}], "question": "..."}}""")
         lines = [{"text": str(x["text"]).strip(), "scene": int(x.get("scene", 0))}
                  for x in r.get("lines", []) if str(x.get("text", "")).strip()]
         if len(lines) >= 4:
             for ln in lines:
                 ln["scene"] = min(max(ln["scene"], 0), len(scenes) - 1)
+            q = clean_text(str(r.get("question") or ""))
+            q = q if 5 <= len(q) <= 60 and q.endswith("?") else QUESTION
+            lines.append({"text": q, "scene": lines[-1]["scene"], "question": True})
             return lines
     except Exception as e:  # noqa: BLE001
         print(f"    [short] Gemini ssenariy yozmadi, videoning boshidan olaman: {str(e)[:150]}")
@@ -62,22 +70,31 @@ Devuelve JSON: {{"lines": [{{"text": "...", "scene": 0}}]}}""")
         else:
             continue
         break
-    lines.append({"text": "La historia completa, en el video del canal.",
-                  "scene": lines[-1]["scene"] if lines else 0})
+    last = lines[-1]["scene"] if lines else 0
+    lines.append({"text": "La historia completa, en el video del canal.", "scene": last})
+    lines.append({"text": QUESTION, "scene": last, "question": True})
     return lines
 
 
-def _top_caption(caption: str | None, folder: Path, name: str, dur: float, cta: bool) -> str:
-    """Yuqoridagi yozuv (sana/joy yoki chaqiruv): o'rtada, 9:16 ga sig'adigan qilib qatorlarga bo'lingan."""
-    text = f"▶ {CTA_TEXT}" if cta else caption
-    if not text:
+def _top_caption(caption: str | None, folder: Path, name: str, dur: float, cta: bool,
+                 question: str = "") -> str:
+    """Yuqoridagi yozuv (sana/joy yoki chaqiruv va savol): o'rtada, 9:16 ga sig'adigan qatorlarda.
+    Har qator alohida chiziladi: bitta matnda yangi qator FFmpeg'da bo'sh kvadrat (□) bo'lib chiqardi."""
+    if cta:
+        rows = textwrap.wrap(f"▶ {CTA_TEXT}", 22)[:2] + textwrap.wrap(clean_text(question), 22)[:2]
+    else:
+        rows = textwrap.wrap(clean_text(caption or ""), 22)[:3]
+    if not rows:
         return ""
-    txt = folder / f"{name}.txt"
-    txt.write_text("\n".join(textwrap.wrap(text.strip(), 22)[:3]), encoding="utf-8")
     fade = f"if(lt(t,0.3),t/0.3,if(gt(t,{dur - 0.3:.2f}),max(0,({dur:.2f}-t)/0.3),1))"
     color = "0xE53935@0.85" if cta else "black@0.55"
-    return (f",drawtext=fontfile={FONT}:textfile={txt.resolve()}:fontsize=62:fontcolor=white:"
-            f"line_spacing=14:box=1:boxcolor={color}:boxborderw=26:x=(w-text_w)/2:y=230:alpha='{fade}'")
+    parts = []
+    for i, row in enumerate(rows):
+        txt = folder / f"{name}_{i}.txt"
+        txt.write_text(row, encoding="utf-8")
+        parts.append(f",drawtext=fontfile={FONT}:textfile={txt.resolve()}:fontsize=62:fontcolor=white:"
+                     f"box=1:boxcolor={color}:boxborderw=26:x=(w-text_w)/2:y={230 + i * LINE_STEP}:alpha='{fade}'")
+    return "".join(parts)
 
 
 def _clip(media: tuple | None, detail: bool, dur: float, out: Path, overlay: str) -> None:
@@ -143,24 +160,32 @@ def make_short(data: dict, scene_media: dict[int, list], voice: str, speed: floa
     tts.write_srt(cues, srt)
 
     all_media = [m for v in scene_media.values() for m in v if m[0]]
-    clips, k, shown = [], 0, set()
+    question = next((x["text"] for x in lines if x.get("question")), QUESTION)
+    cta_from = max(0, len(lines) - 2)  # oxirgi ikki jumla: chaqiruv va savol
+    clips, k, shown, prev = [], 0, set(), None
     for li, (ln, d) in enumerate(zip(lines, durs)):
-        cta = li == len(lines) - 1
+        cta = li >= cta_from
         pool = [m for m in scene_media.get(ln["scene"], []) if m[0]]
         for s in sorted(scene_media, key=lambda s: abs(s - ln["scene"])):  # kam bo'lsa qo'shni sahnadan
-            if len(pool) >= 2:
+            if len(pool) >= 3:
                 break
             pool += [m for m in scene_media.get(s, []) if m[0] and m not in pool]
         pool = pool or all_media
-        shots = max(1, round(d / SHOT))
+        shots = max(1, math.ceil(d / SHOT))  # hech bir kadr SHOT soniyadan uzoq turmaydi
         seg = d / shots
         for j in range(shots):
-            hit, detail, caption = pool[(li + j) % len(pool)] if pool else (None, False, None)
+            hit, detail, caption = (None, False, None)
+            if pool:  # ketma-ket bir xil rasm chiqmasin (uzoq turib qolgandek ko'rinadi)
+                cand = [m for m in pool if m[0][0] != prev] or pool
+                hit, detail, caption = cand[(li + j) % len(cand)]
+                if prev is not None and hit[0] == prev:
+                    detail = not detail
+            prev = hit[0] if hit else None
             if j or caption in shown:  # sana/joy yozuvi bir marta chiqadi
                 caption = None
             shown.add(caption)
             clip = folder / f"s{k:03d}.mp4"
-            _clip(hit, detail, seg, clip, _top_caption(caption, folder, f"s{k:03d}", seg, cta))
+            _clip(hit, detail, seg, clip, _top_caption(caption, folder, f"s{k:03d}", seg, cta, question))
             clips.append(clip)
             k += 1
 
