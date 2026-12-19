@@ -101,7 +101,8 @@ Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "i
   las personas y lo que hacen, el ambiente). Empieza por el sujeto principal, nada genérico ni decorativo
   (ej. para "el conductor viaja recostado bajo el cañón": "M1 Abrams tank driver lying back in the narrow
   front hull compartment under the main gun, steering handles and periscope in front of him").
-  Usa vista en corte solo si la escena habla de lo que hay dentro. Sin nombres de personas reales, sin texto,
+  Usa vista en corte solo si la escena habla de lo que hay dentro. Las caras y el ambiente deben tener el mismo
+  tono que la narración (cansancio, miedo, tensión): nunca sonrisas si se narra sufrimiento. Sin nombres de personas reales, sin texto,
   sin violencia explícita. Respeta el lugar y la época: nada de animales, plantas, edificios o vehículos que
   no existan allí o entonces. Si aparece un barco, vehículo o aparato real, describe su aspecto real (tipo,
   número de chimeneas o motores, color del casco, época), no solo su nombre. Nunca objetos con letras o
