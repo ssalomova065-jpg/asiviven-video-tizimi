@@ -91,7 +91,7 @@ Plan completo:
 
 Escribe SOLO el capítulo {idx + 1}: "{ch['title']}" ({ch.get('goal', '')}).
 Extensión: unas {words} palabras en total, repartidas en {scenes} escenas.
-{"La PRIMERA escena empieza exactamente con esta frase de gancho: " + plan.get('hook', '') + " Después presenta la pregunta del video en 1-2 frases y deja planteado este misterio sin resolverlo: " + plan.get('mystery', '') if idx == 0 else "Continúa de forma natural desde: " + previous_tail}
+{"La PRIMERA escena empieza exactamente con esta frase de gancho: " + plan.get('hook', '') + " Después presenta la pregunta del video en 1-2 frases y deja planteado este misterio sin resolverlo: " + plan.get('mystery', '') if idx == 0 else "El capítulo anterior terminó con esta frase: «" + previous_tail + "». NO la repitas ni la parafrasees: empieza directamente con lo que pasa después."}
 {"Resuelve el misterio del inicio (" + plan.get('mystery', '') + "), responde claramente la pregunta y TERMINA la última escena con esta pregunta al espectador: " + plan.get('final_question', '¿Y tú qué opinas? Escríbelo en los comentarios.') if idx == len(plan['chapters']) - 1 else "No cierres el video todavía; termina el capítulo con una frase que dé ganas de seguir mirando."}
 
 Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "image": "...", "shots": ["...", "..."], "caption": "", "sfx": "none", "archive": ""}}]}}
@@ -175,6 +175,32 @@ def ensure_hook_and_question(plan: dict, scenes: list[dict]) -> None:
         scenes[-1]["text"] = scenes[-1]["text"].rstrip() + " " + q
 
 
+def _key(sentence: str) -> str:
+    return re.sub(r"\W+", " ", sentence.lower()).strip()
+
+
+def drop_repeats(done: list[dict], new: list[dict]) -> list[dict]:
+    """Yangi bob oldingi bob oxiridagi jumlalarni qaytarmasin (15-videoda 4 joyda gap ~7 s keyin
+    qayta o'qilgandi): oldingi 3 sahnada bor jumla yangi bobdan olib tashlanadi."""
+    import difflib
+    recent = [_key(x) for s in done[-3:] for x in re.split(r"(?<=[.!?…])\s+", s["text"]) if x.strip()]
+    before = sum(len(s["text"]) for s in new)
+    out = []
+    for s in new:
+        keep = []
+        for x in re.split(r"(?<=[.!?…])\s+", s["text"]):
+            k = _key(x)
+            if k and not any(difflib.SequenceMatcher(None, k, r).ratio() > 0.8 for r in recent):
+                keep.append(x.strip())
+        if keep:
+            s["text"] = " ".join(keep)
+            out.append(s)
+        recent += [_key(x) for x in keep]
+    if before != sum(len(s["text"]) for s in out):
+        print("    [ssenariy] takrorlangan jumlalar olib tashlandi")
+    return out
+
+
 def build_script(topic: str, minutes: float, notes: str = "") -> dict:
     print("1/3 Reja tuzilyapti...")
     plan = make_plan(topic, minutes, notes)
@@ -182,7 +208,7 @@ def build_script(topic: str, minutes: float, notes: str = "") -> dict:
     for i in range(len(plan["chapters"])):
         print(f"2/3 {i + 1}-bob yozilyapti: {plan['chapters'][i]['title']}")
         tail = scenes[-1]["text"] if scenes else ""
-        scenes.extend(write_chapter(plan, i, tail))
+        scenes.extend(drop_repeats(scenes, write_chapter(plan, i, tail)))
     ensure_hook_and_question(plan, scenes)
     print("3/3 Sarlavha, tavsif, teglar...")
     meta = make_metadata(plan, scenes)
