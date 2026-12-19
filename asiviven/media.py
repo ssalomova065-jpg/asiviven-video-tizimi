@@ -190,6 +190,10 @@ def find_media(scene: dict, used: set, folder: Path, fallback: str = "", avoid=N
     Natija teglari qidiruv so'zlariga mos kelmasa olinmaydi; zaxira qidiruv mavzu so'zlari bilan
     (avval bitta umumiy so'z bilan qidirilardi va mavzuga aloqasiz kadrlar chiqardi)."""
     q = scene["query"]
+    if isinstance(q, (list, tuple)):
+        q = " ".join(map(str, q))
+    if isinstance(fallback, (list, tuple)):
+        fallback = " ".join(map(str, fallback))
     if avoid is not None:
         AVOID[:] = [a.lower() for a in avoid]
     keys = keywords(q)
