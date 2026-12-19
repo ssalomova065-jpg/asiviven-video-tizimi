@@ -39,6 +39,9 @@ def make_plan(topic: str, minutes: float, notes: str = "") -> dict:
 Tema propuesto por el autor: {topic}
 Duración objetivo: {minutes} minutos (unas {int(minutes * WORDS_PER_MINUTE)} palabras de narración).
 Notas del autor: {notes or "ninguna"}
+Las cifras y fechas del tema pueden ser aproximadas: compruébalas con lo que dicen las fuentes históricas
+fiables y usa el dato correcto (no el del tema). Si las fuentes no coinciden, usa una forma prudente
+("casi tres meses", "más de una semana") y nunca inventes una cifra exacta.
 
 Crea el plan del video. Devuelve JSON con estas claves:
 - "question": la pregunta única que responde el video (empieza con ¿Por qué / ¿Cómo / ¿Qué).
