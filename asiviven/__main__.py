@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import random
 import re
@@ -137,7 +138,7 @@ def stage_video(args, script_path: Path) -> None:
     prev_ch = None
     picks = []  # avval hamma kadrlar tanlanadi, keyin tekshiriladi, oxirida kliplar yasaladi
     for i, (scene, dur) in enumerate(zip(scenes, durations)):
-        parts = max(1, round(dur / shot_len))
+        parts = max(1, math.ceil(dur / (shot_len * 1.15)))  # kadr SHOT_SECONDS dan ko'p uzoq turmaydi
         seg = dur / parts
         scene_photos: list[tuple] = []
         ai_done = 0
@@ -190,6 +191,8 @@ def stage_video(args, script_path: Path) -> None:
             if s["hit"] and s["hit"][0] in bad_files:
                 near = sorted(good, key=lambda n: abs(n - s["scene"]))
                 pool = good[near[0]] if near and abs(near[0] - s["scene"]) <= 2 else []
+                if len(pool) < 2 and len(near) > 1 and abs(near[1] - s["scene"]) <= 2:
+                    pool = pool + good[near[1]]  # bitta rasm ketma-ket takrorlanib qolmasin
                 s["hit"], s["detail"], s["kind"] = (random.choice(pool), True, "detal") if pool else (None, False, "")
     scene_media: dict[int, list] = {}  # Short uchun: har sahnaning tekshiruvdan o'tgan kadrlari
     for s in picks:
