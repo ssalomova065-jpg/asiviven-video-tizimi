@@ -82,6 +82,8 @@ Mark an image as bad ONLY when a viewer would notice a clear error:
 - the wrong era, or the wrong type of vehicle or object compared with what it should show
   (for example a four-funnel passenger liner instead of an icebreaker),
 - visible text, letters, numbers or garbled writing,
+- people whose face or mood contradicts the narration (smiling, grinning or relaxed while hardship,
+  danger, fear, hunger or death is narrated),
 - unrelated to the topic.
 Return JSON: {{"bad": [{{"image": 2, "reason": "short reason"}}]}} (empty list if all are fine)."""
         raw = gemini_vision(prompt, imgs)
