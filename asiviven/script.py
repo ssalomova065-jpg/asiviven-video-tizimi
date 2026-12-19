@@ -11,9 +11,9 @@ from .sfx import MOODS, SFX_TYPES
 WORDS_PER_MINUTE = 145  # ispancha hikoya tezligi (taxminiy)
 
 CHANNEL = (
-    "Canal de YouTube en español 'Así Viven': la vida dentro de los gigantes del mundo. "
-    "Historias reales de personas que vivieron y trabajaron dentro de barcos, rompehielos, "
-    "submarinos, plataformas, minas, estaciones polares y trenes extremos. Tono: documental, "
+    "Canal de YouTube en español 'Así Viven': cómo vivieron y sobrevivieron personas reales en "
+    "situaciones extremas: dentro de barcos, rompehielos, submarinos, minas, estaciones polares y naves, "
+    "y supervivientes de desastres históricos famosos. Tono: documental, "
     "cercano, preciso, con cifras concretas. Nunca sensacionalista ni morboso, sin glorificar "
     "tragedias. Público: hispanohablantes de Latinoamérica y España."
 )
@@ -46,7 +46,10 @@ Crea el plan del video. Devuelve JSON con estas claves:
 - "hook": la PRIMERA FRASE del video, palabra por palabra. Debe ser un gancho fuerte: un año, una cifra
   extrema o un peligro concreto, y una pregunta o giro que obligue a seguir mirando. Ejemplo de estilo:
   "En 1928, a 25 grados bajo cero, dieciséis hombres estaban condenados a morir sobre el hielo... pero
-  una pequeña radio lo cambió todo." Máximo 35 palabras. Sin saludos.
+  una pequeña radio lo cambió todo." Máximo 35 palabras. Sin saludos. Empieza en el momento más intenso
+  de la historia (in medias res), no en el contexto.
+- "mystery": UNA pregunta o misterio concreto que se plantea en los primeros 30 segundos y SOLO se
+  resuelve en el último capítulo, para que el espectador se quede hasta el final.
 - "final_question": pregunta directa al espectador para el final, que invite a comentar con su opinión
   (ej. "¿Tú habrías aguantado 48 días sobre el hielo? Escríbelo en los comentarios.").
 - "music": ambiente musical del video, uno de {list(MOODS)}.
@@ -88,8 +91,8 @@ Plan completo:
 
 Escribe SOLO el capítulo {idx + 1}: "{ch['title']}" ({ch.get('goal', '')}).
 Extensión: unas {words} palabras en total, repartidas en {scenes} escenas.
-{"La PRIMERA escena empieza exactamente con esta frase de gancho: " + plan.get('hook', '') + " Después presenta la pregunta del video en 1-2 frases." if idx == 0 else "Continúa de forma natural desde: " + previous_tail}
-{"Responde claramente la pregunta y TERMINA la última escena con esta pregunta al espectador: " + plan.get('final_question', '¿Y tú qué opinas? Escríbelo en los comentarios.') if idx == len(plan['chapters']) - 1 else "No cierres el video todavía; termina el capítulo con una frase que dé ganas de seguir mirando."}
+{"La PRIMERA escena empieza exactamente con esta frase de gancho: " + plan.get('hook', '') + " Después presenta la pregunta del video en 1-2 frases y deja planteado este misterio sin resolverlo: " + plan.get('mystery', '') if idx == 0 else "Continúa de forma natural desde: " + previous_tail}
+{"Resuelve el misterio del inicio (" + plan.get('mystery', '') + "), responde claramente la pregunta y TERMINA la última escena con esta pregunta al espectador: " + plan.get('final_question', '¿Y tú qué opinas? Escríbelo en los comentarios.') if idx == len(plan['chapters']) - 1 else "No cierres el video todavía; termina el capítulo con una frase que dé ganas de seguir mirando."}
 
 Devuelve JSON: {{"scenes": [{{"text": "...", "query": "...", "kind": "video", "image": "...", "shots": ["...", "..."], "caption": "", "sfx": "none", "archive": ""}}]}}
 - "text": narración en español de esa escena (1-3 frases, unas 30 palabras).
