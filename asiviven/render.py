@@ -97,10 +97,31 @@ def clip_color(dur: float, out: Path, caption: str | None = None) -> None:
     run(cmd + (["-vf", vf] if vf else []) + [*X264, str(out)])
 
 
+def clip_card(src: Path | None, dur: float, out: Path, caption: str) -> None:
+    """Katta raqam/sana kartasi (retention uchun): xira fon ustida markazda yirik yozuv va qizil chiziq."""
+    text = clean_text(caption)
+    txt = out.with_suffix(".txt")
+    txt.write_text(text, encoding="utf-8")
+    size = max(60, min(130, int(1700 / (0.66 * max(1, len(text))))))
+    fade = f"if(lt(t,0.4),t/0.4,if(gt(t,{dur - 0.3:.2f}),max(0,({dur:.2f}-t)/0.3),1))"
+    draw = (f"drawtext=fontfile={FONT}:textfile={txt.resolve()}:fontsize={size}:fontcolor=white:"
+            f"x=(w-text_w)/2:y=(h-text_h)/2:alpha='{fade}',"
+            f"drawbox=x=(iw-360)/2:y=ih/2+{size // 2 + 40}:w=360:h=10:color=0xE53935@1:t=fill")
+    if src is not None:
+        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=18:2,"
+              f"eq=brightness=-0.28:saturation=0.6,fps={FPS},setsar=1,{draw}")
+        run(["ffmpeg", "-y", "-loop", "1", "-i", str(src), "-t", f"{dur:.3f}", "-vf", vf, *X264, str(out)])
+    else:
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=0x111a22:s={W}x{H}:r={FPS}", "-t", f"{dur:.3f}",
+             "-vf", draw, *X264, str(out)])
+
+
 def make_clip(media: tuple | None, dur: float, out: Path, caption: str | None = None,
-              detail: bool = False) -> None:
+              detail: bool = False, card: bool = False) -> None:
     try:
-        if media is None:
+        if card and caption:
+            clip_card(media[0] if media and media[1] == "photo" else None, dur, out, caption)
+        elif media is None:
             clip_color(dur, out, caption)
         elif media[1] == "video":
             clip_from_video(media[0], dur, out, caption)
