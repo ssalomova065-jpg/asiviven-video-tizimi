@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import random
+import re
 import subprocess
+import unicodedata
 from pathlib import Path
 
 W, H, FPS = 1920, 1080, 30
@@ -13,12 +15,23 @@ FALLBACK_COLORS = ["0x10202c", "0x1c2833", "0x22313f", "0x2c3e50"]
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
+def clean_text(text: str) -> str:
+    """Ekrandagi yozuv uchun: shriftda yo'q belgilar bo'sh kvadrat (□) bo'lib chiqmasin.
+    Maxsus bo'sh joylar oddiy bo'sh joyga, ko'rinmas belgilar va emoji olib tashlanadi."""
+    t = unicodedata.normalize("NFC", text or "")
+    t = re.sub(r"[\u00a0\u2000-\u200a\u202f\u205f\u3000\t\r\n]", " ", t)
+    t = "".join(c for c in t if ord(c) <= 0xFFFF and unicodedata.category(c) not in ("Cc", "Cf", "Co", "Cs", "Cn", "So")
+                or c in "▶°·")
+    return re.sub(r" {2,}", " ", t).strip()
+
+
 def caption_filter(caption: str | None, out: Path, dur: float) -> str:
     """Ekrandagi yozuv (sana, joy, raqam yoki bob nomi): pastki chapda, yumshoq paydo bo'ladi."""
+    caption = clean_text(caption or "")
     if not caption:
         return ""
     txt = out.with_suffix(".txt")
-    txt.write_text(caption.strip(), encoding="utf-8")
+    txt.write_text(caption, encoding="utf-8")
     fade = f"if(lt(t,0.35),t/0.35,if(gt(t,{dur - 0.35:.2f}),max(0,({dur:.2f}-t)/0.35),1))"
     return (f",drawtext=fontfile={FONT}:textfile={txt.resolve()}:fontsize=58:fontcolor=white:"
             f"box=1:boxcolor=black@0.55:boxborderw=24:x=90:y=h-230:alpha='{fade}',"
