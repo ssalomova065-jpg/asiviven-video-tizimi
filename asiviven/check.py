@@ -15,6 +15,8 @@ from pathlib import Path
 from .llm import gemini_vision, generate_json, parse_json
 
 BATCH = 8  # bitta so'rovda nechta kadr (tekin limitni tejash uchun)
+MIN_SEVERITY = 2  # 1 = shunchaki shubha: almashtirilmaydi
+MAX_BAD = 3  # 15-videoda 290 kadrdan 131 tasi almashib, bir xil yaqin kadrlar ko'payib ketgandi
 
 
 def ensure_rules(plan: dict, scenes: list[dict]) -> None:
@@ -77,7 +79,8 @@ Must not appear: {', '.join(plan.get('avoid') or [])}
 The {len(imgs)} images below are numbered in order.
 {desc}
 
-Mark an image as bad ONLY when a viewer would notice a clear error:
+Be lenient: these are illustrations, small inaccuracies are fine and most images should pass.
+Mark an image as bad ONLY when a viewer would notice a clear error at first glance:
 - something from the wrong place or climate (penguins in the Arctic, trees, houses or roofs on sea ice),
 - the wrong era, or the wrong type of vehicle or object compared with what it should show
   (for example a four-funnel passenger liner instead of an icebreaker),
@@ -85,7 +88,8 @@ Mark an image as bad ONLY when a viewer would notice a clear error:
 - people whose face or mood contradicts the narration (smiling, grinning or relaxed while hardship,
   danger, fear, hunger or death is narrated),
 - unrelated to the topic.
-Return JSON: {{"bad": [{{"image": 2, "reason": "short reason"}}]}} (empty list if all are fine)."""
+Give each bad image a severity: 3 = obvious error anyone notices, 2 = clear error, 1 = minor doubt.
+Return JSON: {{"bad": [{{"image": 2, "reason": "short reason", "severity": 3}}]}} (empty list if all are fine)."""
         raw = gemini_vision(prompt, imgs)
         if raw is None:
             print("    [tekshiruv] Gemini kadrlarni ko'ra olmadi, qolganini tekshiruvsiz qo'yaman")
@@ -94,13 +98,17 @@ Return JSON: {{"bad": [{{"image": 2, "reason": "short reason"}}]}} (empty list i
             data = parse_json(raw)
         except ValueError:
             continue
+        found = []
         for b in (data.get("bad") or []) if isinstance(data, dict) else []:
             try:
-                m = int(b.get("image"))
+                m, sev = int(b.get("image")), int(b.get("severity", 3))
             except (TypeError, ValueError, AttributeError):
                 continue
-            if 1 <= m <= len(items):
-                bad[items[m - 1][0]] = str(b.get("reason", ""))[:120]
+            if 1 <= m <= len(items) and sev >= MIN_SEVERITY:
+                found.append((sev, m, str(b.get("reason", ""))[:120]))
+        # juda qattiq bo'lmasin: bir guruhda ko'pi bilan MAX_BAD ta, eng aniq xatolar
+        for sev, m, why in sorted(found, reverse=True)[:MAX_BAD]:
+            bad[items[m - 1][0]] = why
         time.sleep(4)  # tekin limit: daqiqasiga bir necha so'rov
     for idx, why in sorted(bad.items()):
         print(f"    [tekshiruv] kadr {idx + 1} almashtirildi: {why}")
