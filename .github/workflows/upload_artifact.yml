@@ -1,0 +1,71 @@
+name: Tayyor videoni yuklash
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_number:
+        description: "Qaysi natija (masalan 16 = natija-16)"
+        type: string
+        required: true
+      privacy:
+        description: "Kim ko'radi"
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Natijani topish
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ inputs.run_number }}
+        run: |
+          [[ "$RUN_NUMBER" =~ ^[0-9]+$ ]] || { echo "Faqat raqam yozing, masalan 16"; exit 1; }
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" \
+            --jq ".workflow_runs[] | select(.run_number == $RUN_NUMBER and .name == \"Video yasash\") | .id" | head -1)
+          [ -n "$ID" ] || { echo "natija-$RUN_NUMBER topilmadi"; exit 1; }
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: natija-${{ inputs.run_number }}
+          run-id: ${{ steps.find.outputs.id }}
+          github-token: ${{ github.token }}
+          path: output
+
+      - name: Kutubxonalar
+        run: pip install google-api-python-client google-auth-oauthlib google-auth-httplib2
+
+      - name: YouTube'ga yuklash
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          PRIVACY: ${{ inputs.privacy }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          from asiviven.upload import upload_video
+
+          dirs = sorted({p.parent for p in Path("output").rglob("video.mp4")})
+          if not dirs:
+              sys.exit("Natijada video.mp4 topilmadi")
+          for d in dirs:
+              title = (d / "title.txt").read_text(encoding="utf-8").strip() if (d / "title.txt").exists() else ""
+              desc = (d / "description.txt").read_text(encoding="utf-8") if (d / "description.txt").exists() else ""
+              upload_video(d / "video.mp4", title or d.name, desc, [], os.environ["PRIVACY"],
+                           d / "thumbnail.jpg", d / "subs.srt")
+          PY
