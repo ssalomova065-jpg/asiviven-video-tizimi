@@ -20,10 +20,18 @@ def _client():
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
 
-    raw = os.environ.get("YT_TOKEN_JSON")
+    raw = (os.environ.get("YT_TOKEN_JSON") or "").strip().lstrip("\ufeff")
     if not raw:
         raise RuntimeError("YT_TOKEN_JSON berilmagan. README'dagi 'YouTube ruxsati' bo'limini bajaring.")
-    creds = Credentials.from_authorized_user_info(json.loads(raw), SCOPES)
+    if "{" in raw and "}" in raw:
+        raw = raw[raw.find("{"):raw.rfind("}") + 1]  # oldi-ketidagi ortiqcha matnni olib tashlaymiz
+    try:
+        info = json.loads(raw)
+    except ValueError:
+        raise RuntimeError(f"YT_TOKEN_JSON ichida kalit emas, boshqa matn bor (uzunligi {len(raw)}, "
+                           f"refresh_token {'bor' if 'refresh_token' in raw else 'yoq'}). "
+                           "token.json'ni qayta nusxalab, secret'ni yangilang.") from None
+    creds = Credentials.from_authorized_user_info(info, SCOPES)
     if not creds.valid:
         creds.refresh(Request())
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
