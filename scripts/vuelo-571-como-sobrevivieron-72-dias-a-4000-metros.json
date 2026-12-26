@@ -1,0 +1,1120 @@
+{
+  "plan": {
+    "question": "¿Cómo lograron sobrevivir 16 personas durante 72 días a 4000 metros de altura en los Andes tras un accidente aéreo?",
+    "title": "Vuelo 571: Los 72 días que desafiaron a la muerte en los Andes",
+    "hook": "A 4000 metros de altura, con temperaturas de 30 grados bajo cero y sin comida, dieciséis jóvenes esperaban un rescate que el mundo ya había dado por terminado. ¿Qué ocurre cuando el instinto de vivir supera a la razón?",
+    "mystery": "¿Cuál fue el punto de inflexión psicológico y físico que permitió que un grupo de estudiantes universitarios no solo sobreviviera al impacto, sino que decidiera caminar hacia la muerte para salvar a los demás?",
+    "final_question": "¿Habrías tenido la fortaleza mental de caminar hacia la incertidumbre total para salvar a tus compañeros tras 70 días de aislamiento?",
+    "music": "tense",
+    "visual_keywords": [
+      "Andes mountains",
+      "plane crash",
+      "1972",
+      "snow survival"
+    ],
+    "setting": "Snow-covered peaks of the high Andes mountains in Chile, 1972, harsh winter, freezing winds.",
+    "avoid": [
+      "penguin",
+      "polar bear",
+      "forest",
+      "modern technology",
+      "rescue helicopter",
+      "tropical vegetation"
+    ],
+    "chapters": [
+      {
+        "title": "El silencio tras el impacto",
+        "goal": "Describir el choque inicial y la desorientación en la montaña.",
+        "share": 0.15
+      },
+      {
+        "title": "La espera imposible",
+        "goal": "Narrar los primeros días y la falsa esperanza del rescate aéreo.",
+        "share": 0.15
+      },
+      {
+        "title": "El desafío del entorno",
+        "goal": "Explicar las condiciones extremas de frío y la falta de recursos.",
+        "share": 0.15
+      },
+      {
+        "title": "La decisión crítica",
+        "goal": "Abordar la toma de decisiones éticas y biológicas para sobrevivir.",
+        "share": 0.15
+      },
+      {
+        "title": "La avalancha y la pérdida",
+        "goal": "Relatar el desastre natural que cambió la dinámica del grupo.",
+        "share": 0.15
+      },
+      {
+        "title": "La expedición final",
+        "goal": "Detallar el viaje de Parrado y Canessa hacia la salvación.",
+        "share": 0.15
+      },
+      {
+        "title": "El regreso a la vida",
+        "goal": "Revelar el rescate final y responder cómo lograron resistir.",
+        "share": 0.1
+      }
+    ],
+    "sources": [
+      "Viven de Piers Paul Read",
+      "La sociedad de la nieve de Pablo Vierci",
+      "Archivo oficial de la Fuerza Aérea Uruguaya",
+      "Museo Andes 1972",
+      "Entrevistas históricas de Nando Parrado y Roberto Canessa"
+    ],
+    "minutes": 15.0,
+    "topic": "Los 72 días de los Andes: los sobrevivientes del vuelo 571"
+  },
+  "scenes": [
+    {
+      "text": "A 4000 metros de altura, con temperaturas de 30 grados bajo cero y sin comida, dieciséis jóvenes esperaban un rescate que el mundo ya había dado por terminado. ¿Qué ocurre cuando el instinto de vivir supera a la razón? ¿Cómo lograron sobrevivir dieciséis personas durante setenta y dos días en condiciones tan extremas? ¿Cuál fue el punto de inflexión psicológico y físico que permitió que un grupo de estudiantes universitarios no solo sobreviviera al impacto, sino que decidiera caminar hacia la muerte para salvar a los demás?",
+      "query": "Andes mountains plane crash 1972",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Snow-covered mountain ridge in the high Andes under a dark winter sky, frozen wind blowing white snow powder over sharp mountain rocks.",
+      "shots": [
+        "Wide aerial shot of vast desolate snowfields surrounded by jagged mountain peaks in 1972.",
+        "Close-up of frozen snow surface being whipped by violent arctic mountain winds."
+      ],
+      "caption": "4000 metros · -30 °C",
+      "sfx": "wind",
+      "archive": "Fairchild FH-227 Andes crash 1972"
+    },
+    {
+      "text": "El 13 de octubre de 1972, un avión Fairchild FH-227D de la Fuerza Aérea Uruguaya cruzaba los Andes con cuarenta y cinco personas a bordo, la mayoría miembros de un equipo de rugby.",
+      "query": "Fairchild plane Andes 1972",
+      "kind": "photo",
+      "chapter": 0,
+      "image": "Fairchild FH-227 twin-turboprop airliner with white livery flying near massive cloud-covered mountains in late afternoon light.",
+      "shots": [
+        "Passenger perspective looking through an airplane window at snowy mountain peaks surrounded by clouds.",
+        "Passengers in 1970s winter clothing sitting inside a twin-turboprop cabin during flight."
+      ],
+      "caption": "13 de octubre de 1972",
+      "sfx": "engine",
+      "archive": "Uruguayan Air Force Flight 571 plane"
+    },
+    {
+      "text": "Una densa capa de nubes cubría las cumbres. De pronto, una turbulencia severa sacudió la aeronave y una corriente de aire descendente la empujó directamente hacia la cordillera.",
+      "query": "aircraft turbulence Andes storm",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Cockpit view of a 1970s twin-engine turboprop entering thick dark mountain clouds with sudden violent shaking.",
+      "shots": [
+        "Close-up of two pilots hands gripping the flight control yokes tightly inside a dark cockpit.",
+        "Exterior shot of a white twin-engine airplane shaking violently as it drops into a cloud-filled mountain valley."
+      ],
+      "caption": "",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "El impacto fue devastador. El ala derecha rozó una cresta rocosa y se desprendió al instante, seguida por el ala izquierda y la parte trasera del fuselaje.",
+      "query": "airplane crash mountain peak",
+      "kind": "video",
+      "chapter": 0,
+      "image": "White twin-engine airplane striking a snowy mountain crest, sending wing debris and snow clouds flying into the air.",
+      "shots": [
+        "Low-angle view of a mountain ridge as the aircraft fuselage tears through deep snow and ice.",
+        "Close-up of structural metal snapping under severe physical impact on icy mountain rocks."
+      ],
+      "caption": "",
+      "sfx": "explosion",
+      "archive": ""
+    },
+    {
+      "text": "Lo que quedaba de la cabina se desprendió a toda velocidad por una pendiente nevada, actuando como un trineo de metal sobre el hielo a más de trescientos kilómetros por hora.",
+      "query": "fuselage sliding down snow",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Damaged white metal fuselage sliding down a steep snowy slope at extreme speed, leaving a deep trench in the snow.",
+      "shots": [
+        "Wide shot showing the white airplane cabin hurtling down a massive glacier slope.",
+        "Close-up of snow spraying outward from the base of the sliding metal cabin."
+      ],
+      "caption": "300 km/h",
+      "sfx": "metal",
+      "archive": ""
+    },
+    {
+      "text": "Cuando la estructura de metal finalmente se detuvo en un ventisquero helado, el silencio de la alta montaña aplastó los gritos de agonía en el interior.",
+      "query": "plane wreckage Andes snow",
+      "kind": "photo",
+      "chapter": 0,
+      "image": "Broken white airplane fuselage resting motionless in a vast field of deep mountain snow surrounded by giant white peaks.",
+      "shots": [
+        "Exterior view of the open severed rear of the aircraft lying partially buried in snow.",
+        "Ground level shot of soft snow settling around the damaged nose section of the white aircraft."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": "Andes crash site 1972 fuselage"
+    },
+    {
+      "text": "El viento blanco soplaba con fuerza sobre los restos destrozados. En pocos segundos, la temperatura dentro del fuselaje destrozado comenzó a caer en picado.",
+      "query": "blizzard Andes airplane cabin",
+      "kind": "video",
+      "chapter": 0,
+      "image": "High mountain snowstorm whipping white snow through the open torn rear end of a metal aircraft fuselage.",
+      "shots": [
+        "Close-up of icy frost forming on torn metal edges inside the plane cabin.",
+        "Wide shot of the isolated plane wreck engulfed in swirling icy wind and whiteout conditions."
+      ],
+      "caption": "",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "Entre hierros retorcidos y asientos arrancados, los sobrevivientes intentaban entender lo sucedido. Treinta y tres personas habían resistido al choque inicial, muchas gravemente heridas.",
+      "query": "survivors inside plane wreck",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Interior of the broken airplane cabin filled with twisted seats and survivors in winter coats helping each other with shocked faces.",
+      "shots": [
+        "Close-up of cold hands helping an injured young man sit up among scattered luggage.",
+        "Medium shot of young men looking around in complete disorientation inside the damaged fuselage."
+      ],
+      "caption": "33 sobrevivientes",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Fuera no había vegetación, ni animales, ni refugio alguno. Solo una pared infinita de nieve y roca que se extendía hasta donde alcanzaba la vista.",
+      "query": "Andes mountain snow wall",
+      "kind": "photo",
+      "chapter": 0,
+      "image": "Immensely tall vertical snow slopes and barren icy cliffs stretching endlessly under a pale mountain sky without any plants.",
+      "shots": [
+        "Wide panoramic view of desolate frozen peaks reaching high into the freezing air.",
+        "Low-angle shot looking up at sheer granite cliffs covered in thick ice."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "Atrapados a cuatro mil metros de altitud, sin ropa adecuada ni suministros, la desorientación inicial cedió paso a una certeza aterradora: estaban completamente aislados del mundo.",
+      "query": "survivor looking Andes mountains",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Young man in heavy 1970s coat standing near the snow-filled opening of the plane cabin, looking out at the white landscape with exhaustion.",
+      "shots": [
+        "Close-up of a survivor face showing pale skin and cold breath condensing in the freezing air.",
+        "High-angle view of small human figures dwarfed by the immense expanse of white mountains."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "En esa primera noche a bajo cero, mientras la muerte reclamaba las primeras vidas en la oscuridad, nadie sospechaba la terrible prueba de supervivencia que apenas comenzaba.",
+      "query": "plane wreckage night cold",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Dark interior of the airplane fuselage at night, lit only by dim cold moonlight filtering through torn openings as figures huddle together.",
+      "shots": [
+        "Close-up of frost-covered luggage and torn blankets wrapped around shivering survivors in near darkness.",
+        "Exterior view of the isolated plane wreck under a starry icy night sky in the Andes mountains."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "El sol del segundo día iluminó los restos del avión Fairchild sobre la nieve impecable. Los supervivientes salieron lentamente del fuselaje, cegados por la intensa radiación solar a cuatro mil metros de altura.",
+      "query": "fairchild crash site snow 1972",
+      "kind": "video",
+      "chapter": 1,
+      "image": "White damaged aircraft fuselage resting on a steep snowy glacier mountain slope in 1972, young male survivors wearing winter coats stepping outside into bright sunlight, looking around exhausted",
+      "shots": [
+        "Close up shot of young men squinting against blinding white reflection on snow near broken metal structure",
+        "Wide shot of a single white plane wreckage stranded on massive snow-covered Andes peak under clear blue sky"
+      ],
+      "caption": "Día 2 · 4000 metros",
+      "sfx": "wind",
+      "archive": "fairchild 571 plane crash 1972"
+    },
+    {
+      "text": "Registraron las maletas dispersas entre la nieve destrozada. Solo encontraron unos pocos chocolates, algunas latas de mariscos y botellas de licor para repartir entre más de veinticuatro personas.",
+      "query": "luggage luggage items snowy mountain",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Survivors kneeling in deep snow opening vintage leather suitcases, sorting through winter clothing, small chocolate bars, and glass bottles",
+      "shots": [
+        "Close up of cold trembling hands holding a small tin can and a half-eaten chocolate wrapper in snow",
+        "Overhead shot of scattered luggage and clothing items spread across bright white glacier snow"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Al tercer día, el zumbido lejano de un motor rompió el silencio absoluto de las cumbres. Miraron al cielo con la firme certeza de que el rescate llegaría antes del anochecer.",
+      "query": "search plane high altitude sky",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Group of young men standing together on a snowy mountain ridge, looking up toward the clear sky, pointing upward with hopeful expressions",
+      "shots": [
+        "Low angle shot of survivors shielded eyes looking up at high altitude clear blue sky",
+        "Distant view of a small twin-engine search aircraft flying high above jagged snow-covered mountain peaks"
+      ],
+      "caption": "Día 3",
+      "sfx": "engine",
+      "archive": "search plane high andes 1972"
+    },
+    {
+      "text": "Con ropa oscura formaron una enorme letra sobre la superficie blanca. Varios jóvenes agitaron prendas de colores brillantes hacia los aviones que cruzaban a gran altura sobre los picos.",
+      "query": "snow signal dark clothes",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Large cross symbol created with dark coats laid flat on deep white glacier snow, two men waving red sweater towards sky",
+      "shots": [
+        "Close up of hands arranging dark heavy wool coats in a line on frozen snow surface",
+        "Wide aerial perspective showing dark clothing shapes contrasting sharply on vast white mountain landscape"
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "Pero el fuselaje blanco del avión se camuflaba perfectamente con el glaciar. Desde la altura de los pilotos, la aeronave estrellada era totalmente invisible en la inmensidad andina.",
+      "query": "white aircraft camouflage snow glacier",
+      "kind": "video",
+      "chapter": 1,
+      "image": "High altitude aerial view looking down at a vast white snowfield where a small broken white fuselage blends completely into the glacier",
+      "shots": [
+        "Wide shot from above showing jagged white mountain ranges stretching to the horizon with invisible wreckage",
+        "Medium shot of the snow-covered top of the aircraft hull covered in fresh wind-blown snow powder"
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": "andes glacier high altitude aerial"
+    },
+    {
+      "text": "Entre el equipaje disperso, encontraron un pequeño receptor de radio portátil. Tras limpiar la humedad con los dedos tiritando, lograron captar señales de voz entre las interferencias.",
+      "query": "vintage transistor radio snow",
+      "kind": "photo",
+      "chapter": 1,
+      "image": "Small vintage transistor radio resting on a dark wool sweater inside the metal airplane wreckage, cold hands adjusting controls",
+      "shots": [
+        "Extreme close up of cold pale fingers tuning a small plastic radio knob",
+        "Interior shot of dark metal fuselage with sunlight filtering through a gap onto a small radio receiver"
+      ],
+      "caption": "",
+      "sfx": "radio",
+      "archive": "1970s transistor radio small"
+    },
+    {
+      "text": "Cada mañana se agrupaban apretadamente en torno al diminuto aparato. Escuchar las noticias de Chile y Argentina era su único nexo con el resto de la humanidad.",
+      "query": "survivors listening transistor radio fuselage",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Group of young men huddled close together inside dark metal plane fuselage, listening intently to a small radio held in center",
+      "shots": [
+        "Close up of tired pale faces focused intently on a small audio speaker with anxious expressions",
+        "Medium shot of frozen young men sitting shoulder to shoulder wrapped in dirty blankets inside wreckage"
+      ],
+      "caption": "",
+      "sfx": "radio",
+      "archive": ""
+    },
+    {
+      "text": "Los días pasaban y las raciones se redujeron a una muesca de chocolate al día. El hambre devoradora comenzaba a debilitar los cuerpos maltrechos por el impacto.",
+      "query": "rationing chocolate small piece cold",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Trembling cold hand breaking a tiny square piece of dark chocolate to share among waiting hands on a blanket",
+      "shots": [
+        "Close up of gaunt young man carefully placing a tiny chocolate piece into his mouth",
+        "Medium shot of weak survivors sitting inside cold metal fuselage looking thin and exhausted"
+      ],
+      "caption": "1 muesca de chocolate por día",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "En la mañana del undécimo día, conectaron la radio mientras el grupo escuchaba en absoluto silencio dentro de la sombra helada del fuselaje.",
+      "query": "listening small radio inner plane",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Young man with unkempt hair holding small transistor radio near his ear inside dim plane interior while others listen silently",
+      "shots": [
+        "Close up of young mans tense face with wide eyes holding radio close to head",
+        "Wide interior shot of quiet group sitting motionless in dark metal aircraft cabin"
+      ],
+      "caption": "Día 11",
+      "sfx": "radio",
+      "archive": ""
+    },
+    {
+      "text": "La voz del locutor anunció que la búsqueda del vuelo quinientos setenta y uno había sido cancelada. Se daría por perdidos a los pasajeros hasta el futuro deshielo.",
+      "query": "shocked survivors listening radio interior",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Young man holding radio lowering his hand slowly, face frozen in shock and despair, surrounding men staring blankly into space",
+      "shots": [
+        "Close up shot of a young man weeping quietly with hand over face inside dim aircraft hull",
+        "Medium shot of survivors motionless in shock inside shadowed metal cabin background"
+      ],
+      "caption": "Búsqueda suspendida",
+      "sfx": "heartbeat",
+      "archive": "fairchild 571 survivors news 1972"
+    },
+    {
+      "text": "Estaban oficialmente muertos para el mundo entero y la comida se había agotado por completo. En medio de la desesperación absoluta, debían tomar la decisión más aterradora.",
+      "query": "fuselage stranded cold desolate mountain",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Exterior view of white plane fuselage buried in snow under gloomy gray cloud sky, distant lonely mountain peaks surrounding site",
+      "shots": [
+        "Wide shot of dark lonely glacier with cold wind blowing snow powder across small wreckage",
+        "Close up of male survivor standing at plane opening looking out into desolate icy valley with desperate expression"
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "A cuatro mil metros de altitud, la noche transformaba la montaña en una trampa helada. Sin calefacción ni refugio adecuado, los sobrevivientes se amontonaban dentro de los restos del fuselaje.",
+      "query": "andes plane crash fuselage snow",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "White plane fuselage wreckage half buried in deep snow on a steep Andean mountain slope under a dark freezing sky",
+      "shots": [
+        "Close up of jagged torn metal edge of an aircraft fuselage covered in frost and icicles",
+        "Wide shot of the vast snow covered high Andes mountain valley at dusk with the tiny plane wreckage"
+      ],
+      "caption": "4000 metros de altitud",
+      "sfx": "wind",
+      "archive": "chilean air force flight 571 fuselage 1972"
+    },
+    {
+      "text": "El termómetro caía hasta los treinta grados bajo cero. Las paredes metálicas del avión multiplicaban el frío, congelando los alientos y las lágrimas en cuestión de segundos.",
+      "query": "frozen inside plane wreckage ice",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Interior of a wrecked passenger aircraft fuselage with frost coating the aluminum walls and snow drifting through gaps",
+      "shots": [
+        "Close up of frost crystals rapidly forming on a broken airplane window frame",
+        "Medium shot of dark cramped fuselage interior filled with snow drifts and bare aluminum struts"
+      ],
+      "caption": "-30 °C",
+      "sfx": "ice",
+      "archive": ""
+    },
+    {
+      "text": "El agua líquida no existía en la cumbre. Para no morir de sed, inventaron colectores solares usando láminas de aluminio cortadas de los asientos para derretir la nieve bajo el débil sol.",
+      "query": "melting snow metal sheet sun",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "Hands in thin fabric gloves holding a flat aluminum seat panel covered in snow facing a faint winter sun",
+      "shots": [
+        "Close up of water droplets slowly dripping from a sun warmed aluminum sheet into a plastic bottle",
+        "Detail shot of rough cut sheet metal resting on white snow with melting ice patches"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "El aire extremadamente seco quemaba los pulmones. Los labios se agrietaban hasta sangrar y la deshidratación aceleraba la debilidad de los jóvenes, que perdían peso a un ritmo alarmante.",
+      "query": "exhausted young men snowy mountain",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "Group of young men in 1970s winter clothing huddled together in the snow looking weary with chapped skin",
+      "shots": [
+        "Close up of a young man's face with cracked dry lips and frost on his beard and eyebrows",
+        "Extremely thin hands wrapped in worn woolen socks holding a small plastic container"
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": "uruguayan air force flight 571 survivors 1972"
+    },
+    {
+      "text": "Nadie llevaba ropa adecuada para la intemperie. Habían viajado con chaquetas ligeras de primavera, totalmente inútiles frente a las ventiscas que azotaban la cordillera sin descanso.",
+      "query": "snowstorm high mountain peak blizzard",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Violent snowstorm blowing white powder across rugged dark mountain rocks under a gray overcast sky",
+      "shots": [
+        "Extreme close up of snow particles swirling fast past dark mountain granite rocks",
+        "Wide shot of whiteout blizzard conditions obliterating the horizon on a high mountain ridge"
+      ],
+      "caption": "",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "El ingenio fue su única defensa. Arrancaron la tapicería de los asientos para confeccionar mantas y usaron el aislamiento térmico de los cables para tapar la entrada del fuselaje.",
+      "query": "airplane seat cushion fabric blankets",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "Roughly cut blue fabric seat covers stitched together into makeshift blankets inside a dark aircraft fuselage",
+      "shots": [
+        "Close up of hands using wire to bind layers of nylon airplane seat fabric together",
+        "A wall built from passenger luggage and seat cushions blocking the open end of a broken plane body"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "El intenso resplandor del sol sobre el manto blanco quemaba las córneas, amenazando con dejarlos ciegos. El dolor en los ojos era insoportable tras pocos minutos al exterior.",
+      "query": "blinding sun snow reflection high mountain",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Blinding sun flare reflecting off pristine white snow fields on a high mountain plateau",
+      "shots": [
+        "Low angle view of blinding sunlight creating strong glare across ice formations",
+        "Perspective shot looking out at harsh bright snow mountains under a pale blue high altitude sky"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Para evitar la ceguera de la nieve, improvisaron gafas protectoras recortando el plástico verde del parabrisas del piloto y sujetándolo con tiras de sostén y alambres.",
+      "query": "improvised snow goggles plastic scrap",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "Handcrafted snow goggles made from tinted plastic cutouts attached to dark fabric straps resting on snow",
+      "shots": [
+        "Close up of a survivor wearing crude handmade plastic sun goggles tied behind his head",
+        "Detail of green transparent plastic sheet cut into oval shapes with wire loops"
+      ],
+      "caption": "",
+      "sfx": "metal",
+      "archive": ""
+    },
+    {
+      "text": "El hambre devoraba sus reservas corporales. Al décimo día, las pocas latas de conserva, chocolates y botellas de vino halladas entre las maletas se habían terminado por completo.",
+      "query": "empty food wrappers snow wreckage",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "Empty tin cans and torn chocolate foil wrappers scattered near broken luggage pieces in the snow",
+      "shots": [
+        "Close up of an empty unbranded metal food can lying open in powdery white snow",
+        "Hand opening an empty leather suitcase revealing only snow and bare lining"
+      ],
+      "caption": "Día 10",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "En el aislamiento absoluto, el organismo consumía su propia masa muscular. La debilidad era tan extrema que incluso ponerse de pie requería un esfuerzo monumental.",
+      "query": "exhausted survivor resting in snow fuselage",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Young man sitting exhausted against a metal aircraft wall inside a dimly lit fuselage resting his head on his knees",
+      "shots": [
+        "Close up of gaunt face with sunken cheeks resting in dark shadows",
+        "Slow pan across several weak young men lying on airplane floor mats bundled in rags"
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Sin calorías ni posibilidades de rescate a la vista, la ciencia biológica dictaba una sentencia inevitable: sin proteínas, el grupo completo moriría en cuestión de días.",
+      "query": "desolate snowy mountain ridge peak sunset",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Vast cold mountain panorama at sunset with jagged snow covered peaks fading into twilight shadows",
+      "shots": [
+        "Wide shot of high alpine solitude with wind blowing fine snow dust off the mountain ridge",
+        "Close up of shadow falling across cold blue ice surface as darkness approaches"
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "Las escasas reservas de chocolate y licor se agotaron en pocos días. El cuerpo humano de los supervivientes empezó a consumir sus propios músculos y grasa acumulada para generar calor.",
+      "query": "Andes plane wreckage snow",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Fairchild aircraft cabin wreckage stuck in deep snow in the high Andes mountains in 1972, thin exhausted young men huddled inside under wool blankets in harsh sunlight.",
+      "shots": [
+        "Close-up of gaunt faces of young men in heavy winter coats sitting inside a damaged white airplane cabin, cold breath visible.",
+        "Wide shot of the crushed white metal fuselage sitting isolated in a massive snowfield surrounded by towering icy grey Andean peaks."
+      ],
+      "caption": "Día 10 · 3600 metros",
+      "sfx": "wind",
+      "archive": "Andes flight 571 fuselage 1972"
+    },
+    {
+      "text": "Desesperados, buscaron material comestible entre las maletas. Cortaron tiras de cuero de los bolsos, rasparon el relleno de lana de los asientos e intentaron tragar papel de pasaportes.",
+      "query": "survivors searching airplane luggage",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Hands with frostbitten fingers cutting leather from a vintage 1970s leather suitcase with a small knife inside a snow-filled airplane cabin.",
+      "shots": [
+        "Close-up of hands pulling synthetic wool padding out of torn airplane seat cushions inside the dim fuselage.",
+        "A young man sitting in deep shadow attempting to swallow small torn scraps of paper inside the cold wreckage."
+      ],
+      "caption": "",
+      "sfx": "ice",
+      "archive": ""
+    },
+    {
+      "text": "Nada de eso aportaba nutrientes. A menos treinta grados, el constante temblor consumía miles de calorías diarias sin posibilidad de reposición, acelerando una muerte por inanición en cuestión de días.",
+      "query": "Andes snow storm frozen",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Violent snowstorm engulfing the high Andes mountain slope around the white metal airplane fuselage at dusk, extreme wind blowing loose snow.",
+      "shots": [
+        "Exterior shot of severe blizzard winds battering the metallic wall of the crashed aircraft in the dark mountains.",
+        "Extreme wide angle of immense snow covered glaciers under heavy grey storm clouds in 1972."
+      ],
+      "caption": "-30 °C",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "En la oscuridad del fuselaje, amontonados contra el viento helado, comenzaron los murmullos. La única fuente de proteína en kilómetros a la redonda eran los restos congelados de sus compañeros.",
+      "query": "survivors inside plane cabin",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Group of young men lying close together on the floor of a crashed airplane cabin at night, pale faces lit by faint moonlight through a broken window.",
+      "shots": [
+        "Medium shot of two young men whispering in shadow inside the narrow space of the dark aircraft fuselage.",
+        "Angle looking down the dark narrow central aisle of the wreckage where shivering figures lie huddled under coats."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": "Fairchild FH-227 Andes crash"
+    },
+    {
+      "text": "La propuesta provocó una fuerte resistencia en aquellos jóvenes de fe católica. Romper el tabú del canibalismo representaba una barrera ética y psicológica tan estremecedora como la propia muerte.",
+      "query": "survivor face close up",
+      "kind": "photo",
+      "chapter": 3,
+      "image": "Close-up portrait of a distressed young man with unkempt hair and hollow cheeks staring into shadow inside the cold fuselage in 1972.",
+      "shots": [
+        "Profile view of two young men sitting in silence with solemn, conflicted expressions inside the dimly lit wreckage.",
+        "Hands holding a small wooden rosary tightly inside a dark pocket in the snow-covered cabin."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Los estudiantes de medicina argumentaron la necesidad científica. El cuerpo sin vida ya no albergaba el alma; se convertía en la última proteína disponible para mantener latente la vida humana.",
+      "query": "medical students talking mountain",
+      "kind": "video",
+      "chapter": 3,
+      "image": "A young medical student in a thick winter parka speaking earnestly to a small group of exhausted survivors inside the airplane cabin.",
+      "shots": [
+        "Close-up of the medical student gesture with pale hands as he explains calmly to his companions.",
+        "Group shot of tired listeners watching attentively with serious expressions in the pale mountain light."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Todos firmaron un pacto de honor tácito: si alguno de ellos fallecía, los sobrevivientes tenían el derecho implícito de utilizar su cuerpo para salir con vida de la montaña.",
+      "query": "survivors agreement plane crash",
+      "kind": "photo",
+      "chapter": 3,
+      "image": "Young men shivering together inside the airplane fuselage reaching out to clasp hands in a solemn pact in 1972.",
+      "shots": [
+        "Close-up of several cold hands joined together in a circle inside the shadowed cabin.",
+        "Wide view of the survivor group sitting tightly together in a circle on the floor of the wrecked plane."
+      ],
+      "caption": "El pacto de honor",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Un grupo seleccionado salió a la intemperie nevada. Con cristales de las ventanas rotas y manos entumecidas por la helada, realizaron con respeto los primeros cortes sobre la nieve.",
+      "query": "survivors outside plane snow",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Three young men in winter jackets standing outside in deep white snow behind the crashed aircraft tail, working carefully near snowdrifts under a clear blue sky.",
+      "shots": [
+        "Close-up of hands wearing makeshift cloth gloves holding a piece of broken glass near snow outside the plane.",
+        "Wide shot of three dark figures standing in vast bright snow next to the tail section of the white fuselage."
+      ],
+      "caption": "",
+      "sfx": "ice",
+      "archive": ""
+    },
+    {
+      "text": "Tragar aquellos fragmentos de carne helada exigió un autocontrol aterrador. A pesar de las náuseas y las lágrimas, el instinto primario de supervivencia se impuso a las barreras psicológicas.",
+      "query": "survivor eating in snow",
+      "kind": "video",
+      "chapter": 3,
+      "image": "A young man standing outside in bright white mountain snow, swallowing with difficulty while looking down with a somber expression.",
+      "shots": [
+        "Close-up of a survivor closing his eyes tightly in emotional distress while sitting against the white airplane wall.",
+        "Low angle of a young man looking up at the high mountain peaks with tears frozen on his cheeks."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "La ingesta de proteínas detuvo el deterioro físico extremo del grupo. Con el metabolismo estabilizado, los jóvenes comenzaron a planear una arriesgada caminata a través de las cumbres.",
+      "query": "survivors outside airplane cabin",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Several young men standing in the snow near the airplane fuselage, pointing toward steep high mountain passes on the horizon.",
+      "shots": [
+        "Medium shot of two survivors adjusting improvised snow goggles made of plastic airplane windows while looking uphill.",
+        "Wide angle of the white plane fuselage with young men walking across the blinding white snowfield in 1972."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "Pero mientras recuperaban la esperanza de caminar hacia Chile, una amenaza masiva y silenciosa acumulaba toneladas de nieve justo por encima del fuselaje sepultado.",
+      "query": "snow cornices mountain peak",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Massive overhangs of unstable snow perched on the high rocky peak directly above the crashed white airplane down in the valley.",
+      "shots": [
+        "Camera tilting up from the small white airplane on the glacier to towering vertical cliffs heavy with snow.",
+        "Telephoto view of loose powder snow drifting slowly off a high mountain ridge under a dark cloud."
+      ],
+      "caption": "",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "Es la medianoche del veintinueve de octubre de mil novecientos setenta y dos. Un estruendo sordo rompe la calma del fuselaje mientras los jóvenes duermen apretados en la penumbra.",
+      "query": "andes fuselage night interior",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Interior of the white damaged airplane cabin buried in deep snow, cramped young men wrapped in blankets sleeping close together on seats in dim freezing light.",
+      "shots": [
+        "Close up shot of heavy snow pressing against the improvised rear wall of the airplane fuselage.",
+        "Wide shot of the icy interior of the crashed aircraft cabin under the pitch black night."
+      ],
+      "caption": "29 de octubre de 1972",
+      "sfx": "wind",
+      "archive": "fairchild 571 wreckage 1972"
+    },
+    {
+      "text": "En segundos, una pared masiva de nieve destruye la pared trasera del refugio. La fuerza del desprendimiento cubre por completo a los ocupantes bajo una masa densa y helada.",
+      "query": "avalanche crashing aircraft interior",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Huge mass of heavy white snow bursting into the crashed airplane cabin from the rear, violently submerging sleeping survivors.",
+      "shots": [
+        "High angle shot of snow pouring rapidly through the broken aluminum fuselage section.",
+        "Close up of snow instantly covering blankets and seated figures inside the cabin."
+      ],
+      "caption": "",
+      "sfx": "ice",
+      "archive": ""
+    },
+    {
+      "text": "La oscuridad es absoluta y el aire desaparece al instante. Los sobrevivientes quedan atrapados bajo una presión aplastante que inmoviliza sus cuerpos y les impide expandir los pulmones.",
+      "query": "buried under avalanche snow",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Cross section of heavy packed snow inside the dark airplane cabin, showing trapped men immobilized beneath feet of dense white ice.",
+      "shots": [
+        "Close up shot of a survivor's pale face pressed against dense packed blue ice inside the buried cabin.",
+        "Dim view inside the dark snowpack filling the wrecked fuselage interior."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Quienes lograron mantener la cabeza sobre la superficie excavan frenéticamente con las manos congeladas, retirando bloques de hielo de las caras de sus compañeros para devolverles el aliento.",
+      "query": "digging snow inside plane",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Trapped young man in thick winter coat desperately digging packed snow away from another man's face inside the dim airplane wreckage.",
+      "shots": [
+        "Close up of frostbitten hands clawing at hard snow blocks inside the dark cabin.",
+        "Medium shot of two survivors pulling a buried teammate out from under the snow mass."
+      ],
+      "caption": "",
+      "sfx": "ice",
+      "archive": ""
+    },
+    {
+      "text": "Esa noche fatal cobró la vida de ocho personas. Entre los fallecidos está Marcelo Pérez, el capitán del equipo de rugby y líder que mantenía unido al grupo.",
+      "query": "andes disaster survivors snow",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Grief stricken young survivors sitting motionless in the dark snow filled fuselage beside covered bodies.",
+      "shots": [
+        "Close up of a young man looking down with sorrow and exhaustion inside the icy wreckage.",
+        "Wide shot of the cold interior of the buried aircraft cabin filled with snow and silent survivors."
+      ],
+      "caption": "8 fallecidos",
+      "sfx": "none",
+      "archive": "fairchild 571 victims 1972"
+    },
+    {
+      "text": "La pérdida del capitán destruye la estructura organizativa existente. Sin una figura de autoridad previa, los supervivientes más jóvenes deben asumir el mando y tomar decisiones extremas sin dudar.",
+      "query": "andes survivors talking cabin",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Two young men huddled in dirty coats inside the snowbound fuselage speaking earnestly to each other under faint daylight.",
+      "shots": [
+        "Close up of Nando Parrado with determined expression speaking in the cold dark cabin.",
+        "Medium shot of exhausted young survivors listening attentively inside the narrow cramped shelter."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Afuera se desata un ventisquero implacable que cubre por completo la montaña. Durante tres días enteros, los sobrevivientes deben permanecer sepultados en el fuselaje junto a los cadáveres.",
+      "query": "blizzard over high mountain",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Fierce mountain blizzard blowing whiteout snow across steep rocky Andean ridges completely concealing the buried aircraft fuselage.",
+      "shots": [
+        "Wide landscape of severe winter blizzard sweeping over high snow covered mountain peaks.",
+        "Low angle shot of snowdrifts piling deep over the white metal wreckage of the airplane."
+      ],
+      "caption": "3 días atrapados",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "El confinamiento dentro de ese reducido espacio helado pone a prueba su cordura. Excavan angostas galerías en la nieve apelmazada para intentar moverse y comunicarse en la penumbra.",
+      "query": "snow tunnel inside wreckage",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Survivor crawling through a tight narrow tunnel carved inside the dense snowpack filling the aircraft fuselage.",
+      "shots": [
+        "Close up of a makeshift aluminum scraper cutting through hardened ice blocks.",
+        "Dim perspective shot looking along a small snow wall tunnel inside the dark aircraft cabin."
+      ],
+      "caption": "",
+      "sfx": "ice",
+      "archive": ""
+    },
+    {
+      "text": "Con el dióxido de carbono acumulándose en el fuselaje cerrado, la sofocación es inminente. Usan una vara metálica para perforar la nieve hasta alcanzar el aire puro del exterior.",
+      "query": "poke hole snow plane",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Young man pushing a long metal pole upward through the snow ceiling of the cabin to pierce through to the open air.",
+      "shots": [
+        "Close up of a small hole opening in the white snow ceiling letting in a bright beam of sunlight and cold air.",
+        "Low angle shot of survivors gasping for fresh air near the freshly drilled vent hole."
+      ],
+      "caption": "",
+      "sfx": "metal",
+      "archive": ""
+    },
+    {
+      "text": "Cuando la tormenta amaina y logran despejar la salida, la montaña parece más hostil que nunca. Solo dieciséis hombres exhaustos permanecen de pie frente al desierto blanco.",
+      "query": "survivors emerging snow mountain",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Exhausted young men emerging from a small hole in the snowdrifts on top of the buried white airplane fuselage into blinding sunlight.",
+      "shots": [
+        "Wide shot of sixteen thin men standing together in winter coats surrounded by vast endless snowy mountain peaks.",
+        "Close up of a survivor squinting into the bright sunlight against snowy alpine backdrop."
+      ],
+      "caption": "16 sobrevivientes",
+      "sfx": "wind",
+      "archive": "fairchild 571 survivors 1972"
+    },
+    {
+      "text": "Con el refugio destrozado y el liderazgo fracturado, la única opción de resistencia exige abandonar la seguridad del fuselaje y enfrentarse directamente a los picos desconocidos.",
+      "query": "andes mountain peak climbing",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Wide shot of immense towering snow covered mountain range in 1972 Andes with small figures looking up toward the massive ridge.",
+      "shots": [
+        "Close up of worn leather boots standing on frozen snow near airplane debris.",
+        "Low angle shot of steep icy cliffs rising thousands of meters into a clear blue sky."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "El doce de diciembre de mil novecientos setenta y dos, tres hombres inician la marcha. Llevan pantalones superpuestos y un saco de dormir improvisado con aislante térmico del avión.",
+      "query": "Andes mountain trek 1972",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Three young emaciated men wearing layers of winter clothing standing on a vast glacier wall, carrying crude fabric packs in the high Andes in 1972.",
+      "shots": [
+        "Close-up of improvised footwear wrapped in aircraft seat insulation tied with thin wires.",
+        "Wide angle of three small figures walking into a massive white valley surrounded by mountain peaks."
+      ],
+      "caption": "12 de diciembre de 1972",
+      "sfx": "wind",
+      "archive": "Andes flight 571 survivors 1972"
+    },
+    {
+      "text": "El ascenso por la pared del glaciar exige un esfuerzo sobrehumano. El aire a más de cuatro mil metros de altura quema los pulmones con cada bocanada.",
+      "query": "steep glacier climb Andes",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Two exhausted young men climbing a steep icy slope using aluminum aircraft rods as makeshift walking poles in the high Andes.",
+      "shots": [
+        "Extreme close-up of a man's chapped lips and frost-covered beard breathing heavily in freezing air.",
+        "Low-angle view looking up the steep snow wall toward a sharp mountain ridge under a pale blue sky."
+      ],
+      "caption": "4600 metros de altura",
+      "sfx": "heartbeat",
+      "archive": "Andes mountains snow peak 1972"
+    },
+    {
+      "text": "Al caer la noche sobre la cresta expuesta, la temperatura se desploma a veinte grados bajo cero. Sin el fuselaje, la única protección es el saco confeccionado a mano.",
+      "query": "freezing night mountain ridge",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Two men huddling together inside a crude handmade sleeping bag made of green aircraft insulation material on an icy mountain ridge at twilight.",
+      "shots": [
+        "Detail of ice crystals forming on the seams of the makeshift insulation bag.",
+        "Wide night shot of the dark mountain ridge under a vast star-filled icy sky."
+      ],
+      "caption": "-20 °C",
+      "sfx": "wind",
+      "archive": ""
+    },
+    {
+      "text": "Al tercer día alcanzan la cima. Esperaban ver los valles verdes de Chile, pero solo encuentran una interminable cadena de picos nevados en todas direcciones.",
+      "query": "snow mountain peaks Andes",
+      "kind": "video",
+      "chapter": 5,
+      "image": "A lone survivor standing atop a sharp snow peak, looking out at endless rows of white mountains stretching to the horizon.",
+      "shots": [
+        "Close-up of his exhausted eyes showing shock and disbelief under dark sunglasses.",
+        "Panoramic view of towering snow-capped Andes mountains under a harsh sun glare."
+      ],
+      "caption": "Día 3 de marcha",
+      "sfx": "wind",
+      "archive": "Andes mountains aerial view 1972"
+    },
+    {
+      "text": "Comprenden que el camino será mucho más largo. Para optimizar las raciones, uno de ellos emprende el regreso al fuselaje mientras los otros dos continúan hacia el oeste.",
+      "query": "survivors trekking snow ridge",
+      "kind": "video",
+      "chapter": 5,
+      "image": "One man walking back down a snowy ridge toward the distance, while two men turn and walk forward across the snowfield.",
+      "shots": [
+        "Close-up of hand-made leather mittens waving a silent farewell against a white snow backdrop.",
+        "High-angle view of two tiny dots advancing alone over a vast glacier surface."
+      ],
+      "caption": "",
+      "sfx": "footsteps",
+      "archive": ""
+    },
+    {
+      "text": "Fernando Parrado y Roberto Canessa avanzan en solitario. Siguen el curso de un arroyo helado que desciende de las cumbres, buscando desesperadamente signos de vegetación.",
+      "query": "mountain meltwater stream valley",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Two gaunt men trudging alongside a rushing meltwater stream flowing through snowbanks and dark rocks in an Andean valley.",
+      "shots": [
+        "Close-up of tattered trousers soaked in freezing water as boots step onto wet pebbles.",
+        "Wide shot of the deep rocky canyon opening up as the elevation decreases."
+      ],
+      "caption": "",
+      "sfx": "ice",
+      "archive": ""
+    },
+    {
+      "text": "Tras siete días de caminata, la piel de los pies se desprende y las fuerzas se agotan. El dolor físico constante amenaza con detenerlos en cada paso.",
+      "query": "exhausted men walking valley",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Two severely emaciated men leaning on wooden sticks, slowly walking along a rocky mountain trail with visible physical agony on their faces.",
+      "shots": [
+        "Extreme close-up of a damaged, worn boot tied together with thin electrical wire.",
+        "Side profile of a young man stumbling but continuing forward on a barren dirt trail."
+      ],
+      "caption": "Día 7 de marcha",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Al octavo día la nieve desaparece. Aparecen los primeros brotes de yerba, musgo y pequeños arbustos. El aire se vuelve más denso y respirable.",
+      "query": "mountain stream green grass",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Close-up of dirty hands touching green moss and small mountain grass growing near a clear riverbank in the lower Andes.",
+      "shots": [
+        "Two men looking down at a patch of green grass with expressions of quiet awe.",
+        "Wide view of a green valley emerging between steep rocky mountains."
+      ],
+      "caption": "Día 8 de marcha",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "En la tarde del noveno día, observan unas vacas pastando al otro lado de un río caudaloso. Por primera vez en más de dos meses, ven pruebas de vida.",
+      "query": "cows grazing mountain river",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Domestic cattle grazing on green pasture near a rushing mountain river, viewed from across the water where two exhausted figures stand.",
+      "shots": [
+        "Close-up of a survivor's face staring with wide, tear-filled eyes at the sight across the river.",
+        "Wide view of the turbulent mountain river separating the survivors from the pasture."
+      ],
+      "caption": "Día 9 de marcha",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Al atardecer, divisan una figura a caballo al otro lado de la corriente. El hombre no logra escucharlos por el estruendo del agua, pero promete volver.",
+      "query": "horseman across mountain river",
+      "kind": "video",
+      "chapter": 5,
+      "image": "A Chilean horseman on a horse standing on the opposite bank of a wide river, looking across at two shadowy figures gesturing frantically.",
+      "shots": [
+        "Medium shot of the horseman cupping his hand to his ear trying to hear over the rushing water.",
+        "Close-up of the two survivors waving their arms helplessly at the edge of the river bank."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "Sergio Catalan arriero 1972"
+    },
+    {
+      "text": "A la mañana siguiente, el arriero regresa y les arroja una piedra envuelta en papel con un lápiz. Parrado escribe desesperado el mensaje que cambiará su destino. ¿Llegará el auxilio antes de que las fuerzas de los últimos sobrevivientes se agoten por completo?",
+      "query": "paper tied rock writing",
+      "kind": "video",
+      "chapter": 5,
+      "image": "A hand writing urgent words with a small pencil stub on a piece of paper resting on a flat river rock.",
+      "shots": [
+        "Close-up of a rock wrapped in paper with string being thrown across a fast-moving river.",
+        "Medium shot of the Chilean horseman catching the stone on the opposite riverbank."
+      ],
+      "caption": "21 de diciembre de 1972",
+      "sfx": "heartbeat",
+      "archive": "Andes flight 571 note 1972"
+    },
+    {
+      "text": "Sergio Catalán viaja durante horas a caballo para entregar el mensaje a las autoridades. La noticia se propaga rápido: hay sobrevivientes en lo alto de la cordillera.",
+      "query": "Chilean horseman mountain trail",
+      "kind": "photo",
+      "chapter": 6,
+      "image": "Chilean horseman riding a brown horse along a rocky dusty mountain trail in the Chilean Andes foothills under bright morning sunlight.",
+      "shots": [
+        "Close-up of leather reins held tightly in a horseman hand with dusty mountains in the background.",
+        "Wide shot of a single horse rider galloping down a mountain path toward a small village down the valley."
+      ],
+      "caption": "22 de diciembre de 1972",
+      "sfx": "footsteps",
+      "archive": "Sergio Catalan horseman 1972"
+    },
+    {
+      "text": "Dos helicópteros rompen el viento andino. Tras setenta y dos días, los catorce jóvenes en los restos del fuselaje ven llegar la ayuda entre lágrimas y enorme emoción.",
+      "query": "Andes rescue helicopter fuselage",
+      "kind": "photo",
+      "chapter": 6,
+      "image": "Chilean military Bell UH-1 helicopter hovering near the snowy white mountain slope next to the wrecked white aircraft fuselage buried in snow.",
+      "shots": [
+        "Exhausted young men with long unkempt hair and dark sunburnt faces waving dirty blankets at a hovering helicopter.",
+        "Low angle shot of helicopter landing skids touching down on deep snow, blowing white powder into the air."
+      ],
+      "caption": "72 días después",
+      "sfx": "engine",
+      "archive": "Andes flight 571 rescue helicopter 1972"
+    },
+    {
+      "text": "El operativo traslada a los dieciséis sobrevivientes hacia los hospitales. De cuarenta y cinco personas a bordo del avión, solo ellos lograron resistir la tragedia.",
+      "query": "Andes disaster survivors helicopter",
+      "kind": "photo",
+      "chapter": 6,
+      "image": "Rescuers helping extremely thin young men wrapped in thick winter coats into a green military helicopter surrounded by snow.",
+      "shots": [
+        "Close-up of a rescue worker helping a gaunt young survivor with hollow cheeks onto a medical stretcher.",
+        "Wide view of two military helicopters parked on a snowy Andean slope with a crowd of rescue workers."
+      ],
+      "caption": "16 sobrevivientes",
+      "sfx": "engine",
+      "archive": "Flight 571 survivors hospital Santiago 1972"
+    },
+    {
+      "text": "El punto de inflexión fue la organización colectiva y la ruptura de tabúes absolutos. Transformaron la desesperación en una estructura donde cada uno asumió una función vital.",
+      "query": "Andes fuselage shelter interior",
+      "kind": "photo",
+      "chapter": 6,
+      "image": "Interior of a damaged plane fuselage converted into a crude shelter, several gaunt young men wrapped in fabric blankets sitting close together for warmth.",
+      "shots": [
+        "Close-up of dirty hands sharing a small aluminum cup inside a dim metal plane cabin.",
+        "Gaunt young men in heavy winter clothing talking together inside the cold metal tube of the fuselage."
+      ],
+      "caption": "",
+      "sfx": "wind",
+      "archive": "Fairchild FH-227 wreck Andes 1972"
+    },
+    {
+      "text": "La decisión de dos integrantes de caminar diez días a cuatro mil metros de altura, sin equipo térmico ni mapas, fue la clave física para romper el aislamiento.",
+      "query": "Andes mountain snow expedition",
+      "kind": "photo",
+      "chapter": 6,
+      "image": "Two young men in improvised thick winter clothes walking uphill on a steep snow ridge in the high mountain wilderness.",
+      "shots": [
+        "Close-up of worn leather boots sinking deep into cold white snow on a steep mountain incline.",
+        "Wide panoramic shot of two tiny human silhouettes walking across immense snow-covered Andean peaks."
+      ],
+      "caption": "4000 metros",
+      "sfx": "footsteps",
+      "archive": "Andes expedition survivors 1972"
+    },
+    {
+      "text": "Lograron resistir gracias a una disciplina férrea, una fe inquebrantable y el apoyo mutuo frente a las avalanchas, el hambre extremo y temperaturas de treinta grados bajo cero.",
+      "query": "Andes snow storm survivors",
+      "kind": "photo",
+      "chapter": 6,
+      "image": "Group of gaunt young men standing tightly huddled together outside a snowy aircraft fuselage under a harsh grey winter sky.",
+      "shots": [
+        "Close-up of a young man with frostbitten lips and hollow eyes looking toward the horizon.",
+        "Wide landscape of massive white peaks and glaciers surrounding the small crash site."
+      ],
+      "caption": "-30 °C",
+      "sfx": "wind",
+      "archive": "Fairchild 571 crash site Andes"
+    },
+    {
+      "text": "Aquellos jóvenes demostraron hasta dónde puede llegar la voluntad humana cuando la única opción es resistir. ¿Habrías tenido la fortaleza mental de caminar hacia la incertidumbre total para salvar a tus compañeros tras 70 días de aislamiento?",
+      "query": "Andes mountains winter sunset",
+      "kind": "photo",
+      "chapter": 6,
+      "image": "Massive snow-capped mountains of the high Andes illuminated by golden sunset light with deep shadows in the valleys.",
+      "shots": [
+        "Close-up of wind blowing snow dust off a sharp mountain ridge at dusk.",
+        "Wide static shot of solitary giant mountain peaks standing silent against a dark blue evening sky."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    }
+  ],
+  "meta": {
+    "title": "Vuelo 571: ¿Cómo sobrevivieron 72 días a 4000 metros?",
+    "description": "El 13 de octubre de 1972, el vuelo 571 de la Fuerza Aérea Uruguaya se estrelló en el corazón de los Andes con 45 personas a bordo. Atrapados a 4000 metros de altitud, sin ropa adecuada, a temperaturas de 30 grados bajo cero y con la búsqueda cancelada por las autoridades, un grupo de jóvenes tuvo que enfrentarse a una de las mayores pruebas de resistencia humana de la historia.\n\nDescubre cómo fue la vida diaria dentro de los restos del fuselaje, las estrategias de ingenio para derretir nieve y evitar la ceguera blanca, y la lucha física y psicológica por mantenerse con vida cuando el resto del mundo los daba por muertos.",
+    "tags": [
+      "vuelo 571",
+      "milagro de los andes",
+      "tragedia de los andes",
+      "supervivencia extrema",
+      "sobrevivientes de los andes",
+      "historia real",
+      "asi viven",
+      "documental en espanol",
+      "fuerza aerea uruguaya",
+      "cordillera de los andes",
+      "historias de supervivencia",
+      "desastres aéreos"
+    ],
+    "hashtags": [
+      "#Vuelo571",
+      "#MilagroDeLosAndes",
+      "#Supervivencia"
+    ],
+    "thumbnail_text": "72 DÍAS A -30°C",
+    "short_title": "¿Cómo sobrevivieron 72 días a -30°C en los Andes?"
+  }
+}
