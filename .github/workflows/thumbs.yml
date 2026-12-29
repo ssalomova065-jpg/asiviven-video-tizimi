@@ -9,56 +9,80 @@ permissions:
 jobs:
   thumbs:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Rasmlarni yig'ish
-        env:
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        with:
+          ref: muqova
+      - name: Muqovalarni yig'ish
         run: |
-          pip install -q requests pillow
-          mkdir -p thumbs
+          sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq fonts-inter > /dev/null
+          pip install -q pillow
           python - <<'PY'
-          import io, os, re, requests
-          from PIL import Image
-          key = re.sub(r"\s+", "", os.environ["PIXABAY_API_KEY"]).strip("\"'")
-          Q = {
-            "sha": ["frozen beard man", "man frost face snow", "ship trapped ice", "antarctica ice ship"],
-            "sub": ["submarine interior", "sailor portrait dark", "man face red light dark", "engine room pipes"],
-            "min": ["miner helmet headlamp", "miner face dirty", "mine tunnel workers", "underground mine"],
-          }
-          credits = []
-          for k, qs in Q.items():
-              for qi, q in enumerate(qs):
-                  r = requests.get("https://pixabay.com/api/", params={"key": key, "q": q, "image_type": "photo",
-                                   "orientation": "horizontal", "per_page": 8, "safesearch": "true"}, timeout=60)
-                  print(k, q, r.status_code)
-                  if r.status_code != 200:
-                      continue
-                  for i, p in enumerate(r.json().get("hits", [])[:8]):
-                      try:
-                          raw = requests.get(p["largeImageURL"], timeout=60).content
-                          im = Image.open(io.BytesIO(raw)).convert("RGB")
-                          w, h = im.size
-                          nh = int(w * 9 / 16)
-                          if nh <= h:
-                              top = (h - nh) // 2; im = im.crop((0, top, w, top + nh))
-                          else:
-                              nw = int(h * 16 / 9); left = (w - nw) // 2; im = im.crop((left, 0, left + nw, h))
-                          im = im.resize((1280, 720), Image.LANCZOS)
-                          name = f"{k}_{qi}_{i}.jpg"
-                          im.save(f"thumbs/{name}", quality=90)
-                          credits.append(f"{name}\t{p.get('user','')}\t{p.get('pageURL','')}")
-                      except Exception as e:
-                          print("xato", k, q, i, e)
-          open("thumbs/credits.txt", "w").write("\n".join(credits) + "\n")
-          print(len(credits), "rasm")
+          import sys
+          from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps, ImageChops
+          W,H=1280,720
+          import glob
+          FONT=(glob.glob('/usr/share/fonts/**/Inter-Black.otf',recursive=True)+glob.glob('/usr/share/fonts/**/Inter*Black*.ttf',recursive=True))[0]
+          def load(n): return Image.open(f'thumbs/{n}.jpg').convert('RGB')
+          def grade(im,c=1.15,b=1.0,s=1.0):
+              im=ImageEnhance.Contrast(im).enhance(c); im=ImageEnhance.Brightness(im).enhance(b); return ImageEnhance.Color(im).enhance(s)
+          def place(base,im,box,dst,fade=None,fw=250):
+              crop=im.crop(box).resize((dst[2],dst[3]),Image.LANCZOS)
+              mask=Image.new('L',crop.size,255)
+              if fade:
+                  g=Image.linear_gradient('L').rotate(90 if fade=='left' else -90,expand=True).resize((fw,crop.size[1]))
+                  # left fade: transparent at left edge -> opaque
+                  if fade=='left': mask.paste(ImageOps.invert(g) if g.getpixel((0,0))>128 else g,(0,0))
+                  else: mask.paste(g if g.getpixel((0,0))>128 else ImageOps.invert(g),(crop.size[0]-fw,0))
+              base.paste(crop,(dst[0],dst[1]),mask)
+          def tint(im,color,a=0.25):
+              return Image.blend(im,ImageChops.soft_light(im,Image.new('RGB',im.size,color)),a*3 if a*3<1 else 1)
+          def finish(im,words,y=600):
+              # vignette + bottom dark
+              v=Image.new('L',(W,H),0); d=ImageDraw.Draw(v)
+              for i in range(H//2,H): d.line([(0,i),(W,i)],fill=int(190*((i-H/2)/(H/2))**1.5))
+              im=Image.composite(Image.new('RGB',(W,H),'black'),im,v)
+              size=175; gap=40
+              while True:
+                  f=ImageFont.truetype(FONT,size); ws=[f.getlength(t) for t,_ in words]; tw=sum(ws)+gap*(len(words)-1)
+                  if tw<=1170: break
+                  size-=4
+              x0=(W-tw)/2
+              sh=Image.new('RGBA',(W,H),(0,0,0,0)); sd=ImageDraw.Draw(sh)
+              x=x0
+              for (t,c),w in zip(words,ws):
+                  sd.text((x,y+10),t,font=f,fill=(0,0,0,220),anchor='ls',stroke_width=int(size*0.08),stroke_fill=(0,0,0,220)); x+=w+gap
+              sh=sh.filter(ImageFilter.GaussianBlur(14)); im=im.convert('RGBA'); im.alpha_composite(sh)
+              d=ImageDraw.Draw(im); x=x0
+              for (t,c),w in zip(words,ws):
+                  d.text((x,y),t,font=f,fill=c,anchor='ls',stroke_width=int(size*0.06),stroke_fill='black'); x+=w+gap
+              uy=y+int(size*0.30); lw=max(16,int(size*0.12))
+              pts=[(x0+tw*0.04+i*(tw*0.92)/40, uy+8-14*(1-((i-20)/20)**2)) for i in range(41)]
+              d.line(pts,fill=(224,27,27),width=lw,joint='curve')
+              for p in (pts[0],pts[-1]): d.ellipse([p[0]-lw/2,p[1]-lw/2,p[0]+lw/2,p[1]+lw/2],fill=(224,27,27))
+              return im.convert('RGB')
+          out='thumbs'
+          # submarine
+          b=grade(load('sub_0_6'),1.1,0.75); place(b,grade(load('sub_2_0'),1.2,1.15),(260,0,1040,720),(500,0,780,720),'left',300)
+          finish(b,[('90 DÍAS','#ffffff'),('SIN SOL','#ffc61a')]).save(f'{out}/final_sub.jpg',quality=92)
+          # shackleton
+          bg=grade(load('sha_2_2'),1.15,0.95,1.1).filter(ImageFilter.GaussianBlur(1))
+          place(bg,grade(load('sha_1_5'),1.15),(250,0,1010,720),(0,0,760,720),'right',280)
+          bg=tint(bg,'#3a78c8',0.2)
+          finish(bg,[('635 DÍAS','#ffffff'),('EN EL HIELO','#45d4f5')]).save(f'{out}/final_sha.jpg',quality=92)
+          # miners
+          m=grade(load('min_0_5'),1.1,0.8)
+          face=ImageOps.colorize(ImageOps.grayscale(load('min_0_2')),black='#0b0703',white='#f3d9b0',mid='#8a5a32')
+          place(m,grade(face,1.2),(520,0,1280,720),(520,0,760,720),'left',260)
+          m=tint(m,'#c07a30',0.15)
+          finish(m,[('700 M','#ffffff'),('BAJO TIERRA','#ffc61a')]).save(f'{out}/final_min.jpg',quality=92)
           PY
+          ls -la thumbs/final_*
       - name: Saqlash
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git checkout -B muqova
           git add thumbs
-          git commit -m "Muqova rasmlari" || exit 0
-          git push -f origin muqova
+          git commit -m "Tayyor muqovalar" || exit 0
+          git push origin muqova
