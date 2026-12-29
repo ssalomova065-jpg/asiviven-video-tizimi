@@ -14,14 +14,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Rasmlarni yig'ish
         env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           pip install -q requests pillow
           mkdir -p thumbs
           python - <<'PY'
           import io, os, re, requests
           from PIL import Image
-          key = re.sub(r"\s+", "", os.environ["PEXELS_API_KEY"]).strip("\"'")
+          key = re.sub(r"\s+", "", os.environ["PIXABAY_API_KEY"]).strip("\"'")
           Q = {
             "sha": ["frozen beard man", "man frost face snow", "ship trapped ice", "antarctica ice ship"],
             "sub": ["submarine interior", "sailor portrait dark", "man face red light dark", "engine room pipes"],
@@ -30,14 +30,14 @@ jobs:
           credits = []
           for k, qs in Q.items():
               for qi, q in enumerate(qs):
-                  r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key},
-                                   params={"query": q, "per_page": 6, "orientation": "landscape"}, timeout=60)
+                  r = requests.get("https://pixabay.com/api/", params={"key": key, "q": q, "image_type": "photo",
+                                   "orientation": "horizontal", "per_page": 8, "safesearch": "true"}, timeout=60)
                   print(k, q, r.status_code)
                   if r.status_code != 200:
                       continue
-                  for i, p in enumerate(r.json().get("photos", [])):
+                  for i, p in enumerate(r.json().get("hits", [])[:8]):
                       try:
-                          raw = requests.get(p["src"]["large2x"], timeout=60).content
+                          raw = requests.get(p["largeImageURL"], timeout=60).content
                           im = Image.open(io.BytesIO(raw)).convert("RGB")
                           w, h = im.size
                           nh = int(w * 9 / 16)
@@ -48,7 +48,7 @@ jobs:
                           im = im.resize((1280, 720), Image.LANCZOS)
                           name = f"{k}_{qi}_{i}.jpg"
                           im.save(f"thumbs/{name}", quality=90)
-                          credits.append(f"{name}\t{p.get('photographer','')}\t{p.get('url','')}")
+                          credits.append(f"{name}\t{p.get('user','')}\t{p.get('pageURL','')}")
                       except Exception as e:
                           print("xato", k, q, i, e)
           open("thumbs/credits.txt", "w").write("\n".join(credits) + "\n")
