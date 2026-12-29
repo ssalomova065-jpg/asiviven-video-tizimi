@@ -12,65 +12,48 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Rasmlarni yaratish
+      - name: Rasmlarni yig'ish
         env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           pip install -q requests pillow
           mkdir -p thumbs
           python - <<'PY'
-          import base64, io, os, re, requests
+          import io, os, re, requests
           from PIL import Image
-          acc = re.sub(r"\s+", "", os.environ["CLOUDFLARE_ACCOUNT_ID"]).strip("\"'")
-          tok = re.sub(r"\s+", "", os.environ["CLOUDFLARE_API_TOKEN"]).strip("\"'")
-          if tok.lower().startswith("bearer"): tok = tok[6:]
-          H = {"Authorization": f"Bearer {tok}"}
-          REAL = ("hyperrealistic photograph, shot on Canon EOS R5, 85mm lens, shallow depth of field, "
-                  "real human skin texture, pores, natural lighting, cinematic color grading, "
-                  "National Geographic documentary photo, 8k, no text, no letters, no watermark, nobody smiling")
-          P = {
-            "sha": "close-up portrait on the left of a weathered 1915 Antarctic explorer with a frost covered beard and icicles, "
-                   "wool cap and fur hood, exhausted serious eyes, on the right the wooden three-masted ship Endurance "
-                   "crushed and trapped in Antarctic pack ice, blizzard snow, cold blue light, golden dusk on the horizon",
-            "sub": "close-up portrait of an exhausted 1940s submarine sailor, sweat and grease on his face, tense eyes, "
-                   "dim red emergency light and cold blue shadows, cramped steel submarine interior with pipes, valves "
-                   "and pressure gauges behind him, condensation dripping, claustrophobic",
-            "min": "close-up portrait of an exhausted Chilean miner in 2010, dust and sweat covered face, white helmet "
-                   "with headlamp, serious desperate eyes, dark rocky mine tunnel 700 meters underground behind him, "
-                   "other dirty miners in the background lit by headlamps, warm dim light, dust in the air",
+          key = re.sub(r"\s+", "", os.environ["PEXELS_API_KEY"]).strip("\"'")
+          Q = {
+            "sha": ["frozen beard man", "man frost face snow", "ship trapped ice", "antarctica ice ship"],
+            "sub": ["submarine interior", "sailor portrait dark", "man face red light dark", "engine room pipes"],
+            "min": ["miner helmet headlamp", "miner face dirty", "mine tunnel workers", "underground mine"],
           }
-          MODELS = [("lucid", "@cf/leonardo/lucid-origin", {"width": 1280, "height": 720, "num_steps": 30}),
-                    ("phoenix", "@cf/leonardo/phoenix-1.0", {"width": 1280, "height": 720, "num_steps": 25}),
-                    ("flux", "@cf/black-forest-labs/flux-1-schnell", {"steps": 8})]
-          def run(model, body):
-              r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}",
-                                headers=H, json=body, timeout=180)
-              ct = r.headers.get("content-type", "")
-              if r.status_code != 200:
-                  raise RuntimeError(f"{r.status_code} {r.text[:200]}")
-              if ct.startswith("image/"):
-                  return r.content
-              j = r.json(); img = (j.get("result") or {}).get("image")
-              if not img: raise RuntimeError(str(j)[:200])
-              return base64.b64decode(img)
-          for k, p in P.items():
-              for name, model, extra in MODELS:
-                  for seed in (11, 47):
+          credits = []
+          for k, qs in Q.items():
+              for qi, q in enumerate(qs):
+                  r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key},
+                                   params={"query": q, "per_page": 6, "orientation": "landscape"}, timeout=60)
+                  print(k, q, r.status_code)
+                  if r.status_code != 200:
+                      continue
+                  for i, p in enumerate(r.json().get("photos", [])):
                       try:
-                          raw = run(model, {"prompt": f"{p}, {REAL}", "seed": seed, **extra})
+                          raw = requests.get(p["src"]["large2x"], timeout=60).content
                           im = Image.open(io.BytesIO(raw)).convert("RGB")
                           w, h = im.size
-                          if abs(w / h - 16 / 9) > 0.05:
-                              nh = int(w * 9 / 16); top = max(0, (h - nh) // 3)
-                              im = im.crop((0, top, w, top + nh))
+                          nh = int(w * 9 / 16)
+                          if nh <= h:
+                              top = (h - nh) // 2; im = im.crop((0, top, w, top + nh))
+                          else:
+                              nw = int(h * 16 / 9); left = (w - nw) // 2; im = im.crop((left, 0, left + nw, h))
                           im = im.resize((1280, 720), Image.LANCZOS)
-                          im.save(f"thumbs/{k}_{name}_{seed}.jpg", quality=92)
-                          print("ok", k, name, seed, w, h)
+                          name = f"{k}_{qi}_{i}.jpg"
+                          im.save(f"thumbs/{name}", quality=90)
+                          credits.append(f"{name}\t{p.get('photographer','')}\t{p.get('url','')}")
                       except Exception as e:
-                          print("xato", k, name, seed, e)
+                          print("xato", k, q, i, e)
+          open("thumbs/credits.txt", "w").write("\n".join(credits) + "\n")
+          print(len(credits), "rasm")
           PY
-          ls -la thumbs
       - name: Saqlash
         run: |
           git config user.name "github-actions"
