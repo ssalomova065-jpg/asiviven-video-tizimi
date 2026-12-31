@@ -1,0 +1,1179 @@
+{
+  "plan": {
+    "question": "¿Cómo lograron rescatar con vida a doce niños y a su entrenador sedados dentro de una cueva completamente inundada durante 18 días?",
+    "title": "18 Días Atrapados en una Cueva Inundada: El Rescate de Tailandia (2018)",
+    "hook": "En junio de 2018, doce niños quedaron sepultados bajo cuatro kilómetros de galerías totalmente inundadas y en absoluta oscuridad. Ningún buzo creía posible sacarlos con vida... hasta que idearon una maniobra desesperada.",
+    "mystery": "¿Cómo lograron los rescatistas atravesar pasajes estrechos e inundados con niños inconscientes sin que ninguno muriera ahogado?",
+    "final_question": "¿Habrías tenido el valor de autorizar un plan de rescate tan arriesgado y jamás probado en la historia? Déjalo en los comentarios.",
+    "music": "tense",
+    "visual_keywords": "tham luang cave rescue thailand 2018",
+    "setting": "Tham Luang cave system in Chiang Rai, Thailand, June 2018, flooded underground passages, mud, absolute darkness.",
+    "avoid": [
+      "o",
+      "c",
+      "e",
+      "a",
+      "n",
+      ",",
+      " ",
+      "s",
+      "e",
+      "a",
+      ",",
+      " ",
+      "d",
+      "r",
+      "y",
+      " ",
+      "s",
+      "u",
+      "n",
+      "n",
+      "y",
+      " ",
+      "c",
+      "a",
+      "v",
+      "e",
+      ",",
+      " ",
+      "d",
+      "e",
+      "s",
+      "e",
+      "r",
+      "t",
+      ",",
+      " ",
+      "s",
+      "n",
+      "o",
+      "w",
+      ",",
+      " ",
+      "m",
+      "o",
+      "d",
+      "e",
+      "r",
+      "n",
+      " ",
+      "s",
+      "u",
+      "b",
+      "m",
+      "a",
+      "r",
+      "i",
+      "n",
+      "e",
+      ",",
+      " ",
+      "c",
+      "r",
+      "u",
+      "i",
+      "s",
+      "e",
+      " ",
+      "s",
+      "h",
+      "i",
+      "p"
+    ],
+    "chapters": [
+      {
+        "title": "La trampa bajo tierra en Tham Luang",
+        "goal": "Enganchar al espectador contando el momento exacto en que la lluvia monzónica bloquea la salida de la cueva.",
+        "share": 0.12
+      },
+      {
+        "title": "9 días en la oscuridad absoluta",
+        "goal": "Explicar cómo sobrevivieron los 12 niños y el entrenador sin comida, lamiendo la humedad de las rocas.",
+        "share": 0.15
+      },
+      {
+        "title": "El milagro en la cámara de rocas",
+        "goal": "Narrar el momento exacto en que los buzos británicos encuentran con vida a los 13 atrapados.",
+        "share": 0.15
+      },
+      {
+        "title": "El dilema de la lluvia torrencial",
+        "goal": "Detallar la amenaza inminente del nivel del agua subiendo y la falta de oxígeno dentro del recinto.",
+        "share": 0.13
+      },
+      {
+        "title": "Un plan médico sin precedentes",
+        "goal": "Presentar la controvertida decisión de sedar a los niños completamente antes del buceo.",
+        "share": 0.15
+      },
+      {
+        "title": "La angustiosa travesía a ciegas",
+        "goal": "Reconstruir paso a paso el peligroso transporte submarino a través de soplados y pasajes de pocos centímetros.",
+        "share": 0.15
+      },
+      {
+        "title": "El recuento final de la supervivencia",
+        "goal": "Responder el misterio del rescate, revelar los riesgos finales y cerrar con el impacto de esta proeza.",
+        "share": 0.15
+      }
+    ],
+    "sources": [
+      "Aquanaut: My Story of the Thai Cave Rescue por Rick Stanton",
+      "Cave Rescue por Liam Cochrane",
+      "Informe oficial de operaciones de rescate de los Navy SEALs de Tailandia (2018)",
+      "Documental The Rescue (National Geographic, 2021)"
+    ],
+    "minutes": 15.0,
+    "topic": "Los 12 niños de la cueva de Tailandia: 18 días atrapados en una cueva inundada"
+  },
+  "scenes": [
+    {
+      "text": "En junio de 2018, doce niños quedaron sepultados bajo cuatro kilómetros de galerías totalmente inundadas y en absoluta oscuridad. Ningún buzo creía posible sacarlos con vida... hasta que idearon una maniobra desesperada. ¿Cómo lograron los rescatistas atravesar pasajes estrechos e inundados con niños inconscientes sin que ninguno muriera ahogado?",
+      "query": "Tham Luang cave entrance Thailand",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Tham Luang cave mouth in northern Thailand surrounded by dense tropical jungle under a dark overcast sky, with heavy rainfall pouring down onto jagged limestone rocks.",
+      "shots": [
+        "Wide shot of the massive dark opening of Tham Luang cave with floodwater spilling out from the rocky entrance.",
+        "Close-up of rainwater splashing heavily on muddy ground near the entrance sign of the cave system."
+      ],
+      "caption": "Junio de 2018 · Tailandia",
+      "sfx": "storm",
+      "archive": "Tham Luang cave rescue 2018"
+    },
+    {
+      "text": "El 23 de junio, tras un entrenamiento de fútbol, los trece integrantes del equipo Wild Boars decidieron explorar las profundidades del sistema de cuevas de Tham Luang. Tenían solo entre trece y dieciséis años.",
+      "query": "Tham Luang cave young boys",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Group of young Thai boys in sports uniforms walking into a cavernous limestone tunnel, carrying flashlight beams cutting through damp darkness.",
+      "shots": [
+        "Medium shot of teenage boys wearing muddy football shirts walking single file into a narrow cave corridor.",
+        "Low angle view of small flashlight beams illuminating rough stalactites hanging from the cavern ceiling."
+      ],
+      "caption": "23 de junio de 2018",
+      "sfx": "footsteps",
+      "archive": "Wild Boars Thailand cave team"
+    },
+    {
+      "text": "Dejaron sus bicicletas y botas de fútbol apoyadas junto a la entrada de la gruta. Entraron caminando con linternas simples, planeando quedarse solo un par de horas antes de volver a casa.",
+      "query": "Tham Luang bicycles cave entry",
+      "kind": "photo",
+      "chapter": 0,
+      "image": "Bicycles and small backpacks leaning against wet rocks near the dark entrance of a limestone cave in Thailand, muddy ground around them.",
+      "shots": [
+        "Close-up shot of small football boots covered in mud left on a flat rock inside the cave opening.",
+        "Static view of several bicycles standing side by side in the dim natural light at the cave threshold."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "Tham Luang bicycles rescue"
+    },
+    {
+      "text": "Sin embargo, afuera la naturaleza desató un desastre repentino. Una tormenta monzónica imprevista comenzó a verter millones de litros de agua directamente sobre las montañas kársticas de Chiang Rai.",
+      "query": "Tham Luang mountain monsoon storm",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Torrential monsoon rain pouring over steep forested mountains in Chiang Rai Thailand, heavy clouds covering the rocky peaks.",
+      "shots": [
+        "Aerial view of dense tropical canopy bending under violent monsoon wind and driving rain.",
+        "Close-up of muddy water rushing rapidly down a rocky hillside slope into a natural drain hole."
+      ],
+      "caption": "Chiang Rai, Tailandia",
+      "sfx": "storm",
+      "archive": "Tham Luang monsoon rain 2018"
+    },
+    {
+      "text": "La roca caliza actuó como una esponja gigante. El agua corrió a toda velocidad hacia el subsuelo, inundando los pasillos bajos y bloqueando la única salida conocida en cuestión de minutos.",
+      "query": "Tham Luang flooded cave tunnel",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Turbulent brown water rapidly filling a narrow underground limestone passage, swirling violently against rough cave walls.",
+      "shots": [
+        "Cutaway view of water flooding a low horizontal crawlspace inside a limestone cave, submerging the floor completely.",
+        "Close-up of muddy water rising fast against a steep rock incline underground."
+      ],
+      "caption": "",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "A más de tres kilómetros de la entrada, los jóvenes escucharon un rugido ensordecedor. El agua marrón cargada de lodo comenzó a subir rápidamente, obligándolos a internarse cada vez más hondo.",
+      "query": "Tham Luang underground mud water",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Thirteen young Thai boys looking back with tense expressions as brown floodwater surges into the cave chamber behind them.",
+      "shots": [
+        "Close-up of dirty water rising around wet athletic shoes on a rocky subterranean ledge.",
+        "Medium shot of the young coach guiding terrified boys deeper into a narrow, dark cavern shaft."
+      ],
+      "caption": "3 km bajo tierra",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "Cuando sus linternas empezaron a agotarse, comprendieron la aterradora realidad. Estaban atrapados en una trampa de piedra, sin luz, sin comida y rodeados por toneladas de agua en rápido ascenso.",
+      "query": "Tham Luang dark cave chamber",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Dim flashlight beam fading to black inside a tight limestone cave chamber, revealing worried faces of young boys sitting on a muddy ledge.",
+      "shots": [
+        "Extreme close-up of a hand holding a weak flashlight as its beam flickers and dims.",
+        "Wide shot of absolute pitch darkness inside a rocky cavern with only faint breathing echoes."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "En la superficie, sus familias encontraron solo las bicicletas abandonadas. La noticia conmocionó al mundo mientras los equipos de rescate militares se topaban con pasajes sumergidos por completo.",
+      "query": "Tham Luang rescue camp entrance",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Thai military rescuers in fatigues standing near muddy entrance of Tham Luang cave, looking into dark submerged tunnel with diving gear.",
+      "shots": [
+        "Medium shot of worried family members gathered under plastic tarps in heavy rain near the cave perimeter.",
+        "Close-up of a diver checking water pressure gauges while standing ankle-deep in rushing mud water."
+      ],
+      "caption": "",
+      "sfx": "crowd",
+      "archive": "Tham Luang cave rescue military"
+    },
+    {
+      "text": "El tiempo corría y el nivel del agua no dejaba de subir. Nadie sabía si los trece continuaban respirando en aquel infierno subterráneo o si la cueva se había convertido en su tumba.",
+      "query": "Tham Luang underwater cave passage",
+      "kind": "video",
+      "chapter": 0,
+      "image": "Murky brown water filling a jagged limestone cave tunnel up to the ceiling, completely submerging the pathway in total darkness.",
+      "shots": [
+        "Submerged perspective shot looking through muddy water at tight submerged rock overhangs.",
+        "Close-up of air bubbles trapped against the flooded ceiling of an underground cave channel."
+      ],
+      "caption": "",
+      "sfx": "clock",
+      "archive": ""
+    },
+    {
+      "text": "A cuatro kilómetros de la entrada principal, trece personas se hacinaban sobre una estrecha repisa de barro y rocas elevadas. La única linterna que llevaban se apagó a las pocas horas.",
+      "query": "tham luang cave ledge",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Young Thai football players and their adult coach huddled together on a narrow muddy rock ledge inside a pitch black limestone cave chamber.",
+      "shots": [
+        "Close up shot of an extinguished flashlight resting on wet dark clay.",
+        "Wide view of a tiny rock ledge surrounded by dark rising water inside a limestone cave."
+      ],
+      "caption": "Cueva Tham Luang · Tailandia",
+      "sfx": "none",
+      "archive": "Tham Luang cave 2018"
+    },
+    {
+      "text": "La oscuridad dentro del sistema Tham Luang era absoluta. Sin ninguna fuente de luz, los ojos humanos pierden la noción del espacio y la mente comienza a desorientarse en minutos.",
+      "query": "pitch black cave interior",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Complete darkness inside a narrow flooded limestone cave passage with faint silhouettes of rocks dimly visible.",
+      "shots": [
+        "Extreme close up of a teenage boy opening his eyes in total cave darkness.",
+        "Low angle shot of dark ceiling rocks dripping with moisture into pitch black water."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "No tenían ningún tipo de alimento. Las pocas golosinas que los niños habían comprado antes de entrar se terminaron el primer día. El hambre se convirtió pronto en un dolor constante.",
+      "query": "trapped boys empty wrappers",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Young boy in soccer shorts sitting against a cave wall holding an empty plastic food wrapper with a tired expression.",
+      "shots": [
+        "Close up of thin hands holding a discarded empty snack bag on wet cave ground.",
+        "Group of young boys sitting quietly together on dark mud with exhausted faces."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "La verdadera amenaza inmediata era la sed. El agua marrón que cubría el suelo estaba cargada de lodo y bacterias peligrosas; beberla podía ser letal en cuestión de días.",
+      "query": "flooded cave muddy water",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Murky brown floodwater swirling violently at the base of a jagged limestone cave wall.",
+      "shots": [
+        "Close up of dirty sediment-filled brown water rising against wet cave rocks.",
+        "A young boy looking down with concern at the muddy water covering the floor."
+      ],
+      "caption": "",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "El entrenador de veinticinco años dio una orden crucial. Prohibió beber del suelo y les enseñó a lamer la humedad y las gotas que filtraban lentamente las estalactitas del techo.",
+      "query": "cave stalactite dripping water",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Young adult coach showing a young boy how to catch water droplets falling from a limestone stalactite with open mouth.",
+      "shots": [
+        "Macro shot of a clean water droplet forming at the tip of a cave stalactite.",
+        "Young boy leaning against a wet rock wall licking clean moisture from the stone."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Para extender sus reservas de energía, debían reducir el consumo de aire. El entrenador, que había sido monje budista, enseñó a los niños a meditar y permanecer en calma absoluta.",
+      "query": "meditating boys in cave",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Young adult coach sitting cross-legged on a dark cave ledge guiding young boys in meditation with closed eyes.",
+      "shots": [
+        "Close up of a young boy with closed eyes breathing slowly and calmly in pitch darkness.",
+        "Row of young football players seated motionless against the cavern wall."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Tendidos sobre la tierra húmeda, los doce muchachos se apretaban unos contra otros para conservar el calor corporal en un ambiente con noventa y cinco por ciento de humedad.",
+      "query": "boys huddled cave ledge",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Group of shivering young boys wearing light jerseys huddled tightly together on wet dark clay inside a cave.",
+      "shots": [
+        "Close up of trembling hands wrapped around arms to keep warm in damp cave atmosphere.",
+        "Side profile of young boys sleeping huddled against each other on a rocky slope."
+      ],
+      "caption": "95% de humedad",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Con pedazos de piedras afiladas, intentaron excavar un túnel en la pared de arcilla. Trabajaron durante días en la penumbra hasta cavar más de cinco metros buscando una salida.",
+      "query": "digging cave wall rocks",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Two young boys scraping a hole in a soft clay cave wall using sharp hand-held limestone rocks.",
+      "shots": [
+        "Close up of thin hands holding a jagged stone scraping dirt inside a narrow hole.",
+        "A shallow handmade tunnel dug into the damp clay wall of a cavern."
+      ],
+      "caption": "",
+      "sfx": "footsteps",
+      "archive": ""
+    },
+    {
+      "text": "El tiempo pasaba sin tregua. El dióxido de carbono producido por trece cuerpos respirando en un espacio tan reducido comenzó a desplazar lentamente el oxígeno disponible en la cámara.",
+      "query": "confined air cave chamber",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Low ceiling cave chamber where young boys lie down resting while breathing heavily in low air.",
+      "shots": [
+        "Close up of a boy exhaling condensation mist into the stagnant damp air.",
+        "Wide view of the cramped limestone pocket with rising dark water below."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Al noveno día en las profundidades, sin luz solar ni noción del tiempo, sus fuerzas físicas y mentales se agotaban. La duda era aplastante: ¿alguien los estaba buscando fuera?",
+      "query": "exhausted trapped boys darkness",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Exhausted young boy resting his head on his knees in the dim cave glow, looking faint and hopeless.",
+      "shots": [
+        "Close up of weary face of a young boy staring into darkness with hollow eyes.",
+        "Medium shot of the group seated quietly in pitch dark background, visibly weakened."
+      ],
+      "caption": "Día 9 · En la oscuridad",
+      "sfx": "none",
+      "archive": "Tham Luang rescue 2018"
+    },
+    {
+      "text": "De pronto, entre el agua oscura que bloqueaba el pasaje subterráneo, una extraña luz brillante comenzó a fluctuar desde las profundidades. ¿Quién estaba al otro lado?",
+      "query": "underwater flashlight cave rescue",
+      "kind": "video",
+      "chapter": 1,
+      "image": "Underwater view inside a flooded cave passage where a bright flashlight beam pierces through murky dark water.",
+      "shots": [
+        "Bubbles rising through dark water illuminated by a powerful diver flashlight beam.",
+        "Exhausted boys on the ledge looking up suddenly as light flickers on the water surface."
+      ],
+      "caption": "",
+      "sfx": "sea",
+      "archive": ""
+    },
+    {
+      "text": "Dos buzos británicos emergieron lentamente de la turbia masa de agua. Llevaban horas nadando contracorriente en pasadizos sofocantes, empujando pesados tanques de oxígeno a través del barro densamente acumulado.",
+      "query": "tham luang cave divers surfacing",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Two cave divers wearing black wet suits and helmet headlamps emerging from dark muddy water inside a narrow limestone cave chamber",
+      "shots": [
+        "Close up of dirty scuba mask breaking the surface of brown murky water",
+        "Low angle shot of dark cave walls illuminated by underwater lights"
+      ],
+      "caption": "2 de julio de 2018",
+      "sfx": "none",
+      "archive": "tham luang rescue divers 2018"
+    },
+    {
+      "text": "Al romper la superficie en una gruta totalmente a oscuras, el fuerte olor a humedad inundó sus cascos. Encendieron sus potentes linternas de mano apuntando directo hacia la pendiente rocosa.",
+      "query": "tham luang cave flashlight beam",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Bright flashlight beam cutting through pitch black cave atmosphere towards a steep muddy rock slope",
+      "shots": [
+        "Scuba diver holding waterproof flashlight pointing upward into blackness",
+        "Wide shot of dark rocky cave shelf illuminated by single light beam"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Sobre repisas de limo, trece siluetas extremadamente delgadas aparecieron entre las sombras. Llevaban nueve días atrapados en la oscuridad más absoluta, cubiertos de barro y protegiéndose los ojos del repentino destello.",
+      "query": "tham luang boys on ledge",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "Group of thin young boys sitting on a muddy ledge inside a dark cave covering their eyes from bright light",
+      "shots": [
+        "Close up of a young boy with dirty face squinting against flashlight beam",
+        "Medium shot of several young boys sitting together on wet mud bank"
+      ],
+      "caption": "Día 9 de búsqueda",
+      "sfx": "none",
+      "archive": "tham luang boys found 2018"
+    },
+    {
+      "text": "Increíblemente, todos estaban vivos. Ninguno había sido arrastrado por la corriente del monzón. Los rescatistas contenían el aliento al presenciar lo que parecía un verdadero milagro humano en la profundidad.",
+      "query": "tham luang trapped group alive",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Young soccer team and coach sitting together on a steep muddy slope inside a limestone cavern illuminated by floodlights",
+      "shots": [
+        "Close up of thin hands holding each other on muddy ground",
+        "High angle shot of the small group huddled on the narrow ledge above dark water"
+      ],
+      "caption": "13 sobrevivientes",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Uno de los buzos rompió el silencio en inglés. Preguntó cuántos eran en total, temiendo escuchar una cifra incompleta tras más de doscientas horas de angustia e incertidumbre bajo la montaña.",
+      "query": "cave diver speaking survivors",
+      "kind": "video",
+      "chapter": 2,
+      "image": "British cave diver surfacing near muddy rock ledge talking to young boys sitting in darkness",
+      "shots": [
+        "Close up of diver floating in dark water looking up at ledge",
+        "Medium shot of boys leaning forward on muddy slope to listen"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "«¡Trece!», respondió uno de los niños que hablaba algo de inglés. La voz resonó con eco en la bóveda de piedra. Trece almas intactas contra todo pronóstico médico y logístico.",
+      "query": "thai boy talking cave",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Young Thai boy on muddy slope leaning down towards water speaking with hands together in traditional greeting",
+      "shots": [
+        "Close up of young boy speaking with expression of relief",
+        "Diver floating in water giving thumbs up sign"
+      ],
+      "caption": "13 con vida",
+      "sfx": "crowd",
+      "archive": ""
+    },
+    {
+      "text": "Los niños juntaron sus manos en el gesto tradicional de respeto tailandés. Sonreían con extrema debilidad, temblando por la hipotermia y el hambre, pero firmes en su voluntad de resistir.",
+      "query": "thai boys wai cave",
+      "kind": "photo",
+      "chapter": 2,
+      "image": "Young boys sitting on muddy ground bringing their palms together in respect toward rescuer lights",
+      "shots": [
+        "Close up of muddy hands folded together in polite greeting",
+        "Medium shot of boys shivering in dark cold cave atmosphere"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "El joven entrenador los había mantenido tranquilos mediante meditación profunda, racionando el aire oxigenado y evitando que el pánico consumiera sus escasas fuerzas en la absoluta penumbra subterránea.",
+      "query": "coach with boys cave",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Young adult male sitting among boys in cave sitting calmly on wet mud in quiet posture",
+      "shots": [
+        "Close up of young coach watching over weak boys",
+        "Wide shot of group sitting quietly in dark cavern"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Los buzos les entregaron linternas de repuesto y gel nutricional de alta energía. Les explicaron que eran solo la vanguardia y que la ayuda médica masiva ya estaba intentando llegar.",
+      "query": "cave diver energy gel",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Hand of diver holding waterproof flashlight and silver foil packets reaching up to young boys on mud slope",
+      "shots": [
+        "Close up of dirty hand taking small foil packet",
+        "Medium shot of boys sharing flashlight beam on muddy slope"
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Sin embargo, la euforia inicial duró muy poco. Los rescatistas miraron a su alrededor y comprendieron la terrible realidad. Estaban a cuatro kilómetros de la entrada, sepultados bajo toneladas de roca.",
+      "query": "tham luang cave passage",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Distant view of narrow rocky cave passage completely submerged in brown murky water",
+      "shots": [
+        "Close up of muddy limestone ceiling dripping water into dark pool",
+        "Wide shot of claustrophobic cave tunnel filled with rising muddy water"
+      ],
+      "caption": "4 km bajo la montaña",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "El nivel de oxígeno en la repisa comenzaba a descender peligrosamente. ¿Cómo sacarían con vida a trece niños debilitados que no sabían bucear a través de kilómetros de túneles totalmente inundados?",
+      "query": "flooded cave tunnel dive",
+      "kind": "video",
+      "chapter": 2,
+      "image": "Cave diver entering submerged tight gap in muddy flooded underground passage",
+      "shots": [
+        "Close up of air bubbles rising from diver in narrow submerged tunnel",
+        "Looking down into dark churning water inside cave shaft"
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Afuera de la montaña Tham Luang, el cielo se oscureció por completo. Los meteorólogos anunciaron la llegada inminente del monzón más voraz de la temporada.",
+      "query": "Tham Luang torrential rain",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Tham Luang mountain entrance shrouded in dense mist and heavy torrential rain pouring down dark green limestone cliffs.",
+      "shots": [
+        "Muddy water rushing down a steep jungle slope near Tham Luang cave.",
+        "Wide view of rescue tents outside Tham Luang cave under heavy tropical rain."
+      ],
+      "caption": "Julio de 2018",
+      "sfx": "storm",
+      "archive": "Tham Luang cave rescue rain 2018"
+    },
+    {
+      "text": "En la entrada, decenas de bombas industriales expulsaban miles de litros de agua por hora. Sin embargo, la lluvia amenazaba con anegar los pasajes recién despejados.",
+      "query": "Tham Luang water pumps",
+      "kind": "video",
+      "chapter": 3,
+      "image": "High-capacity industrial water pumps pumping muddy water out of the dark Tham Luang cave entrance through thick blue hoses.",
+      "shots": [
+        "Close-up of thick flexible pipes gushing brown muddy water into a flooded field.",
+        "Rescue workers in yellow helmets checking heavy generator gauges near the cave mouth."
+      ],
+      "caption": "1.5 millones L/h",
+      "sfx": "engine",
+      "archive": "Tham Luang water pumps 2018"
+    },
+    {
+      "text": "Dentro de la cueva, el peligro era silencioso y mortal. El porcentaje de oxígeno en la pequeña cámara de roca cayó del veintiuno al quince por ciento.",
+      "query": "Tham Luang oxygen measurement",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Diver measuring air quality with a portable gas detector inside the dark, humid rocky cavern chamber where boys sit on mud.",
+      "shots": [
+        "Close-up of dirty hands holding a portable oxygen meter in dim headlamp light.",
+        "Exhausted young boys huddled together on a muddy rock ledge inside the dark cave."
+      ],
+      "caption": "15% de oxígeno",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Con cada respiración de los trece atrapados y los rescatistas, el dióxido de carbono se acumulaba. El aire se volvía pesado, provocando mareos y somnolencia.",
+      "query": "Tham Luang trapped boys",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Pale and thin soccer team boys wrapped in foil thermal blankets sitting on a muddy cave shelf in dim headlamp light.",
+      "shots": [
+        "Close-up of a young boy's exhausted face resting against the cave rock wall in low light.",
+        "Thai Navy Seal diver talking softly to a weak boy in the cramped cavern."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Los médicos del equipo internacional advirtieron que a menos del doce por ciento de oxígeno, los niños perderían la conciencia de forma irreversible. El tiempo se agotaba.",
+      "query": "Tham Luang cave rescuers",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Foreign cave rescue divers and military officers gathered around a muddy map inside a dimly lit cavern chamber.",
+      "shots": [
+        "Close-up of a rescue diver's stressed face soaked in mud and sweat.",
+        "Diver checking air tanks and pressure gauges stacked against wet limestone walls."
+      ],
+      "caption": "< 12% riesgo fatal",
+      "sfx": "clock",
+      "archive": ""
+    },
+    {
+      "text": "La opción de perforar la montaña desde la superficie fracasó. Los taladros no lograron atravesar cientos de metros de roca sólida a tiempo.",
+      "query": "Tham Luang mountain drilling",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Drilling rig and rescue teams working on a dense jungle mountain ridge above Tham Luang cave surrounded by trees.",
+      "shots": [
+        "Close-up of heavy drill bit churning into dark rock on a steep jungle slope.",
+        "Rescue workers clearing thick vegetation with chainsaws on the muddy hillside."
+      ],
+      "caption": "",
+      "sfx": "engine",
+      "archive": ""
+    },
+    {
+      "text": "Esperar cuatro meses a que terminara la temporada de lluvias tampoco era viable. La cámara se inundaría por completo antes del domingo.",
+      "query": "Tham Luang flooded passage",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Water level rising rapidly against wet limestone rocks inside a narrow subterranean cave passage.",
+      "shots": [
+        "Close-up of turbid brown water swirling and rising near muddy footprints.",
+        "Underwater view of flooded cave tunnel filled with suspended silt and zero visibility."
+      ],
+      "caption": "4 meses de monzón",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "Para los buzos expertos, el trayecto de ida y vuelta tomaba seis angustiosas horas. Un niño presa del pánico en el agua jamás sobreviviría al recorrido.",
+      "query": "Tham Luang cave diver",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Cave diver pulling himself along a submerged guide rope through a tight, murky underwater rock squeeze inside Tham Luang.",
+      "shots": [
+        "Close-up of diver's mask and regulator submerged in muddy dark water.",
+        "View of diver's yellow air tanks scraping against jagged flooded ceiling rock."
+      ],
+      "caption": "6 horas de travesía",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Sin alternativas y con la muerte acechando en la oscuridad, los rescatistas plantearon un plan jamás intentado en la historia del buceo.",
+      "query": "Tham Luang rescue plan",
+      "kind": "video",
+      "chapter": 3,
+      "image": "Group of international cave divers standing in deep mud inside a cave chamber, speaking urgently to a military commander.",
+      "shots": [
+        "Close-up of an Australian doctor diver looking solemnly into the dark cavern.",
+        "Wide view of cave staging area illuminated by floodlights with gear scattered on mud."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Un niño sin experiencia en buceo colapsaría por pánico en pocos minutos. Nadar durante dos horas y media en la oscuridad absoluta significaba una muerte segura por ahogamiento.",
+      "query": "Tham Luang submerged passage",
+      "kind": "video",
+      "chapter": 4,
+      "image": "A narrow underwater cave passage filled with murky brown floodwater, tight jagged rocks barely wide enough for a person to pass through.",
+      "shots": [
+        "Close up of murky zero visibility water churning against sharp limestone cave walls.",
+        "Low angle shot of a diver gear headlamp cutting through thick brown water inside a flooded tunnel."
+      ],
+      "caption": "2,5 horas bajo el agua",
+      "sfx": "sea",
+      "archive": ""
+    },
+    {
+      "text": "El médico y buzo australiano Richard Harris llegó a la cueva para evaluar a los trece atrapados. La propuesta que presentó dejó en shock a las autoridades militares de Tailandia.",
+      "query": "Tham Luang doctor diver",
+      "kind": "photo",
+      "chapter": 4,
+      "image": "An Australian male anesthetist diver in wet dive gear talking to Thai military officers inside a dimly lit muddy cave staging area.",
+      "shots": [
+        "Close up of tired male doctor with mud on his face discussing plans in a cave.",
+        "Wide view of military helmets and diving gear stacked on rocks under cave spotlights."
+      ],
+      "caption": "",
+      "sfx": "crowd",
+      "archive": "Tham Luang rescue diving team"
+    },
+    {
+      "text": "Si el niño entra en pánico bajo el agua, se arrancará la máscara y morirá. Si se le anestesia demasiado, dejará de respirar en medio del pasaje sumergido.",
+      "query": "Tham Luang cave equipment",
+      "kind": "video",
+      "chapter": 4,
+      "image": "A neoprene diving suit and full face scuba mask lying on a wet rock inside a dark cave illuminated by flashlights.",
+      "shots": [
+        "Extreme close up of a full face diver mask valve covered in water drops.",
+        "A diver's hands holding a black neoprene sleeve under cave spotlights."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Administrar anestesia general fuera de un hospital contraviene todas las normas de la medicina. En caso de fallo, los buzos enfrentaban cargos penales e imputaciones por negligencia.",
+      "query": "Tham Luang rescue command",
+      "kind": "photo",
+      "chapter": 4,
+      "image": "Thai officials and international rescue team members gathered around a table with paper maps inside a cave entrance camp.",
+      "shots": [
+        "Close up of hands pointing at mud-stained maps of underground cave chambers.",
+        "Side view of serious military officers and divers discussing in a brightly lit cave tent."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "Tham Luang cave rescue camp 2018"
+    },
+    {
+      "text": "Pero no había tiempo para debatir. El nivel de oxígeno en la Cámara Nueve cayó drásticamente al 15 %, rozando el límite donde el cerebro humano pierde la conciencia.",
+      "query": "Tham Luang Chamber 9",
+      "kind": "video",
+      "chapter": 4,
+      "image": "Young Thai boys sitting together on a dry muddy slope deep inside a dark cave chamber, illuminated only by a single flashlight beam.",
+      "shots": [
+        "Close up of exhausted boys leaning against rocky cave wall in near darkness.",
+        "Wide shot of the dimly lit cavern chamber surrounded by pitch black void."
+      ],
+      "caption": "15 % de oxígeno",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Se aprobó la administración de un cóctel de tres medicamentos: alprazolam para calmar la ansiedad previa, atropina para secar la saliva y ketamina como anestésico principal.",
+      "query": "Tham Luang medical syringes",
+      "kind": "video",
+      "chapter": 4,
+      "image": "A doctor's hands wearing rubber gloves filling glass syringes with liquid inside a plastic medical kit inside a cave.",
+      "shots": [
+        "Close up of syringe needle drawing clear liquid from a small glass vial in dim lighting.",
+        "A open medical kit containing pre-filled syringes resting on a waterproof mat inside a cave."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "La ketamina mantendría a los niños dormidos pero con respiración autónoma. El problema era su efecto: duraba apenas noventa minutos y el trayecto requería más de tres horas.",
+      "query": "Tham Luang diver needle",
+      "kind": "video",
+      "chapter": 4,
+      "image": "A diver in a full wetsuit holding a plastic waterproof case with syringes attached to his diving vest.",
+      "shots": [
+        "Close up of a diver checking waterproof medical containers attached to his harness.",
+        "A diver adjusting oxygen tanks on his back inside a muddy cave chamber."
+      ],
+      "caption": "90 minutos de efecto",
+      "sfx": "clock",
+      "archive": ""
+    },
+    {
+      "text": "Cada niño llevaría una máscara de buceo de cara completa con presión positiva. Este equipo garantizaba que el agua turbia no entrara aunque la máscara sufriera un golpe.",
+      "query": "Tham Luang full mask",
+      "kind": "video",
+      "chapter": 4,
+      "image": "A small full-face underwater scuba mask with clear visor and oxygen hose lying on mud.",
+      "shots": [
+        "Close up of a diver testing the rubber seal of a small full-face mask.",
+        "A diver connecting an oxygen hose to a full-face mask under flashlight illumination."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Las manos de los menores debían ser atadas a la espalda con bridas de plástico. Cualquier espasmo involuntario durante el trayecto podría desenganchar su suministro de aire.",
+      "query": "Tham Luang plastic ties",
+      "kind": "video",
+      "chapter": 4,
+      "image": "A diver's gloved hands holding black plastic cable zip ties inside a dimly lit cave.",
+      "shots": [
+        "Close up of plastic zip ties being tightened around a neoprene sleeve.",
+        "Hands demonstrating the secure fastening of plastic ties in low light."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "El ocho de julio de dos mil dieciocho, los médicos ingresaron a las profundidades con las jeringas preparadas. La vida de los doce niños dependía de una dosis exacta.",
+      "query": "Tham Luang July 8",
+      "kind": "photo",
+      "chapter": 4,
+      "image": "A team of divers wading through waist-deep muddy water inside a cavern holding equipment bags.",
+      "shots": [
+        "Wide shot of rescue divers illuminated by headlamps navigating a flooded cave section.",
+        "Close up of a diver's muddy boots stepping into dark rushing water inside the cave."
+      ],
+      "caption": "8 de julio de 2018",
+      "sfx": "footsteps",
+      "archive": "Tham Luang rescue mission 2018"
+    },
+    {
+      "text": "Los buzos inyectaron al primer niño en el muslo y esperaron a que quedara completamente inerte. La travesía a ciegas hacia el exterior estaba a punto de comenzar.",
+      "query": "Tham Luang unconscious boy",
+      "kind": "video",
+      "chapter": 4,
+      "image": "A diver holding a sleeping child wrapped in a foil thermal blanket on a muddy rock ledge inside a dark cave.",
+      "shots": [
+        "Close up of a full-face scuba mask fitted onto a sleeping boy's head.",
+        "Low angle of a diver carefully lowering an unconscious boy into murky water inside the cave."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "El equipo ató las manos del niño a su espalda para evitar movimientos involuntarios si despertaba. Lo fijaron en una camilla flexible y sellaron su cara con una máscara de presión positiva.",
+      "query": "Tham Luang rescue stretcher",
+      "kind": "photo",
+      "chapter": 5,
+      "image": "Cave rescue diver tying soft restraints on an unconscious boy wearing a full-face scuba mask inside Tham Luang cave, dark wet rock background.",
+      "shots": [
+        "Detail shot of hands securing straps around a flexible rescue stretcher inside a muddy cave.",
+        "Close-up of the positive pressure full-face diving mask on a sedated boy in dark chamber."
+      ],
+      "caption": "Cámara 4 · Tham Luang",
+      "sfx": "none",
+      "archive": "Tham Luang cave rescue 2018"
+    },
+    {
+      "text": "El buzo sujetó el asa trasera del arnés con una mano y tomó la cuerda guía con la otra. Se sumergieron juntos en las aguas turbias y completamente oscuras de la cueva.",
+      "query": "Tham Luang cave diver submerged",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Scuba diver submerged in muddy brown cave water holding a thin guide rope and dragging a flexible stretcher with a sedated child.",
+      "shots": [
+        "Underwater shot of muddy churning water with headlight beam cutting through zero visibility.",
+        "Close-up of diver's hand tightly gripping a blue nylon guide line inside flooded passage."
+      ],
+      "caption": "",
+      "sfx": "sea",
+      "archive": ""
+    },
+    {
+      "text": "La visibilidad dentro del túnel era nula. El socorrista solo podía avanzar palpando la pared de piedra y manteniendo el contacto constante con la cuerda que marcaba la ruta.",
+      "query": "cave diving muddy water line",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cave diver crawling along flooded narrow rock tunnel pulling himself along a guide rope in complete darkness.",
+      "shots": [
+        "View from behind diver as powerful flashlight illuminates thick floating brown sediment underwater.",
+        "Close-up of diver's gloved hand sliding along a rough submerged limestone wall."
+      ],
+      "caption": "Visibilidad cero",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "En los pasos más estrechos, el espacio medía menos de cuarenta centímetros de ancho. El casco del buzo y la camilla tropezaban continuamente contra los salientes de roca afilada.",
+      "query": "narrow cave squeeze underwater",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Underwater cave squeeze passage with jagged limestone edges where a diver negotiates a tight gap.",
+      "shots": [
+        "Close-up of scuba tank scraping against jagged submerged cave ceiling.",
+        "Angle showing the narrow vertical fissure filled with murky water and rock edges."
+      ],
+      "caption": "Pasajes de 38 cm",
+      "sfx": "metal",
+      "archive": ""
+    },
+    {
+      "text": "Para cruzar las restricciones más severas, el buzo tuvo que quitarse los tanques de aire de la espalda y empujarlos delante de él mientras arrastraba el cuerpo inerte del menor.",
+      "query": "cave diver removing tanks",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cave diver unstrapping scuba cylinders from his back to push them through a tight submerged hole in Tham Luang.",
+      "shots": [
+        "Close-up of diver maneuvering air cylinders ahead into a narrow dark underwater opening.",
+        "Side profile of diver dragging a flexible stretcher through a tight rock restriction."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Cada pocos metros, el buzo tocaba la cara del niño buscando las burbujas de aire del regulador. Era la única forma de verificar si la respiración continuaba en la penumbra.",
+      "query": "scuba diver checking mask underwater",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Cave diver underwater touching the glass of a sedated boy's full-face diving mask to feel air exhaust bubbles.",
+      "shots": [
+        "Close-up of air bubbles escaping from a full-face dive mask exhaust valve underwater.",
+        "Diver checking the pressure gauge attached to the child's small air tank."
+      ],
+      "caption": "",
+      "sfx": "heartbeat",
+      "archive": ""
+    },
+    {
+      "text": "Un leve desplazamiento de la máscara habría permitido la entrada de agua, causando el ahogamiento inmediato. El niño sedado no tenía la capacidad de toser ni de acomodarse la pieza facial.",
+      "query": "full face diving mask underwater",
+      "kind": "photo",
+      "chapter": 5,
+      "image": "Detailed view underwater of a silicone full-face dive mask edge sealed tight against a boy's face.",
+      "shots": [
+        "Macro shot of water droplets and bubbles around the silicone skirt of a diving mask.",
+        "Gloomy underwater perspective looking down at an unconscious child floating horizontally."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "Al emerger en las cámaras intermedias parcialmente secas, los médicos evaluaban los signos vitales. El efecto de la ketamina duraba menos de una hora y comenzaba a desvanecerse.",
+      "query": "Tham Luang chamber medical check",
+      "kind": "photo",
+      "chapter": 5,
+      "image": "Medical team in headlamps inside a muddy cave chamber examining a boy on a stretcher out of the water.",
+      "shots": [
+        "Doctor holding a torch checking the pulse on an unconscious boy's wrist inside Tham Luang chamber.",
+        "Wide view of yellow cave lights illuminating wet rocks and rescue personnel in Chamber 3."
+      ],
+      "caption": "Cámara 3 · Control médico",
+      "sfx": "crowd",
+      "archive": "Tham Luang cave rescue 2018"
+    },
+    {
+      "text": "Los anestesiólogos administraron dosis adicionales en el barro antes de que los niños reaccionaran. Luego, los transportaron en tirolinas de cuerda sobre montículos de rocas resbaladizas.",
+      "query": "Tham Luang cave zip line stretcher",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Rescue team pulling a stretcher attached to a high-line rope system over jagged rocks inside a cave.",
+      "shots": [
+        "Close-up of carabiners and pulleys rolling along a static rope inside a dark damp cavern.",
+        "Rescue workers standing knee-deep in mud hauling a line across a steep incline."
+      ],
+      "caption": "",
+      "sfx": "footsteps",
+      "archive": ""
+    },
+    {
+      "text": "Uno a uno, los rescatistas repitieron este extenuante procedimiento durante horas sin descanso. El agotamiento físico extremo amenazaba la precisión de cada movimiento bajo la cueva.",
+      "query": "exhausted cave rescue divers",
+      "kind": "photo",
+      "chapter": 5,
+      "image": "Exhausted British and Thai rescue divers sitting on wet rocks inside Tham Luang cave, covered in mud.",
+      "shots": [
+        "Close-up of a diver's tired face with mud smears and water droplets taking off his mask.",
+        "Group of rescue workers resting against damp limestone walls under dim halogen lights."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "Tham Luang cave rescue 2018"
+    },
+    {
+      "text": "Los primeros niños lograron salir al exterior con vida, pero una falla crítica en las bombas de drenaje comenzó a inundar de nuevo la cueva. ¿Podrían extraer a los sobrevivientes restantes a tiempo?",
+      "query": "water pump flooding cave rescue",
+      "kind": "video",
+      "chapter": 5,
+      "image": "Heavy water pipes inside Tham Luang cave spewing water as rising water levels flood the muddy rocky pathway.",
+      "shots": [
+        "Close-up of water level rising past yellow rescue equipment markers on cave walls.",
+        "Panicking rescue workers looking back at a dark cave passage rapidly filling with muddy water."
+      ],
+      "caption": "Amenaza de inundación",
+      "sfx": "storm",
+      "archive": ""
+    },
+    {
+      "text": "Las bombas fallaron y el nivel del agua comenzó a subir con rapidez. Los rescatistas operaban bajo una presión extrema mientras la cueva intentaba cerrarse de nuevo sobre ellos.",
+      "query": "Tham Luang cave flooding",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Tham Luang cave entrance area with dark muddy water rising rapidly, rescue workers in yellow helmets moving heavy industrial water pumps, heavy rain falling.",
+      "shots": [
+        "Industrial water pump machine running on muddy ground with thick black hoses snaking into the cave entrance.",
+        "Close up of water level markers on a rock wall being submerged by murky cave water."
+      ],
+      "caption": "Julio de 2018",
+      "sfx": "storm",
+      "archive": "Tham Luang cave rescue"
+    },
+    {
+      "text": "El misterio de la supervivencia residía en la anestesia. Los niños fueron sedados con ketamina para evitar que el pánico los llevara a arrancarse las máscaras bajo el agua.",
+      "query": "anesthesia cave rescue",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Medical professional in tactical gear preparing a medical syringe inside the dark cave, dim headlamp illumination on sterile equipment near the water edge.",
+      "shots": [
+        "Close up of a diver adjusting a specialized full-face scuba diving mask used for the rescue mission.",
+        "A medic checking the pulse of a person lying on a stretcher near the cave water entrance."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "Tham Luang cave divers"
+    },
+    {
+      "text": "Cada niño fue transportado como una carga preciosa, sujeto al pecho de un buzo experto. Eran arrastrados a través de pasadizos tan estrechos que la roca rozaba sus hombros constantemente.",
+      "query": "cave diver transport",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Cave diver swimming through a very narrow submerged passage with a small person secured to his chest, light beams cutting through murky water.",
+      "shots": [
+        "Diver's fins kicking slowly in the dark water of the flooded cave passage.",
+        "Close up of a rope guide line vibrating under water tension as divers navigate the dark tunnels."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "Tham Luang rescue mission"
+    },
+    {
+      "text": "El riesgo de asfixia era total. Los buzos debían inyectar periódicamente más sedante para mantener a los niños inconscientes durante las tres horas de trayecto submarino.",
+      "query": "diver underwater mask",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Cave diver checking an unconscious person's oxygen supply in a small air pocket inside the flooded cave system.",
+      "shots": [
+        "Close up of a regulator mouthpiece attached to a diving mask in the dark water.",
+        "Diver hand adjusting the straps of a diving harness on a person."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "cave diving equipment"
+    },
+    {
+      "text": "Uno a uno, los trece fueron extraídos. La precisión del equipo médico y la pericia de los buzos evitaron una tragedia que parecía inevitable desde el primer día.",
+      "query": "rescuers coming out",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Rescue team carrying a person on a stretcher out of the cave entrance, muddy terrain, many people in the background waiting in suspense.",
+      "shots": [
+        "Tired rescue divers removing their oxygen tanks and masks, looking exhausted.",
+        "View of the cave mouth with bright daylight contrasting with the dark interior."
+      ],
+      "caption": "13 rescatados",
+      "sfx": "none",
+      "archive": "Tham Luang rescue mission"
+    },
+    {
+      "text": "El último buzo apenas logró salir antes de que la cueva se inundara por completo. La suerte, junto a una planificación técnica impecable, les permitió ganar la batalla contra el agua.",
+      "query": "flooded cave exit",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Cave entrance completely blocked by rising water levels, heavy rain pouring down on the muddy landscape.",
+      "shots": [
+        "Close up of a discarded diving equipment piece floating in the flooded entrance.",
+        "Empty cave entrance showing the power of the rising floodwater."
+      ],
+      "caption": "",
+      "sfx": "sea",
+      "archive": "Tham Luang cave"
+    },
+    {
+      "text": "El mundo entero contuvo la respiración durante 18 días. Esta operación se convirtió en un hito histórico de la medicina de rescate y del buceo en cuevas profundas.",
+      "query": "global news rescue",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Crowd of people and journalists looking at a screen or monitor in a small village, faces showing intense emotion and relief.",
+      "shots": [
+        "Close up of a television screen showing news footage of the cave rescue operation.",
+        "People hugging each other in the rainy outdoor area of the cave base camp."
+      ],
+      "caption": "18 días atrapados",
+      "sfx": "crowd",
+      "archive": "Tham Luang rescue news"
+    },
+    {
+      "text": "Ninguno de los niños sufrió daños neurológicos permanentes a pesar de la sedación prolongada. La recuperación física fue rápida, aunque el recuerdo de la oscuridad permanece intacto.",
+      "query": "medical recovery room",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Hospital room with a child resting in a bed, clean white walls, medical monitors blinking in the background.",
+      "shots": [
+        "Close up of a medical monitor showing stable vitals in a hospital room.",
+        "A child's hand holding a glass of water, showing signs of recovery."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    },
+    {
+      "text": "La proeza demostró que incluso en las condiciones más hostiles, la coordinación humana puede desafiar a la naturaleza. Fue un límite que nunca antes se había cruzado con éxito.",
+      "query": "cave rescue team",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Group of international rescue divers standing together in their gear, looking at the cave entrance with a sense of accomplishment.",
+      "shots": [
+        "Diver taking off his mask and looking towards the sky with relief.",
+        "A line of rescue workers moving supplies in a human chain."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "Tham Luang rescuers"
+    },
+    {
+      "text": "Este rescate cambió para siempre los protocolos de seguridad en entornos subterráneos. Fue la demostración de que la técnica puede triunfar donde la lógica decía que todo estaba perdido.",
+      "query": "underground cave tunnel",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Deep dark narrow cave tunnel, rough limestone walls, water flowing on the floor, cave passage leading into deep shadows.",
+      "shots": [
+        "Close up of sharp cave stalactites dripping water in the dark.",
+        "Wide shot of the expansive and dangerous cave interior."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": "Tham Luang cave"
+    },
+    {
+      "text": "¿Habrías tenido el valor de autorizar un plan de rescate tan arriesgado y jamás probado en la historia? Déjalo en los comentarios.",
+      "query": "dark cave entrance",
+      "kind": "video",
+      "chapter": 6,
+      "image": "Cave entrance in the twilight, dark moody atmosphere, silhouette of the mountain against a stormy sky.",
+      "shots": [
+        "Close up of a single flickering light inside the cave entrance.",
+        "The dark, ominous mouth of the cave fading into blackness."
+      ],
+      "caption": "",
+      "sfx": "none",
+      "archive": ""
+    }
+  ],
+  "meta": {
+    "title": "18 Días Atrapados: El Imposible Rescate en Tailandia",
+    "description": "En junio de 2018, doce niños y su entrenador quedaron sepultados a más de tres kilómetros de profundidad en la cueva de Tham Luang, Tailandia. Una repentina tormenta monzónica inundó por completo las galerías subterráneas, dejándolos en absoluta oscuridad, sin alimentos y con el nivel de oxígeno disminuyendo a cada hora.\n\nEsta es la historia de cómo lograron mantenerse con vida en condiciones límite y de la desesperada operación internacional de rescate que desafió todas las leyes del buceo en cuevas para intentar una maniobra nunca antes vista.",
+    "tags": [
+      "rescate en tailandia",
+      "cueva tham luang",
+      "supervivencia extrema",
+      "historias reales",
+      "asi viven",
+      "documental de rescate",
+      "buceo de cueva",
+      "18 dias atrapados",
+      "jovenes tailandia cueva",
+      "rescate bajo agua",
+      "casos reales",
+      "documental espanol"
+    ],
+    "hashtags": [
+      "#Tailandia",
+      "#Supervivencia",
+      "#AsíViven"
+    ],
+    "thumbnail_text": "18 DÍAS ATRAPADOS",
+    "short_title": "18 días bajo agua: El rescate de la cueva en Tailandia"
+  }
+}
